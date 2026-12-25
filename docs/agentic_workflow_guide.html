@@ -62,6 +62,17 @@
   header h1 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -0.02em; }
   header p { margin: 0; color: #cbd5e1; max-width: 860px; font-size: 1.04rem; }
   .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .guide-nav {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.16);
+  }
+  .guide-nav a {
+    color: #cbd5e1; text-decoration: none; font-size: 0.78rem; font-weight: 600;
+    padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .guide-nav a:hover { background: rgba(255,255,255,0.18); color: #ffffff; }
+  .guide-nav a.current { background: #14b8a6; color: #0f172a; border-color: #14b8a6; }
   .pill {
     background: rgba(255,255,255,0.12);
     border: 1px solid rgba(255,255,255,0.22);
@@ -288,14 +299,20 @@
 
 <header>
   <div class="header-inner">
-    <h1>Local Agentic Pathology IE — Complete Visual Guide</h1>
+    <div class="guide-nav">
+      <a href="complete_project_guide.html">&#9733; Master Teaching Guide &amp; 18-Q Interview Bank</a>
+      <a class="current" href="agentic_workflow_guide.html">v1 Core Visual Guide</a>
+      <a href="agentic_workflow_v2_guide.html">v2 Upgrade Guide</a>
+      <a href="agentic_workflow_v3_guide.html">v3 Adaptive &amp; k=5 Stats</a>
+    </div>
+    <h1>Local Agentic Pathology IE — Complete Visual Guide (v1 Core)</h1>
     <p>Written for someone who <strong>already understands LLMs</strong> and wants to learn <strong>agentic workflows, LangGraph vs. LangChain, guardrails, chunking, and rigorous evaluation</strong> — illustrated with Mermaid diagrams, real code, and exact benchmark results.</p>
     <div class="pill-row">
       <span class="pill">Apple M1 · 16 GB Unified Memory</span>
       <span class="pill">Local Ollama Only (Zero Cloud)</span>
       <span class="pill">4-Node LangGraph StateGraph</span>
       <span class="pill">10 Guardrail Layers</span>
-      <span class="pill">31 / 31 Pytest Passing</span>
+      <span class="pill">68 / 68 Pytest Passing (v0.3.0)</span>
     </div>
   </div>
 </header>
@@ -323,6 +340,9 @@
     <!-- 1. MENTAL MODEL -->
     <section id="mental-model">
       <h2>1. Mental Model: Single-Pass LLM vs. Agentic Workflow</h2>
+      <div class="callout info">
+        <strong>Computer Vision Analogy &amp; v0.3.0 Hardening Note:</strong> Think of this v1 4-node graph like a <strong>two-stage object detector with deterministic geometric verification</strong>: Node A (<code>Extract</code>) is the Region Proposal Network emitting candidate boxes (values + quotes); Node B (<code>Validate</code>) is IoU / mask verification; Node C (<code>Review</code>) is cross-box NMS &amp; physics consistency; Node D (<code>Repair</code>) is a cropped RoI re-query on flagged detections only. In <strong>v0.3.0</strong>, v1 was hardened with XML data delimiters (<code>wrap_untrusted_report()</code>), out-of-domain <code>_check_topic_relevance()</code>, <code>clear(?! cell)</code> polarity protection, word-boundary last-match span localization, strict <code>extra=&quot;forbid&quot;</code> YAML validation, and atomic lymph-node chunk merging. For the full CV &harr; LLM Rosetta Stone and 18 senior interview questions, see the <a href="complete_project_guide.html#rosetta">Master Teaching Guide</a> and <a href="complete_project_guide.html#interviews">Interview Bank</a>.
+      </div>
       <p>Since you already understand how an LLM works (prompt in &rarr; next-token prediction out), think of an <strong>agentic workflow</strong> as wrapping the LLM inside a <strong>verify-and-repair control loop</strong> written in ordinary, deterministic Python.</p>
 
       <div class="mermaid-box">
@@ -776,7 +796,7 @@ exact_raw = doc.raw_text[raw_start:raw_end]   # exact highlight on original raw_
           <tr><td><code>scripts/run_evaluation.py</code> &amp; <code>generate_plots.py</code></td><td>Slice 2 benchmark runner + 6 matplotlib/seaborn plots.</td></tr>
           <tr><td><code>scripts/eval_hancock.py</code></td><td>Read-only zero-shot HANCOCK adapter (supports <code>--config</code> &amp; <code>--chunked</code>, aggregate-only).</td></tr>
           <tr><td><code>app.py</code></td><td>Slice 3 Streamlit UI wired directly to Slice 1 (upload, highlight, trace, download).</td></tr>
-          <tr><td><code>tests/</code></td><td><strong>31 passing unit tests</strong> (incl. <code>test_chunking.py</code>).</td></tr>
+          <tr><td><code>tests/</code></td><td><strong>68 passing unit tests</strong> (v1 + v2 + v3 + full-repo hardening, incl. <code>test_chunking.py</code> &amp; <code>test_hardening.py</code>).</td></tr>
         </tbody>
       </table>
     </section>

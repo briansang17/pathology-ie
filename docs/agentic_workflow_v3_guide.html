@@ -47,6 +47,17 @@
     header h1 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -0.02em; }
     header p { margin: 0; color: #e2e8f0; max-width: 780px; font-size: 1.03rem; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .guide-nav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+      padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.18);
+    }
+    .guide-nav a {
+      color: #cbd5e1; text-decoration: none; font-size: 0.78rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .guide-nav a:hover { background: rgba(255,255,255,0.20); color: #fff; }
+    .guide-nav a.current { background: #2dd4bf; color: #0f172a; border-color: #2dd4bf; }
     .badge {
       display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem;
       font-weight: 600; background: rgba(255,255,255,0.16); color: #fff;
@@ -97,6 +108,12 @@
 <body>
   <div class="container">
     <header>
+      <div class="guide-nav">
+        <a href="complete_project_guide.html">&#9733; Master Teaching Guide &amp; 18-Q Interview Bank</a>
+        <a href="agentic_workflow_guide.html">v1 Core Visual Guide</a>
+        <a href="agentic_workflow_v2_guide.html">v2 Upgrade Guide</a>
+        <a class="current" href="agentic_workflow_v3_guide.html">v3 Adaptive &amp; k=5 Stats</a>
+      </div>
       <h1>Local Agentic Pathology IE — v3 Deep-Dive &amp; <em>k=5</em> Statistical Benchmark</h1>
       <p>
         Head-to-head comparison of <strong>v1</strong> (baseline 4-node LangGraph), <strong>v2</strong> (snap + boilerplate suppression + 8K KV),
@@ -108,7 +125,7 @@
         <span class="badge">qwen3.5:4b (temp=0.0, seed=42, think=False)</span>
         <span class="badge">k=5 Stratified Folds</span>
         <span class="badge">McNemar · Friedman · Wilcoxon · Bootstrap 95% CI</span>
-        <span class="badge">43/43 Unit Tests Passing</span>
+        <span class="badge">68/68 Unit Tests Passing (v0.3.0)</span>
       </div>
     </header>
 
@@ -138,6 +155,14 @@
         <div class="val">0.58%</div>
         <div class="sub">Down from 1.69% (v1/v2) · <strong>100%</strong> evidence coverage</div>
       </div>
+    </div>
+
+    <div class="card" style="border-left: 4px solid var(--blue); background: #eff6ff;">
+      <strong>CV Analogies &amp; v0.3.0 Post-Hardening Live Rerun:</strong>
+      Think of v3's <strong>Adaptive Context Router</strong> (<code>4K &rarr; 8K &rarr; chunk</code>) as <em>dynamic input resolution</em> (<code>512&sup2; &rarr; 1024&sup2; &rarr; sliding-window tiling</code>), <strong>Fast-First Batched Repair</strong> as a <em>Stage-2 RoI head cropping only flagged regions</em>, and the <strong>Close-Margin Guard</strong> as <em>hard-negative mining near the decision boundary</em>.
+      In <strong>v0.3.0</strong>, v3 was hardened with strict <code>V3Config</code> wiring, <code>OutputTruncatedError</code> (catching <code>done_reason == &quot;length&quot;</code>), standalone <code>ADDENDUM:</code>/<code>CORRIGENDUM:</code>/<code>SUPPLEMENTAL</code> header detection, and addendum-safe grounding.
+      On the post-hardening live rerun (<code>qwen3.5:4b</code>, <code>n=12</code> stratified synthetic), v3 achieved <strong>93.06% accuracy</strong>, <strong>0.00% unsupported claims</strong>, <strong>48.24 s/doc</strong>, <strong>2.50 avg calls</strong>, <strong>1,749.2 prompt tokens</strong>, and <strong>0 truncations</strong> (<code>results/v3_synthetic_summary.json</code> &amp; <code>results/v1_v2_v3_comparison.csv</code>).
+      For the full CV &harr; LLM Rosetta Stone and 18 interview questions, see the <a href="complete_project_guide.html#rosetta">Master Teaching Guide</a> &amp; <a href="complete_project_guide.html#interviews">Interview Bank</a>.
     </div>
 
     <h2>1. What Changed From v1 → v2 → v3</h2>
@@ -428,7 +453,7 @@ flowchart TD
         <ul>
           <li><strong>Reduce v3 <code>unresolved_total</code> on HANCOCK (14 vs 3):</strong> Audit why 14 HANCOCK fields hit max attempts — likely strict polarity rules on European/operative phrasing where abstaining cleanly after Attempt 1 saves compute.</li>
           <li><strong>Cool-down / interleaved benchmarking:</strong> Randomize/interleave v1/v2/v3 order with cool-down pauses to eliminate Apple Silicon thermal drift in wall-clock timing comparisons.</li>
-          <li><strong>Promote v3 into Streamlit UI:</strong> Wire <code>v3</code> as a selectable workflow alongside v1/v2 in <code>app.py</code>.</li>
+          <li><strong>Streamlit UI v3 integration (Completed in v0.3.0):</strong> <code>app.py</code> now exposes selectable <code>v1</code>/<code>v2</code>/<code>v3</code> workflows alongside a live SQLite trace history selector (<code>get_trace()</code>).</li>
         </ul>
       </div>
     </div>
