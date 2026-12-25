@@ -1,0 +1,14 @@
+SURGICAL PATHOLOGY REPORT
+SPECIMEN: Right partial nephrectomy
+
+CLINICAL HISTORY:
+64-year-old male with incidental right renal mass on CT (clinical cT1b).
+
+FINAL DIAGNOSIS:
+Right kidney, partial nephrectomy:
+- Tumor type: Clear cell renal cell carcinoma.
+- Tumor site: Right kidney, lower pole.
+- Tumor size: 5.5 cm in greatest diameter.
+- Histologic grade: WHO/ISUP nuclear grade 3.
+- Surgical margins: Parenchymal resection margin uninvolved by carcinoma.
+- Regional lymph nodes: No lymph nodes submitted (pNX).

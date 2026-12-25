@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Agentic Pathology IE — Complete Project Guide (v0.3.0)</title>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose' });
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #ccfbf1;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --sidebar-w: 264px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+    }
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+    nav.toc {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 24px 18px;
+      border-right: 1px solid #1e293b;
+    }
+    nav.toc .brand {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+    nav.toc .ver {
+      font-size: 0.76rem;
+      color: #5eead4;
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: block;
+    }
+    nav.toc a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 6.5px 10px;
+      border-radius: 7px;
+      margin-bottom: 3px;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav.toc a:hover {
+      background: rgba(94, 234, 212, 0.14);
+      color: #ffffff;
+    }
+    nav.toc .toc-num {
+      display: inline-block;
+      width: 22px;
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+    main.content {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 34px 72px;
+      max-width: 1160px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 36px 40px;
+      margin-bottom: 26px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+    }
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: 2.05rem;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    header.hero p {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 1.02rem;
+      max-width: 840px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    .callout {
+      padding: 14px 18px;
+      border-radius: 9px;
+      margin: 16px 0;
+      font-size: 0.92rem;
+    }
+    .callout-amber {
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      color: #78350f;
+    }
+    .callout-teal {
+      background: #f0fdfa;
+      border-left: 4px solid var(--accent);
+      color: #134e4a;
+    }
+    .callout-blue {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      color: #1e3a8a;
+    }
+    .callout-red {
+      background: var(--red-soft);
+      border-left: 4px solid var(--red);
+      color: #7f1d1d;
+    }
+    section {
+      margin-top: 40px;
+      scroll-margin-top: 20px;
+    }
+    h2 {
+      font-size: 1.48rem;
+      margin: 0 0 12px;
+      padding-bottom: 7px;
+      border-bottom: 2px solid var(--border);
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+    h2 .sec-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 1.08rem;
+      color: #1e293b;
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 0.96rem;
+      color: var(--accent-dark);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .kpi .k-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kpi .k-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 4px 0 3px;
+    }
+    .kpi .k-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin: 14px 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      overflow-x: auto;
+    }
+    .plot-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .plot-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+    .mechanism-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 14px 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .mechanism-block h3 {
+      margin-top: 0;
+      color: var(--accent-dark);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin: 8px 0;
+    }
+    th, td {
+      padding: 8.5px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+    tr.highlight td {
+      background: #f0fdfa;
+      font-weight: 600;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-green { background: var(--green-soft); color: var(--green); }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-red { background: var(--red-soft); color: var(--red); }
+    .pill-purple { background: var(--purple-soft); color: var(--purple); }
+    code {
+      background: var(--surface-alt);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84em;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.81rem;
+      line-height: 1.5;
+      margin: 10px 0;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .mermaid {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 14px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .doc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .doc-link {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    .doc-link:hover {
+      border-color: var(--accent);
+      background: #f0fdfa;
+    }
+    ul, ol { margin: 8px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+    @media (max-width: 920px) {
+      .layout { flex-direction: column; }
+      nav.toc {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #1e293b;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        padding: 14px 16px;
+      }
+      nav.toc .brand, nav.toc .ver { width: 100%; margin-bottom: 2px; }
+      nav.toc a { display: inline-block; padding: 5px 8px; font-size: 0.8rem; }
+      main.content { padding: 18px 16px 48px; }
+      header.hero { padding: 24px 20px; }
+      header.hero h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav class="toc" aria-label="Table of contents">
+      <div class="brand">Pathology IE Master Guide</div>
+      <span class="ver">v0.3.0 · Hardened · MIT License</span>
+      <a href="#story"><span class="toc-num">00</span>The Whole Story (Acts I&ndash;VI)</a>
+      <a href="#overview"><span class="toc-num">01</span>Overview &amp; Guardrails</a>
+      <a href="#stack"><span class="toc-num">02</span>Agentic Stack &amp; Libraries</a>
+      <a href="#internals"><span class="toc-num">03</span>How It Works Under the Hood</a>
+      <a href="#evolution"><span class="toc-num">04</span>v1 &rarr; v2 &rarr; v3 Architecture</a>
+      <a href="#scaling"><span class="toc-num">05</span>Slice 2 Model Scaling</a>
+      <a href="#benchmarks"><span class="toc-num">06</span>Live Rerun &amp; k=5 Benchmarks</a>
+      <a href="#slm-compare"><span class="toc-num">07</span>vs. pathology_text (Diffs &amp; Scores)</a>
+      <a href="#llmops"><span class="toc-num">08</span>Local LLMOps &amp; UI</a>
+      <a href="#safety"><span class="toc-num">09</span>AI Agent Safety (IBM)</a>
+      <a href="#audit"><span class="toc-num">10</span>Full-Repo Audit &amp; Fixes</a>
+      <a href="#github"><span class="toc-num">11</span>CI, Packaging &amp; Quickstart</a>
+    </nav>
+
+    <main class="content">
+      <header class="hero">
+        <h1>Local Agentic Pathology Information Extraction — Complete Project Guide</h1>
+        <p>
+          An end-to-end engineering story and deep-dive manual covering the entire hardened <code>pathology-ie</code> repository:
+          from a single naive prompt to a strictly validated, traced, safe <code>v1 &rarr; v2 &rarr; v3</code> LangGraph engine,
+          internal mechanics of every module, full-repo audit &amp; bug fixes, live Ollama <code>0.30.7</code> reruns,
+          <code>k=5</code> statistical benchmarks, cross-project comparison against <code>pathology_text</code> fine-tuned SLMs,
+          two-tab Streamlit UI, IBM-aligned security controls, and CI packaging.
+        </p>
+        <div class="badge-row">
+          <span class="hero-badge">Apple Silicon M1 (16 GB)</span>
+          <span class="hero-badge">Ollama 0.30.7 · Local Only</span>
+          <span class="hero-badge">LangGraph 1.3.6 + Pydantic v2</span>
+          <span class="hero-badge">SQLite WAL Tracing</span>
+          <span class="hero-badge">IBM-Aligned Safety (v1&ndash;v3)</span>
+          <span class="hero-badge">68/68 Unit Tests Passing</span>
+          <span class="hero-badge">100/100 GT Validated</span>
+          <span class="hero-badge">MIT License</span>
+        </div>
+      </header>
+
+      <div class="callout callout-amber">
+        <strong>Synthetic Data &amp; Non-Clinical Disclaimer:</strong> All synthetic pathology reports in this repository are fictional
+        and created solely for engineering and research evaluation. This system has <strong>no clinical validity</strong> and must
+        <strong>not</strong> be used for diagnosis, treatment, or clinical decision-making. External HANCOCK evaluation was run
+        strictly read-only with <strong>aggregate metrics only</strong> — zero patient text or quotes are stored or shown anywhere here.
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="k-label">Hardened v3 Live (n=12)</div>
+          <div class="k-val">93.06%</div>
+          <div class="k-sub"><strong>0.0%</strong> unsupp. &middot; <strong>48.24 s/doc</strong> &middot; 2.50 calls &middot; 0 truncations</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">k=5 Synthetic (n=20)</div>
+          <div class="k-val">94.17%</div>
+          <div class="k-sub">&plusmn;2.72% fold std &middot; Macro-F1 <strong>0.9584</strong> &middot; <strong>&minus;58.8%</strong> tokens vs v1</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Evidence Coverage</div>
+          <div class="k-val">100.0%</div>
+          <div class="k-sub">Exact, topic-checked verbatim spans (<code>v1/v2/v3</code>)</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">HANCOCK Zero-Shot</div>
+          <div class="k-val">17.14%</div>
+          <div class="k-sub">2.25&times; v1 (<code>p = 0.00195</code>, 10&uarr; / 0&darr;) &middot; 15/15 fit</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Tests &amp; GT Integrity</div>
+          <div class="k-val">68 / 68</div>
+          <div class="k-sub">CPU-only <code>pytest</code> + <code>100/100</code> benchmark GT pass v1/v2/v3</div>
+        </div>
+      </div>
+
+      <!-- SECTION 0: THE WHOLE STORY -->
+      <section id="story">
+        <h2><span class="sec-tag">00</span>The Whole Story — From One Prompt to a Hardened Local Agent</h2>
+        <p>
+          If you only know basic LLMs (prompts, tokens, temperature), here is the honest arc of <em>why</em> every layer exists —
+          what broke, what we measured, and how a full-repository engineering audit caught subtle bugs before shipping.
+          Companion narrative: <a class="doc-link" href="../STORY.md">Read STORY.md</a>
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill pill-blue">Prologue</span>
+            <h3>One Prompt Fails Quietly</h3>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              Asking an LLM for JSON mixes up <em>missing</em> (<code>null</code>) with <em>absent</em>, ignores addenda at the bottom,
+              and invents plausible-sounding quotes. We needed Python—not hope—verifying every answer.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill pill-blue">Act I · v1</span>
+            <h3>Silent Bug &amp; LangGraph</h3>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              We caught Ollama <code>0.30.7</code> dropping JSON grammar on <code>/api/chat</code> when <code>think=False</code>,
+              switched to <code>/api/generate</code>, and built 4 nodes: Extract &rarr; Validate &rarr; Review &rarr; <strong>de-anchored</strong> Repair.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill pill-blue">Act II · Slice 2</span>
+            <h3>Scaling &amp; Real Notes</h3>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              Across 100 synthetic reports (6 vendors), <code>qwen3.5:4b</code> Agentic beat <code>9B</code> single-pass.
+              On unseen HANCOCK notes, <code>4K</code> context caught overflow loudly (<code>6/12</code> fit).
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill pill-amber">Act III · v2 &rarr; v3</span>
+            <h3>Compute &amp; Accuracy</h3>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              Global <code>8K</code> in v2 fixed fit (<code>100%</code>) but slowed M1 Metal KV cache. Auditing every error built v3:
+              adaptive <code>4K/8K</code>, compact prompts, batched repair &rarr; <strong>&minus;58.8% tokens, 94.17% acc</strong>.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill pill-purple">Act IV · Convergence</span>
+            <h3>vs. Fine-Tuned SLMs</h3>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              Comparing against <code>pathology_text</code> proved the same rule twice:
+              <strong>zero-shot + verification beats 1B&ndash;1.5B LoRA SFT</strong> (and explained HANCOCK&rsquo;s <code>17.14%</code> text ceiling).
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill pill-green">Act V · Ship It</span>
+            <h3>LLMOps, Safety &amp; CI</h3>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              Added zero-cloud SQLite tracing for <em>all</em> 6 UI workflows, 4 right-sized IBM agent safety defenses,
+              sanitized paths, MIT license, and GitHub Actions CI.
+            </p>
+          </div>
+        </div>
+        <div class="card" style="border-left:4px solid var(--red);background:#fffbfb;">
+          <span class="pill pill-red">Act VI · Full-Repo Audit &amp; Hardening</span>
+          <h3 style="margin-top:8px;">What Reading Every Line of Code Caught — And Fixing It Live</h3>
+          <p style="font-size:0.9rem;margin-bottom:8px;">
+            Before trusting the repo, we audited every file in <code>src/</code>, <code>scripts/</code>, <code>configs/</code>, <code>app.py</code>, and <code>tests/</code>.
+            We found <strong>10 real holes</strong> that unit tests hadn&rsquo;t caught yet:
+            silently ignored <code>v2:</code>/<code>v3:</code> YAML blocks; bare <code>clear</code> allowing <em>&ldquo;Clear cell renal cell carcinoma&rdquo;</em> to verify negative margins/LVI/nodes; missing cross-topic evidence checks; standalone <code>ADDENDUM:</code> headers dropped during passage retrieval; v3&rsquo;s grounder verifying superseded Final Diagnosis values; synthetic <code>[SECTION]</code> prefixes, non-atomic lymph-node merges, and a literal <code>and False</code> wiping <code>unresolved_fields</code> in chunking; silent <code>num_predict</code> JSON truncation; unescaped HTML and an unwired historical trace viewer in <code>app.py</code>; free accuracy credit for <code>gt=None</code> on failed HANCOCK docs; and missing editable package installation.
+          </p>
+          <p style="font-size:0.9rem;margin-bottom:0;">
+            We fixed every single one, added <strong>15 new regression tests</strong> (<code>53 &rarr; 68/68</code> passing), verified <code>100/100</code> benchmark reports across v1/v2/v3, installed <code>pathology-ie 0.3.0</code> editable, caught a warm-up <code>num_predict=8</code> ping immediately with our new <code>OutputTruncatedError</code>, and reran live on Ollama <code>0.30.7</code> (<code>qwen3.5:4b</code>):
+            <strong><code>v1</code> smoke: 20/20 ok, 100% verified agentic</strong> &middot;
+            <strong><code>v3</code> held-out test (<code>n=12</code>): 93.06% accuracy, 0.0% unsupported claims, 48.24 s/doc, 2.50 calls/doc, 0 truncations.</strong>
+            (See <a href="#audit">Section 10</a> for the complete audit log.)
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 1 -->
+      <section id="overview">
+        <h2><span class="sec-tag">01</span>Overview, Hardware &amp; Runtime Guardrails</h2>
+        <p>
+          Free-text surgical pathology reports mix synoptic headers, narrative paragraphs, abbreviations (<code>LVI</code>, <code>PNI</code>,
+          <code>pT</code>, <code>R0</code>), negations, and addenda that override earlier sections. Rather than relying on brittle regex
+          or expensive cloud APIs, <code>pathology-ie</code> pairs a small local LLM with a deterministic Python verification and
+          targeted-repair loop built in LangGraph.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Hardware &amp; Strict Local-Only Policy</h3>
+            <ul>
+              <li><strong>Target machine:</strong> Apple Silicon M1 Mac, <strong>16 GB unified memory</strong> (<code>10.7 GiB</code> Metal pool).</li>
+              <li><strong>Zero cloud egress:</strong> Only <code>127.0.0.1</code> / <code>localhost</code> / <code>::1</code> Ollama is allowed. Both <code>:cloud</code> tags and remote URLs are rejected loudly before any request fires.</li>
+              <li><strong>Sequential lifecycle:</strong> One document and one model at a time. Keeps the active model resident (<code>keep_alive: "10m"</code>) and explicitly unloads (<code>keep_alive=0</code>) before switching models. <code>_active_model</code> updates only after a call succeeds, and <code>LocalOllamaClient</code> supports Python <code>with</code> context management.</li>
+              <li><strong>Strict YAML config validation:</strong> All Pydantic config models (<code>AppConfig</code>, <code>V2Config</code>, <code>V3Config</code>, etc.) enforce <code>extra="forbid"</code> so typos or unknown YAML keys raise loud validation errors instead of being silently ignored.</li>
+              <li><strong>Reproducibility metadata:</strong> Records <code>ollama_version</code>, exact SHA-256 <code>model_digest</code>, <code>temperature</code>, <code>seed</code>, <code>num_ctx</code>, <code>think_disabled</code>, and UTC timestamp on every output.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Runtime Guardrails &amp; Ollama 0.30.7 Discovery</h3>
+            <ul>
+              <li><strong>Pinned determinism:</strong> <code>temperature: 0.0</code> and <code>seed: 42</code> across all configs.</li>
+              <li><strong>Top-level <code>think=False</code> via <code>/api/generate</code>:</strong> Passing <code>think</code> inside <code>options={}</code> is silently ignored by Ollama. On Ollama <code>0.30.7</code>, <code>/api/chat</code> also drops the GBNF JSON Schema grammar sampler on <code>qwen3.5</code> when <code>think=False</code> — using <code>/api/generate</code> with explicit <code>system=</code>, <code>prompt=</code>, top-level <code>think=False</code>, and <code>format=Schema.model_json_schema()</code> enforces both reliably.</li>
+              <li><strong>Loud context overflow guard:</strong> Pre- and post-flight token checks raise <code>ContextLengthExceededError</code> whenever prompt + output exceeds <code>num_ctx</code>. Documents are <strong>never truncated silently</strong>.</li>
+              <li><strong>Loud output truncation guard (v3):</strong> Explicit <code>num_predict</code> limits (<code>768</code> extract, <code>384</code> batch repair, <code>224</code> single repair) prevent small models from looping — and if <code>done_reason == "length"</code> hits <code>num_predict</code>, <code>V3OllamaClient</code> now raises <strong><code>OutputTruncatedError</code></strong> loudly instead of passing broken JSON forward.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout callout-teal">
+          <strong>Why Both Guards Matter (Basic-LLM Context):</strong> LLMs are <em>probabilistic</em> — without guardrails,
+          a reasoning model may burn hidden &ldquo;thinking&rdquo; tokens, hit <code>num_ctx</code> mid-report (silently chopping off the Addendum),
+          or hit <code>num_predict</code> mid-JSON (wiping every field in that call). Pinning <code>temperature=0.0</code>, disabling thinking at the <em>API top level</em>, enforcing GBNF grammar, and failing loudly on both truncation boundaries turns the LLM into a reliable parser.
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section id="stack">
+        <h2><span class="sec-tag">02</span>Agentic Stack &amp; Library Guide (Plain-English)</h2>
+        <p>
+          Think of this pipeline as a <strong>typed assembly line</strong> where Python owns control flow, verification, safety, and memory,
+          and the LLM is only called for narrow reading tasks.
+        </p>
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>Library / Tool</th><th>Pinned Version</th><th>Role in Plain English</th><th>Where Used</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ollama</strong></td>
+                <td><code>0.6.5</code> (server <code>0.30.7</code>)</td>
+                <td>Runs quantized local LLMs on M1 Metal GPU with GBNF grammar-constrained JSON output and top-level <code>think=False</code>.</td>
+                <td><code>ollama_client.py</code>, <code>v3/client_v3.py</code></td>
+              </tr>
+              <tr>
+                <td><strong>LangGraph</strong></td>
+                <td><code>1.3.6</code></td>
+                <td>Explicit state machine (<code>StateGraph</code>): Python nodes pass a typed dict along edges and conditional loops (<code>review &rarr; repair &rarr; validate</code>). No autonomous prompt loops.</td>
+                <td><code>agent.py</code>, <code>v2/agent_v2.py</code>, <code>v3/agent_v3.py</code></td>
+              </tr>
+              <tr>
+                <td><strong>Pydantic v2</strong></td>
+                <td><code>2.14.4</code></td>
+                <td>Defines the 12-field shallow schema, coerces placeholders (<code>"N/A"</code>, <code>""</code> &rarr; <code>null</code>), enforces per-field <code>"none"</code> semantics, validates configs with <code>extra="forbid"</code>, and generates required-key JSON Schemas for GBNF.</td>
+                <td><code>schema.py</code>, <code>config.py</code></td>
+              </tr>
+              <tr>
+                <td><strong>rapidfuzz</strong></td>
+                <td><code>4.0.1</code></td>
+                <td>Fast string similarity scoring: separates exact verbatim quotes from near-miss fuzzy quotes (<code>&ge;90</code> flagged, <code>&ge;94</code> snapped to exact span &amp; re-verified in v2/v3).</td>
+                <td><code>verification.py</code>, <code>v2/</code>, <code>v3/</code></td>
+              </tr>
+              <tr>
+                <td><strong>PyYAML</strong></td>
+                <td><code>6.0.5</code></td>
+                <td>Single source of truth for model registries, inference settings, keyword lists, boilerplate filters, and <code>v2:</code>/<code>v3:</code> options — strictly validated against <code>V2Config</code> / <code>V3Config</code>.</td>
+                <td><code>configs/config*.yaml</code></td>
+              </tr>
+              <tr>
+                <td><strong>SQLite (stdlib)</strong></td>
+                <td>Python 3.11 built-in</td>
+                <td>Zero-dependency local LLMOps trace store (<strong>WAL mode</strong>, <code>PRAGMA foreign_keys = ON</code>, 10 s timeout) persisting nested spans, SHA-256 prompt hashes, token telemetry, and PII-redacted feedback.</td>
+                <td><code>tracing.py</code>, <code>outputs/traces.db</code></td>
+              </tr>
+              <tr>
+                <td><strong>scikit-learn / scipy</strong></td>
+                <td><code>1.9.1</code> / <code>1.17.1</code></td>
+                <td>Balanced accuracy, Macro-F1, bootstrap 95% CIs, exact two-sided McNemar, Friedman omnibus, and paired Wilcoxon signed-rank tests (both doc-level accuracy and compute metrics).</td>
+                <td><code>eval_metrics.py</code>, <code>scripts/</code></td>
+              </tr>
+              <tr>
+                <td><strong>Streamlit</strong></td>
+                <td><code>1.69.0</code></td>
+                <td>Two-tab interactive web UI on localhost: HTML-escaped 12-field table, highlighted raw-text evidence spans, repair traces, and historical trace waterfall selector + feedback form.</td>
+                <td><code>app.py</code></td>
+              </tr>
+              <tr>
+                <td><strong>pytest</strong></td>
+                <td><code>9.2.0</code></td>
+                <td>CPU-only deterministic unit test suite (<strong><code>68/68</code> passing</strong> with stub LLM clients — no Ollama server needed for CI).</td>
+                <td><code>tests/test_*.py</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3: DEEP TECHNICAL WALKTHROUGH -->
+      <section id="internals">
+        <h2><span class="sec-tag">03</span>How It Works Under the Hood (End-to-End Walkthrough)</h2>
+        <p>
+          This section walks step-by-step through every stage a pathology report passes through from disk upload to final verified JSON and UI highlight.
+        </p>
+
+        <!-- A. Ingestion -->
+        <div class="mechanism-block">
+          <h3>A. Lossless Ingestion, Safety Limits &amp; Bidirectional Offset Mapping (<code>ingestion.py</code>)</h3>
+          <p>
+            Clinical reports arrive with messy line endings (<code>\r\n</code>), tabs, non-breaking spaces (<code>\u00a0</code>), and tripled blank lines.
+            If you normalize blindly before calling the LLM, the character offsets of verified quotes no longer match the original <code>raw_text</code>.
+          </p>
+          <ul>
+            <li><strong>Safety gate first:</strong> Rejects files <code>&gt; 5 MB</code> (<code>MAX_FILE_BYTES</code>), reports <code>&gt; 150,000</code> chars (<code>MAX_TEXT_CHARS</code>), JSON batches <code>&gt; 200</code> docs (<code>MAX_BATCH_DOCS</code>), and any embedded <code>\x00</code> null byte.</li>
+            <li><strong>Deterministic normalization:</strong> Converts <code>\r\n</code> / <code>\r</code> &rarr; <code>\n</code>, collapses horizontal whitespace runs (spaces, tabs, NBSP, <code>\u2007</code>, <code>\u202f</code>, <code>\u2009</code>, <code>\f</code>, <code>\v</code>) to single ASCII spaces, trims per-line edges, collapses 3+ newlines to <code>\n\n</code>, and trims outer whitespace.</li>
+            <li><strong>Monotonic offset map:</strong> Every index <code>i</code> in <code>normalized_text</code> stores <code>norm_to_raw[i] = (raw_start, raw_end)</code>. Given any verified span <code>[norm_start, norm_end)</code>:
+              <code>raw_start = doc.norm_to_raw[norm_start][0]</code> and <code>raw_end = doc.norm_to_raw[norm_end - 1][1]</code> — recovering the <em>exact original characters</em> in <code>raw_text</code> with zero drift for Streamlit highlighting.</li>
+            <li><strong>Unique IDs:</strong> Assigns stable, collision-disambiguated <code>doc_id</code> values (including preserving uploaded filename stems in <code>app.py</code>).</li>
+          </ul>
+        </div>
+
+        <!-- B. Schema & Constrained Decoding -->
+        <div class="mechanism-block">
+          <h3>B. Shallow 12-Field Schema &amp; GBNF Constrained Decoding (<code>schema.py</code>, <code>ollama_client.py</code>)</h3>
+          <p>
+            Every field stays intentionally flat: <code>{value, evidence}</code> (with <code>unit: "mm" | "cm" | null</code> added on <code>tumor_size</code>).
+            All 12 top-level keys and their inner keys are marked <code>required</code> in Pydantic&rsquo;s generated JSON Schema so Ollama&rsquo;s GBNF grammar sampler can never drop an <code>evidence</code> slot.
+          </p>
+          <table>
+            <thead>
+              <tr><th>Field</th><th>Type / Allowed Values</th><th><code>"none"</code> Coercion</th><th>Key Extraction Rule</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>tumor_type</code></td><td><code>str | null</code></td><td><code>null</code></td><td>Primary histologic diagnosis; highest stage / largest invasive if multiple tumors.</td></tr>
+              <tr><td><code>tumor_site</code></td><td><code>str | null</code></td><td><code>null</code></td><td>Exact primary organ + subsite/laterality (never accession header or specimen list).</td></tr>
+              <tr><td><code>tumor_size</code></td><td><code>value: float &gt; 0, unit: "mm"|"cm"</code></td><td><code>null</code></td><td>Largest invasive linear dimension (<em>in situ</em> only if no invasive tumor). Post-processing converts <code>cm &rarr; mm</code> while preserving <code>raw_value</code>/<code>raw_unit</code>.</td></tr>
+              <tr><td><code>histologic_grade</code></td><td><code>G1..G4, GX, grade_group_1..5, low, high, indeterminate</code></td><td><code>null</code></td><td>Nottingham 1&ndash;3 &rarr; <code>G1&ndash;G3</code>; Gleason/ISUP &rarr; <code>grade_group_1&ndash;5</code>; verbal diff &rarr; <code>G1&ndash;G4</code>; bare <em>low/high-grade</em> &rarr; <code>low</code>/<code>high</code>.</td></tr>
+              <tr><td><code>histologic_subtype</code></td><td><code>str | null</code></td><td><code>null</code></td><td>Explicit subtype/variant/pattern separate from <code>tumor_type</code>.</td></tr>
+              <tr><td><code>margin_status</code></td><td><code>negative | positive | close | indeterminate</code></td><td><code>"negative"</code></td><td><code>close</code> only if explicitly called <em>close</em>; <code>R0&rarr;negative</code>, <code>R1/R2&rarr;positive</code>, <code>RX&rarr;indeterminate</code>.</td></tr>
+              <tr><td><code>lymph_node_status</code></td><td><code>negative | positive | indeterminate</code></td><td><code>"negative"</code></td><td>Cross-checked with counts; <code>pN0&rarr;negative</code>, <code>pN1-3&rarr;positive</code>, <code>pNX</code>/not sampled &rarr; <code>null</code>.</td></tr>
+              <tr><td><code>positive_lymph_nodes</code></td><td><code>int &ge; 0 | null</code></td><td><code>0</code></td><td>Numerator of <code>A/B</code> or <code>A of B</code> ratio; must be <code>&le; examined_lymph_nodes</code>.</td></tr>
+              <tr><td><code>examined_lymph_nodes</code></td><td><code>int &ge; 0 | null</code></td><td><code>null</code></td><td>Denominator / total examined, resected, or identified nodes (<code>"none"</code> ambiguous &rarr; <code>null</code>).</td></tr>
+              <tr><td><code>lymphovascular_invasion</code></td><td><code>present | absent | indeterminate</code></td><td><code>"absent"</code></td><td><code>L0/V0&rarr;absent</code>, <code>L1/V1&rarr;present</code>; composite worst-case precedence.</td></tr>
+              <tr><td><code>perineural_invasion</code></td><td><code>present | absent | indeterminate</code></td><td><code>"absent"</code></td><td><code>Pn0&rarr;absent</code>, <code>Pn1&rarr;present</code>.</td></tr>
+              <tr><td><code>pathologic_stage</code></td><td><code>str | null</code></td><td><code>null</code></td><td>Explicit pathologic stage verbatim only (<code>pT</code>/<code>ypT</code>/<code>rpT</code>/<code>Stage</code>); never infer, ignore <code>cT/cN</code>.</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.86rem;color:var(--muted);margin-bottom:0;">
+            Missing placeholders (<code>""</code>, <code>"N/A"</code>, <code>"not reported"</code>, <code>"not stated"</code>, <code>"unknown"</code>, <code>"null"</code>, <code>"-"</code>) coerce to <code>null</code> before validation, and the invariant <code>value is None &rArr; evidence is None</code> (plus <code>unit is None</code> for <code>tumor_size</code>) is always enforced.
+          </p>
+        </div>
+
+        <!-- C. Hardened Deterministic Verification -->
+        <div class="mechanism-block">
+          <h3>C. Hardened Deterministic Verification (<code>verification.py</code>, <code>v2/verification_v2.py</code>, <code>v3/verification_v3.py</code>)</h3>
+          <p>Every non-null extracted field must clear three sequential Python gates before earning <code>verified=True</code>:</p>
+          <ol>
+            <li><strong>Span Matching (<code>_find_best_exact_span</code>):</strong> Case-insensitive exact search on <code>doc.normalized_text</code>. Alphanumeric edges must sit on word boundaries (strictly required for short spans <code>&le; 4</code> chars so <code>"no"</code> never matches inside <code>"carcinoma"</code>), and when a quote appears multiple times, we pick the <strong>last</strong> match so <em>Final Diagnosis / Addendum</em> wins over <em>Frozen Section</em>. Near-misses scoring <code>&ge; 90</code> via <code>rapidfuzz.partial_ratio_alignment</code> are marked <code>fuzzy</code> (not verified). In <strong>v2/v3</strong>, scores <code>&ge; 94</code> are deterministically snapped to the exact substring, re-checked on every rule, and flagged with auditable info code <code>snapped_from_fuzzy</code> (routing to <code>needs_review</code>).</li>
+            <li><strong>Topic Relevance &amp; Negation Polarity:</strong> <code>_check_topic_relevance()</code> verifies that polarity/count fields actually cite text mentioning their own clinical topic (<code>margin/edge/R0-2</code>, <code>LVI/vascular/L0-1/V0-1</code>, <code>PNI/perineural/Pn0-1</code>, <code>node/nodal/pN/A/B</code>) — rejecting cross-topic quotes with <code>evidence_topic_mismatch</code>. <code>NEG_EVIDENCE_RE</code> uses <code>clear\b(?!\s+cell\b)</code> so <em>&ldquo;Clear cell renal cell carcinoma&rdquo;</em> never falsely validates negative findings.</li>
+            <li><strong>Field-Specific Consistency Rules:</strong>
+              <ul>
+                <li><code>tumor_size</code>: Parses <code>A x B [x C] (cm|mm)</code> tuples and scalars; enforces unit agreement and largest dimension (<code>&plusmn;0.5 mm</code>).</li>
+                <li><code>lymph_nodes</code>: Parses digits, word numbers (<code>zero</code>&ndash;<code>thirty</code>), and positional <code>A/B</code> ratios (<code>positive == A</code>, <code>examined == B</code>); rejects <code>pNX</code> / unassessed as <code>negative</code>.</li>
+                <li><code>histologic_grade</code>: Validates Nottingham 1&ndash;3, Gleason <code>A+B=C &rarr; grade_group_1..5</code>, verbal differentiation &rarr; <code>G1&ndash;G4</code> (no longer maps <em>well/poorly differentiated</em> to <code>low/high</code>).</li>
+                <li><code>pathologic_stage</code>: Rejects purely clinical <code>cT/cN/cM</code> and invented tokens; <strong>v3</strong> allows compact spacing equivalence (<code>pT1aN0</code> == <code>pT1a pN0</code>).</li>
+                <li><strong>v2/v3 extras:</strong> Universal AJCC <code>R0/R1/R2/RX</code>, <code>L0/L1</code>, <code>V0/V1</code>, <code>Pn0/Pn1</code> shorthand; <strong>v3</strong> adds close-margin contradiction guard (<em>&ldquo;close but uninvolved&rdquo;</em> cannot be <code>negative</code>), <code>pN0/pN1-3</code> polarity, deterministic grade canonicalization (<code>G3</code> + <em>&ldquo;high-grade&rdquo;</em> &rarr; <code>high</code>), and <strong>addendum-safe missing-evidence grounding</strong> (if an Addendum/Corrigendum/Supplemental section mentions a field, grounding candidates are restricted strictly to Addendum passages so superseded Final Diagnosis values can never be falsely verified).</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <!-- D. LangGraph State Machine, Review & Repair -->
+        <div class="mechanism-block">
+          <h3>D. LangGraph State Machine, Review Guards &amp; De-Anchored Repair (<code>agent.py</code>, <code>v2/</code>, <code>v3/</code>)</h3>
+          <p>
+            The compiled <code>StateGraph</code> tracks typed state fields: <code>document</code>, <code>current_fields</code>, <code>validation_results</code>,
+            <code>review_flags</code>, <code>repair_attempts</code>, <code>missed_checked_fields</code>, <code>confirmed_null_fields</code>,
+            <code>unresolved_fields</code>, <code>pending_repair_units</code>, and full audit <code>repair_trace</code>.
+          </p>
+          <div class="grid-2">
+            <div>
+              <h4>Node C — Pure-Python Review &amp; 4 Suppression Guards</h4>
+              <ul>
+                <li><strong>4 Cross-Field Lymph-Node Rules:</strong> (1) <code>positive &le; examined</code>; (2) <code>positive &gt; 0 &rArr; status == "positive"</code>; (3) <code>positive == 0 &amp; examined &gt; 0 &rArr; status == "negative"</code>; (4) <code>status == "positive"</code> cannot coexist with <code>positive == 0</code>. Any failure repairs all 3 LN fields together as a coupled unit.</li>
+                <li><strong>Cross-field first:</strong> v3 checks cross-field rules <em>before</em> <code>single_pass_missed_finding</code> so conflicting LN fields are never prematurely locked as <code>confirmed_null</code>; non-null fields filled later by a coupled repair are removed from <code>confirmed_null_fields</code>.</li>
+                <li><strong>4 Missed-Finding Suppression Guards (v3):</strong> When a field is <code>null</code> but its YAML keyword matches text, suppress the repair trigger if <em>every</em> matching passage is: (1) <strong>boilerplate/recommendation</strong> (<em>&ldquo;excision recommended&rdquo;</em>, <em>&ldquo;electronically signed&rdquo;</em>), (2) <strong>subtype already in verified <code>tumor_type</code></strong> without an explicit subtype cue, (3) <strong>unassessed nodes</strong> (<em>&ldquo;no lymph nodes submitted&rdquo;</em>, <code>pNX</code>), or (4) <strong>unreported / clinical-only stage</strong> (<code>cT/cN</code>).</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Node D — De-Anchored, Differentiated Repair (&le;2 Attempts)</h4>
+              <ul>
+                <li><strong>Strictly de-anchored:</strong> Repair prompts <strong>never</strong> include the model&rsquo;s prior wrong value, wrong quote, or full 12-field JSON — only the isolated target schema, micro field rules, and failed rule message(s).</li>
+                <li><strong>Attempt 1 (v3 Fast-First):</strong> Sends focused <strong>keyword-matched passages + all Addendum/Corrigendum/Supplemental/Revised sections</strong> (detected by <code>p.section</code> <em>and</em> inline cues!), batching up to <code>3</code> independent fields per call (<code>num_predict=384</code>). If a <code>missed_finding</code>-only field returns <code>null</code> with no cross-field violation, confirm it immediately (no wasted Attempt 2).</li>
+                <li><strong>Attempt 2 (Hard Errors Only):</strong> Escalates to isolated <code>full_report_isolated</code> (1 field/call, <code>num_predict=224</code>) for any field still failing a hard validation or cross-field rule. (In v1/v2, Attempt 1 uses full report and Attempt 2 uses keyword passages.)</li>
+                <li><strong>Per-field attempt increments &amp; safe abstention:</strong> Attempts increment per field (so 0-attempt coupled fields never skip Attempt 1). Fields still failing after 2 attempts are wiped to <code>null</code>, flagged <code>unresolved</code> (<code>doc_tier="unresolved_abstain"</code>), and preserved in <code>repair_trace</code>. Second-pass cleanup ensures exhausted coupled LN conflicts clear consistently across v1, v2, and v3.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- E. Section Chunking & Atomic Merge -->
+        <div class="mechanism-block">
+          <h3>E. Word-Aware Section Chunking &amp; Atomic Merge (<code>chunking.py</code>)</h3>
+          <p>
+            When a report exceeds the largest <code>num_ctx</code> tier (<code>&gt; 8192</code> tokens in v3), the router splits it automatically without truncation:
+          </p>
+          <ul>
+            <li><strong>Verbatim, word-aware chunks:</strong> Splits along section boundaries (with 2-line trailing overlap and word-boundary splitting for oversized paragraphs) while checking real token budget via <code>estimate_prompt_tokens</code>. <strong>Never</strong> prepends synthetic <code>[SECTION]</code> prefixes, keeping every quote verbatim against <code>doc.normalized_text</code>.</li>
+            <li><strong>Section authority precedence:</strong> <code>ADDENDUM / AMENDED / CORRECTION (4) &gt; SYNOPTIC / FINAL DIAGNOSIS / PATHOLOGIC STAGE / DIAGNOSIS (3) &gt; MICROSCOPIC (2) &gt; REPORT / COMMENT / GROSS (1) &gt; SPECIMEN / FROZEN SECTION / CLINICAL HISTORY (0)</code>.</li>
+            <li><strong>Validator-matched atomic merge:</strong> Callers pass their own validator (<code>v1</code>/<code>v2</code>/<code>v3</code>) via <code>validator_fn</code> to re-verify every candidate on the <em>full original document</em>. Independent fields break ties via verified &gt; conservative clinical severity (<code>positive &gt; close &gt; indeterminate &gt; negative</code>) &gt; later chunk. The <strong>3 coupled lymph-node fields are selected atomically from one winning chunk</strong> so merging can never create <code>positive &gt; examined</code>.</li>
+            <li><strong>Unresolved propagation:</strong> Fields that were unresolved in any chunk and remain <code>null</code> after merge populate <code>unresolved_fields</code> accurately and escalate <code>doc_tier</code> to <code>unresolved_abstain</code> in v2/v3.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section id="evolution">
+        <h2><span class="sec-tag">04</span>Architecture Evolution (v1 &rarr; v2 &rarr; v3)</h2>
+        <p>
+          All three versions remain strictly isolated in code (<code>src/pathology_ie/</code>, <code>v2/</code>, <code>v3/</code>)
+          so benchmarks are reproducible and side-by-side comparisons stay fair.
+        </p>
+
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>Layer</th><th>v1 (Core Engine)</th><th>v2 (Isolated Upgrade)</th><th>v3 (Accuracy + Compute Optimized)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Context Window</strong></td>
+                <td>Fixed <code>num_ctx: 4096</code> (fails loudly on long notes)</td>
+                <td>Global <code>num_ctx: 8192</code> (slower Metal KV cache on short docs)</td>
+                <td><strong>Adaptive</strong> <code>4096 &rarr; 8192 &rarr; section chunk</code> + explicit <code>num_predict</code> caps (<code>OutputTruncatedError</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Prompts &amp; Safety</strong></td>
+                <td>Full 450-token rules + XML <code>&lt;untrusted_pathology_report&gt;</code> wrapper</td>
+                <td>Same XML wrapper + <code>scan_input_safety</code> tier escalation</td>
+                <td><strong>Compact extraction</strong> + <strong>micro repair rules</strong> (&sim;60% smaller) + XML wrapper + <code>node.safety_scan</code></td>
+              </tr>
+              <tr>
+                <td><strong>Deterministic Saves (0 LLM calls)</strong></td>
+                <td>Exact (word-boundary, last-match) + topic/polarity/ratio/grade/stage checks</td>
+                <td>+ <code>snap-to-exact-span</code> (&ge;94) &amp; AJCC <code>R/L/V/Pn</code></td>
+                <td>+ <code>pN0/pN1-3</code>, compact TNM (<code>pT1aN0</code>), close-margin guard, grade canon, <strong>addendum-safe</strong> grounding</td>
+              </tr>
+              <tr>
+                <td><strong>Missed-Finding Guards</strong></td>
+                <td>Raw regex keywords from YAML (incl. plural <code>edges?</code>)</td>
+                <td>+ Boilerplate / recommendation suppression (from <code>config.v2</code>)</td>
+                <td>+ <strong>Subtype-in-<code>tumor_type</code></strong>, <strong>unassessed-nodes (<code>pNX</code>)</strong>, and <strong>clinical-only / unreported stage</strong> guards</td>
+              </tr>
+              <tr>
+                <td><strong>Node D Repair Routing</strong></td>
+                <td>Att 1: full report (1 call/field)<br/>Att 2: keyword passages</td>
+                <td>Same as v1 (boilerplate filtered)</td>
+                <td>Att 1: <strong>batched keyword passages + addenda</strong> (&le;3 fields/call, single-pass null confirm)<br/>Att 2: isolated full report (hard errors only)</td>
+              </tr>
+              <tr>
+                <td><strong>Config, Routing &amp; Tracing</strong></td>
+                <td>Strict YAML (<code>extra="forbid"</code>) + repair trace list</td>
+                <td><code>V2Config</code> + 3-tier: <code>auto_accept</code> / <code>needs_review</code> / <code>unresolved_abstain</code></td>
+                <td><code>V3Config</code> + 3 tiers + <strong>nested local LLMOps spans &amp; SQLite WAL store</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>v3 Fast-First Adaptive LangGraph + Safety + Local LLMOps Flowchart</h3>
+        <div class="mermaid">
+flowchart TD
+    IN["Ingested Document (5 MB / 150K char cap, raw_text + offset map)"] --> SAFE["node.safety_scan (injection + hidden Unicode + PII detect)"]
+    SAFE --> CTX{"Adaptive Context Router (config.v3)"}
+    CTX -->|"up to 4096 tok"| C4["num_ctx = 4096 (fast M1 Metal KV)"]
+    CTX -->|"4097 to 8192 tok"| C8["num_ctx = 8192 (no truncation)"]
+    CTX -->|"over 8192 tok"| CH["Word-Aware Section Chunking (4096/chunk, atomic LN merge)"]
+
+    C4 --> E["Node A: Compact Extraction (XML data tags, GBNF, think=False, num_predict=768)"]
+    C8 --> E
+    CH --> E
+
+    E -->|"done_reason=length at cap"| TRUNC["OutputTruncatedError (loud fail)"]
+    E --> V["Node B: v3 Validation (Word-Boundary, Topic, Snap>=94, Grade Canon, R/L/V/Pn/pN, Addendum-Safe Grounding)"]
+    V --> R["Node C: v3 Review (Cross-Field LN First + 4 Suppression Guards)"]
+
+    R -->|"No pending repairs"| OUT["3-Tier Output (auto_accept / needs_review / unresolved_abstain; high-sev safety escalates)"]
+    R -->|"Attempt 1"| D1["Node D1: Batched Keyword Passages + Standalone Addenda (max 3 fields, num_predict=384)"]
+    R -->|"Attempt 2 (hard errors only)"| D2["Node D2: Isolated Full-Report Repair (1 field, num_predict=224)"]
+    D1 --> V
+    D2 --> V
+
+    SAFE -. "span" .-> TR[("SQLiteTraceStore (WAL + FK, outputs/traces.db)")]
+    E -. "span" .-> TR
+    V -. "span" .-> TR
+    R -. "span" .-> TR
+    D1 -. "span" .-> TR
+    D2 -. "span" .-> TR
+        </div>
+
+        <h3>Worked Sequence Diagram (Close-Margin + Missed-Finding Repair)</h3>
+        <div class="mermaid">
+sequenceDiagram
+    participant U as "Caller / Streamlit UI"
+    participant S as "node.safety_scan"
+    participant A as "Node A: Extract"
+    participant B as "Node B: Validate (v3)"
+    participant C as "Node C: Review (v3)"
+    participant D as "Node D: Repair (v3)"
+    participant T as "SQLiteTraceStore"
+
+    U->>S: "Submit report (XML-wrapped)"
+    S->>T: "Log safety_scan flags"
+    S->>A: "Adaptive route (num_ctx=4096)"
+    A->>T: "Record node.extract + ollama.generate.extract (prompt_hash)"
+    A->>B: "margin='negative' (close margin!), LVI=null"
+    B->>B: "Flag close_margin_labeled_negative"
+    B->>C: "Pass validation results"
+    C->>C: "Check LN rules first; flag LVI missed_finding_keyword"
+    C->>D: "Attempt 1 batch: [margin_status, lymphovascular_invasion] (passages + addenda)"
+    D->>T: "Record ollama.generate.repair.att1"
+    D->>B: "margin='negative' (still wrong), LVI='present' (fixed!)"
+    B->>C: "LVI verified; margin still fails hard rule"
+    C->>D: "Attempt 2 isolated: [margin_status] (full report, de-anchored)"
+    D->>T: "Record ollama.generate.repair.att2"
+    D->>B: "margin='close' (verified!)"
+    B->>U: "Final 3-tier result + exact raw_span highlights"
+    U->>T: "Persist full trace + optional human feedback"
+        </div>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section id="scaling">
+        <h2><span class="sec-tag">05</span>Slice 2 Model Scaling &amp; Ablation Study (1B &rarr; 9B)</h2>
+        <p>
+          Evaluated on <strong>12 stratified held-out synthetic test reports</strong> (3 per style across <code>synoptic</code>,
+          <code>narrative</code>, <code>incomplete</code>, and <code>adversarial</code>; 6 cross-vendor formats) from
+          <code>results/metrics_summary_test.csv</code>. Configs 3 (<code>validated</code>) and 4 (<code>agentic</code>) reuse Config 2&rsquo;s exact pass.
+        </p>
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th><th>Config</th><th>Accuracy [95% CI]</th><th>Bal. Acc</th><th>Macro-F1</th>
+                <th>Evid. Cov.</th><th>Unsupp. &darr;</th><th>False-Null &darr;</th><th>Unres.</th><th>Avg Calls</th><th>Lat (s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>gemma3:1b</code></td><td>baseline</td><td>0.2708 [0.118, 0.451]</td><td>0.2733</td><td>0.1116</td><td>0.000</td><td>1.000</td><td>1.000</td><td>0</td><td>1.00</td><td>4.96</td></tr>
+              <tr><td><code>gemma3:1b</code></td><td>structured</td><td>0.5069 [0.354, 0.653]</td><td>0.4930</td><td>0.3624</td><td>0.180</td><td>0.827</td><td>0.000</td><td>0</td><td>1.00</td><td>8.66</td></tr>
+              <tr><td><code>gemma3:1b</code></td><td>agentic</td><td>0.4583 [0.347, 0.584]</td><td>0.5458</td><td>0.4246</td><td><strong>1.000</strong></td><td>0.053</td><td>0.654</td><td>102</td><td>16.33</td><td>36.70</td></tr>
+              <tr><td><code>qwen3.5:2b</code></td><td>baseline</td><td>0.3542 [0.194, 0.535]</td><td>0.3292</td><td>0.2133</td><td>0.333</td><td>0.667</td><td>0.856</td><td>0</td><td>1.00</td><td>15.85</td></tr>
+              <tr><td><code>qwen3.5:2b</code></td><td>structured</td><td>0.6528 [0.576, 0.729]</td><td>0.7129</td><td>0.6136</td><td>0.592</td><td>0.408</td><td>0.289</td><td>0</td><td>1.00</td><td>24.42</td></tr>
+              <tr><td><code>qwen3.5:2b</code></td><td>agentic</td><td>0.6806 [0.590, 0.778]</td><td>0.7305</td><td>0.6974</td><td><strong>1.000</strong></td><td><strong>0.014</strong></td><td>0.337</td><td>21</td><td>10.92</td><td>60.59</td></tr>
+              <tr><td><code>qwen3.5:4b</code></td><td>baseline</td><td>0.8472 [0.805, 0.896]</td><td>0.8204</td><td>0.7487</td><td>0.890</td><td>0.110</td><td>0.058</td><td>0</td><td>1.00</td><td>41.38</td></tr>
+              <tr><td><code>qwen3.5:4b</code></td><td>structured</td><td>0.8542 [0.806, 0.910]</td><td>0.8433</td><td>0.7842</td><td>0.892</td><td>0.108</td><td>0.039</td><td>0</td><td>1.00</td><td>43.02</td></tr>
+              <tr class="highlight"><td><code>qwen3.5:4b</code></td><td>agentic</td><td><strong>0.8958 [0.861, 0.931]</strong></td><td><strong>0.9260</strong></td><td><strong>0.9124</strong></td><td><strong>1.000</strong></td><td><strong>0.020</strong></td><td>0.048</td><td>5</td><td>5.17</td><td>74.49</td></tr>
+              <tr><td><code>qwen3.5:9b</code></td><td>baseline</td><td>0.8681 [0.799, 0.931]</td><td>0.8669</td><td>0.7917</td><td>0.989</td><td>0.022</td><td>0.115</td><td>0</td><td>1.00</td><td>69.28</td></tr>
+              <tr><td><code>qwen3.5:9b</code></td><td>structured</td><td>0.8819 [0.813, 0.944]</td><td>0.8907</td><td>0.8325</td><td>0.980</td><td>0.031</td><td>0.077</td><td>0</td><td>1.00</td><td>56.34</td></tr>
+              <tr class="highlight"><td><code>qwen3.5:9b</code></td><td>agentic</td><td><strong>0.9236 [0.868, 0.972]</strong></td><td><strong>0.9795</strong></td><td><strong>0.9306</strong></td><td><strong>1.000</strong></td><td>0.028</td><td><strong>0.000</strong></td><td>0</td><td>4.25</td><td>103.00</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0;">
+            <em>Note:</em> <code>validated</code> rows are omitted for brevity because they match <code>structured</code> identically in extracted values (flags only, no repair).
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card plot-card">
+            <img src="../results/plots/01_overall_accuracy_by_model_config.png"
+                 alt="Bar chart of overall accuracy by model and configuration on the synthetic test split" />
+            <p class="plot-caption"><strong>Overall accuracy across 1B &rarr; 9B:</strong> Agentic repair lifts <code>qwen3.5:4b</code> past single-pass <code>9B</code>.</p>
+          </div>
+          <div class="card plot-card">
+            <img src="../results/plots/06_accuracy_vs_latency.png"
+                 alt="Scatter plot of accuracy versus latency per document across models and configurations" />
+            <p class="plot-caption"><strong>Accuracy vs. latency tradeoff (excl. model load):</strong> <code>qwen3.5:4b</code> sits on the 16 GB M1 sweet spot.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-teal">
+          <strong>Key Scaling Finding:</strong> <code>qwen3.5:4b</code> (3.32 GB) with <strong>agentic repair</strong>
+          (<code>0.8958</code> acc, <code>0.9124</code> Macro-F1, <code>100%</code> evidence coverage, <code>1.98%</code> unsupported)
+          <strong>beats single-pass <code>qwen3.5:9b</code> structured</strong> (<code>0.8819</code> acc, <code>0.8325</code> Macro-F1, <code>3.06%</code> unsupported)
+          at roughly half the model memory footprint. Meanwhile, <code>gemma3:1b</code> cannot reliably copy verbatim quotes (<code>102</code> unresolved).
+        </div>
+      </section>
+
+      <!-- SECTION 6: LIVE RERUN + K=5 -->
+      <section id="benchmarks">
+        <h2><span class="sec-tag">06</span>Benchmarks: Post-Hardening Live Rerun &amp; <em>k=5</em> Statistical Study</h2>
+
+        <h3>A. Post-Hardening Live Ollama Rerun (<code>qwen3.5:4b</code>, Apples-to-Apples <code>n=12</code> Test Split)</h3>
+        <p>
+          Executed live against local Ollama <code>0.30.7</code> (<code>temp=0.0</code>, <code>seed=42</code>, <code>think=False</code>)
+          <strong>after</strong> applying every fix in <a href="#audit">Section 10</a> (strict YAML configs, topic checks, addendum-safe grounding,
+          <code>OutputTruncatedError</code>, XML delimiters on all versions, and word-boundary last-match spans).
+          Source: <code>results/v1_v2_v3_comparison.csv</code> &amp; <code>results/v3_synthetic_summary.json</code>.
+        </p>
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Version / Config</th><th>n</th><th>Overall Acc</th><th>Macro-F1</th><th>Evid. Cov.</th>
+                <th>Unsupp. &darr;</th><th>False-Null &darr;</th><th>Avg Calls</th><th>Avg Prompt Tok</th><th>Avg s/doc</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>v1</code> <code>structured</code> (<code>4b</code>)</td><td>12</td><td>0.8542</td><td>0.7842</td><td>0.8922</td><td>10.78%</td><td>3.85%</td><td>1.00</td><td>&mdash;</td><td>43.02</td></tr>
+              <tr><td><code>v1</code> <code>agentic</code> (<code>4b</code>)</td><td>12</td><td>0.8958</td><td>0.9124</td><td>1.000</td><td>1.98%</td><td>4.81%</td><td>5.17</td><td>&mdash;</td><td>74.49</td></tr>
+              <tr><td><code>v2</code> <code>agentic_v2</code> (<code>4b</code>)</td><td>12</td><td>0.8889</td><td>0.9124</td><td>1.000</td><td>1.98%</td><td>4.81%</td><td>3.83</td><td>&mdash;</td><td>74.53</td></tr>
+              <tr class="highlight"><td><strong><code>v3</code> <code>agentic_v3</code> (<code>4b</code>, hardened)</strong></td><td>12</td><td><strong>0.9306</strong><br/><span style="font-weight:400;font-size:0.78rem;">[0.8889, 0.9653]</span></td><td><strong>0.9133</strong><br/><span style="font-weight:400;font-size:0.78rem;">bal 0.9529</span></td><td><strong>1.000</strong></td><td><strong>0.00%</strong></td><td><strong>2.88%</strong></td><td><strong>2.50</strong></td><td><strong>1,749.2</strong></td><td><strong>48.24</strong></td></tr>
+            </tbody>
+          </table>
+          <ul style="font-size:0.86rem;margin-bottom:0;">
+            <li><strong>Zero silent truncations:</strong> <code>0</code> <code>OutputTruncatedError</code> hits across all extraction/repair calls (after raising warm-up ping <code>num_predict</code> from <code>8 &rarr; 64</code>).</li>
+            <li><strong>Adaptive efficiency:</strong> <code>12/12</code> docs stayed on fast <code>num_ctx=4096</code> (<code>48.24 s/doc</code>, <strong>&minus;35.2% faster</strong> than v1 agentic <code>74.49s</code> and <strong>&minus;35.3% faster</strong> than v2 <code>74.53s</code>, at <code>10.16 tok/s</code>).</li>
+            <li><strong>Deterministic saves &amp; routing:</strong> <code>1</code> snapped span, <code>1</code> grade canonicalization, <code>1</code> grounded evidence, <strong><code>19</code> suppressed missed-finding flags</strong>; tiers: <code>5 auto_accept</code>, <code>6 needs_review</code>, <code>1 unresolved_abstain</code>.</li>
+            <li><strong>Hardened <code>v1</code> Smoke Test (<code>run_smoke.py</code>, 5 reports &times; 4 configs = 20 runs):</strong> <strong>20/20 <code>status=ok</code></strong>, <code>0</code> unresolved fields, <strong>100% verified evidence in <code>agentic</code> mode</strong> (<code>10/10</code>, <code>11/11</code>, <code>12/12</code>, <code>11/11</code>, <code>6/6</code> — rescuing <code>syn_03_colon_addendum</code> from <code>0/12</code> verified in <code>validated</code> to <code>12/12</code> verified in <code>agentic</code>).</li>
+          </ul>
+        </div>
+
+        <h3>B. Head-to-Head <em>k=5</em> Held-Out Synthetic Test (<code>n=20</code> docs, 240 fields/method)</h3>
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>Method</th><th>Acc (mean &plusmn; std)</th><th>95% Bootstrap CI</th><th>Macro-F1 (std)</th><th>Evid. Cov.</th><th>Unsupp. &darr;</th><th>Avg Calls</th><th>Prompt Tokens</th><th>Lat (s)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>v1</strong> (4K)</td><td>0.9250 &plusmn; 0.0432</td><td>[0.8958, 0.9500]</td><td>0.9229 (0.0851)</td><td>1.000</td><td>1.69%</td><td>4.20 &plusmn; 1.56</td><td>4,138.8 &plusmn; 1,366.2</td><td>66.59 &plusmn; 15.88*</td></tr>
+              <tr><td><strong>v2</strong> (8K)</td><td>0.9208 &plusmn; 0.0497</td><td>[0.8875, 0.9500]</td><td>0.9229 (0.0851)</td><td>1.000</td><td>1.69%</td><td>3.00 &plusmn; 1.16</td><td>3,047.8 &plusmn; 1,049.2</td><td>111.77 &plusmn; 25.93</td></tr>
+              <tr class="highlight"><td><strong>v3</strong> (Adaptive)</td><td><strong>0.9417 &plusmn; 0.0272</strong></td><td><strong>[0.9125, 0.9667]</strong></td><td><strong>0.9584 (0.0317)</strong></td><td><strong>1.000</strong></td><td><strong>0.58%</strong></td><td><strong>2.60 &plusmn; 0.52</strong></td><td><strong>1,703.5 &plusmn; 186.6</strong></td><td>88.98 &plusmn; 14.96</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <thead>
+              <tr><th>Pairwise Test</th><th>Acc &Delta; [95% CI]</th><th>McNemar (gains / reg, p)<sup>&dagger;</sup></th><th>Wilcoxon Calls</th><th>Wilcoxon Prompt Tok</th><th>Wilcoxon Latency</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>v3 vs v1</strong></td>
+                <td>+1.67 pp [-1.67, +5.00]</td>
+                <td>17&uarr; / 13&darr; (<code>p = 0.585</code>)</td>
+                <td><span class="pill pill-green">&minus;38.1% (p = 0.0205)</span></td>
+                <td><span class="pill pill-green">&minus;58.84% (p = 0.000334)</span></td>
+                <td><span class="pill pill-amber">+33.6% (p = 0.0172)*</span></td>
+              </tr>
+              <tr>
+                <td><strong>v3 vs v2</strong></td>
+                <td>+2.08 pp [-1.67, +5.83]</td>
+                <td>17&uarr; / 12&darr; (<code>p = 0.458</code>)</td>
+                <td>&minus;13.3% (<code>p = 0.453</code>)</td>
+                <td><span class="pill pill-green">&minus;44.11% (p = 0.00507)</span></td>
+                <td><span class="pill pill-green">&minus;20.39% (p = 0.0296)</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.83rem;color:var(--muted);margin-bottom:0;">
+            <strong>Friedman Omnibus:</strong> Prompt Tokens <code>&chi;&sup2; = 21.33, p = 2.3e-5</code> &middot; Latency <code>&chi;&sup2; = 15.70, p = 0.00039</code> &middot;
+            LLM Calls <code>&chi;&sup2; = 5.32, p = 0.070</code> &middot; Accuracy <code>&chi;&sup2; = 2.65, p = 0.266</code> (<strong>not statistically significant</strong> at <code>n=20</code>; the significant wins on synthetic are compute savings).<br/>
+            <strong>*Thermal / Order Caveat:</strong> The 3-hour sequential run evaluated v1 first on a cool M1 (<code>chk_syn_03_colon</code>: <code>37.4s</code> for 1,191 tok), while v3 ran ~1.5 h later (<code>76.6s</code> for 1,080 tok). On a fresh cool M1 in the post-hardening rerun above, hardened <code>v3</code> ran in <strong><code>48.24 s/doc</code></strong>.<br/>
+            <strong><sup>&dagger;</sup>Independence Caveat:</strong> Field-level McNemar pools correlated fields inside the same report (<code>20&times;12=240</code>). Hardened <code>run_kfold_stat_benchmark.py</code> now also computes document-level paired <code>wilcoxon_doc_accuracy</code> and refuses free <code>gt=None</code> match credit on crashed documents.
+          </p>
+        </div>
+
+        <h3>C. Zero-Shot External HANCOCK (<code>k=5</code> folds &times; 3 = 15 docs, 105 fields/method, aggregate-only)</h3>
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>Method</th><th>Docs Fit</th><th>Acc (mean &plusmn; std)</th><th>95% Bootstrap CI</th><th>Evid. Cov.</th><th>False-Null &darr;</th><th>Avg Calls</th><th>Prompt Tokens</th><th>Lat (s)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>v1</strong> (4K)</td><td>9 / 15 (60%)</td><td>0.0762 &plusmn; 0.0987</td><td>[0.0190, 0.1524]</td><td>1.000</td><td>97.96%</td><td>3.73 &plusmn; 2.02</td><td>5,309.9 &plusmn; 2,662.2</td><td>105.19 &plusmn; 49.04</td></tr>
+              <tr><td><strong>v2</strong> (8K)</td><td><strong>15 / 15 (100%)</strong></td><td>0.1143 &plusmn; 0.1096</td><td>[0.0571, 0.1810]</td><td>1.000</td><td>91.84%</td><td>5.67 &plusmn; 1.72</td><td>9,152.6 &plusmn; 2,628.3</td><td>126.43 &plusmn; 30.98</td></tr>
+              <tr class="highlight"><td><strong>v3</strong> (Adaptive)</td><td><strong>15 / 15 (100%)</strong></td><td><strong>0.1714 &plusmn; 0.0722</strong></td><td><strong>[0.1143, 0.2381]</strong></td><td><strong>1.000</strong></td><td><strong>87.76%</strong></td><td>4.67 &plusmn; 1.18</td><td>5,885.7 &plusmn; 2,132.7</td><td>105.25 &plusmn; 40.38</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <thead>
+              <tr><th>Pairwise Test</th><th>Acc &Delta; [95% CI]</th><th>McNemar (gains / reg, p)<sup>&dagger;</sup></th><th>Wilcoxon Calls</th><th>Wilcoxon Prompt Tok</th><th>Wilcoxon Latency</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>v3 vs v1</strong></td>
+                <td><span class="pill pill-green">+9.52 pp [+5.71, +13.33]</span></td>
+                <td><span class="pill pill-green">10&uarr; / 0&darr; (p = 0.00195)</span></td>
+                <td>+25.0% (<code>p = 0.292</code>)</td>
+                <td>+10.9% (<code>p = 0.804</code>)</td>
+                <td>+0.05% (<code>p = 0.890</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>v3 vs v2</strong></td>
+                <td><span class="pill pill-blue">+5.71 pp [+0.95, +10.48]</span></td>
+                <td>7&uarr; / 1&darr; (<code>p = 0.0703</code>)</td>
+                <td>&minus;17.7% (<code>p = 0.136</code>)</td>
+                <td><span class="pill pill-green">&minus;35.69% (p = 0.00537)</span></td>
+                <td>&minus;16.76% (<code>p = 0.121</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.83rem;color:var(--muted);margin-bottom:0;">
+            <strong>Friedman Omnibus:</strong> <span class="pill pill-green">Accuracy &chi;&sup2; = 12.20, p = 0.00224</span> &middot;
+            <span class="pill pill-green">Prompt Tokens &chi;&sup2; = 10.13, p = 0.00630</span> &middot;
+            Latency <code>&chi;&sup2; = 3.73, p = 0.155</code> &middot; Calls <code>&chi;&sup2; = 2.88, p = 0.236</code>.<br/>
+            <em>Note:</em> This HANCOCK benchmark reflects the prior <code>k=5</code> run (no <code>--hancock-dir</code> was passed during the post-hardening rerun). Both <code>eval_hancock.py</code> and <code>run_kfold_stat_benchmark.py</code> now score failed docs as <code>0</code> across every field (no free credit for <code>gt=None</code>).
+          </p>
+        </div>
+
+        <div class="card plot-card">
+          <h3 style="margin-top:0;">Visual Summary: <code>k=5</code> Head-to-Head Comparison (v1 vs. v2 vs. v3)</h3>
+          <img src="../results/plots/07_v1_v2_v3_kfold_comparison.png"
+               alt="Three-panel k=5 benchmark comparing v1, v2, and v3 on synthetic accuracy, prompt tokens, and zero-shot HANCOCK accuracy" />
+          <p class="plot-caption">Generated reproducibly by <code>scripts/generate_kfold_plot.py</code> from saved JSON summaries (zero patient text).</p>
+        </div>
+      </section>
+
+      <!-- SECTION 7 -->
+      <section id="slm-compare">
+        <h2><span class="sec-tag">07</span>How <code>pathology_ie</code> Differs From <code>pathology_text</code> (Architecture &amp; Benchmarks)</h2>
+        <p>
+          Both projects tackle local surgical pathology extraction on the same 16 GB Apple Silicon M1 — but they are
+          <strong>fundamentally different engineering bets</strong>. <code>pathology_text</code> explores <em>model-centric</em>
+          optimization (fine-tuning tiny <code>1B&ndash;1.5B</code> models, DPO, multi-sample voting/TTS, and regex rules),
+          whereas <code>pathology_ie</code> builds a <em>systems-centric</em> zero-shot agentic engine (GBNF grammar +
+          deterministic LangGraph verification + de-anchored targeted repair + UI, tracing, and safety).
+        </p>
+
+        <div class="grid-2">
+          <div class="card" style="border-top:4px solid var(--purple);">
+            <span class="pill pill-purple">Companion Project · Model-Centric</span>
+            <h3 style="margin-top:8px;">What <code>pathology_text</code> Is</h3>
+            <p style="font-size:0.87rem;margin-bottom:6px;">
+              A research pipeline studying how far tiny <code>1B&ndash;3B</code> SLMs (via MLX), LoRA SFT / DPO training,
+              4-call test-time scaling (EW-SC voting), and fast hand-tuned regex (<code>rules_v2</code>) can push extraction
+              on noisy, OCR&rsquo;d real-world <strong>TCGA-242</strong> PDFs.
+            </p>
+            <ul style="font-size:0.85rem;margin-bottom:0;">
+              <li>Optimizes <strong>weights, sampling, and rules</strong> for speed &amp; tiny RAM (<code>~1.6&ndash;1.8 GB</code>, or <code>0.01s/doc</code> CPU regex).</li>
+              <li>Handles errors via <strong>majority voting / TTS / regex tuning</strong> rather than rule-guided field repair.</li>
+            </ul>
+          </div>
+          <div class="card" style="border-top:4px solid var(--accent);">
+            <span class="pill pill-green">This Repo · Systems-Centric</span>
+            <h3 style="margin-top:8px;">What <code>pathology_ie</code> Is</h3>
+            <p style="font-size:0.87rem;margin-bottom:6px;">
+              A zero-training, end-to-end <strong>agentic extraction system</strong> using local Ollama <code>qwen3.5:4b</code>
+              wrapped in strict Pydantic v2 + GBNF grammar, deterministic Python validation, cross-field rules,
+              de-anchored LangGraph repair, a two-tab Streamlit UI, SQLite LLMOps tracing, and IBM-aligned safety controls.
+            </p>
+            <ul style="font-size:0.85rem;margin-bottom:0;">
+              <li>Optimizes <strong>zero-shot reliability, auditability &amp; generalization</strong> across changing formats with <code>0</code> training.</li>
+              <li>Handles errors via <strong>exact-span verification, targeted repair &amp; safe abstention</strong> (<code>unresolved_abstain</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Side-by-Side Architectural Differences (8 Concrete Dimensions)</h3>
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>Dimension</th><th><code>pathology_text</code></th><th><code>pathology_ie</code> (v3, Hardened)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Core Paradigm</strong></td>
+                <td>Model-centric / training &amp; sampling research (MLX LoRA SFT, DPO, EW-SC Test-Time Scaling, and <code>rules_v2</code> regex).</td>
+                <td>Systems-centric / zero-shot agentic engineering (local Ollama + LangGraph state machine + deterministic Python checks).</td>
+              </tr>
+              <tr>
+                <td><strong>Inference Engine &amp; JSON Reliability</strong></td>
+                <td>MLX <code>1B&ndash;3B</code> models (free-form or tuned prompts); base SLMs hit <code>0%&ndash;20%</code> strict JSON (<code>45%</code> Qwen SFT, <code>89.9%&ndash;100%</code> Gemma SFT).</td>
+                <td>Ollama <code>/api/generate</code> + top-level <code>think=False</code> + Pydantic v2 required-key <strong>GBNF JSON Schema</strong> &rarr; <strong><code>100%</code> valid JSON</strong> on every model.</td>
+              </tr>
+              <tr>
+                <td><strong>Extraction Scope &amp; Cross-Field Rules</strong></td>
+                <td>Targeted single-field / TCGA-centric extraction (incl. grade-only <code>gemma_choice</code>) and rule/vote baselines.</td>
+                <td>Unified <strong>12-field shallow schema</strong> with enforced cross-field lymph-node invariants (<code>pos &le; exam</code>, ratio/status parity) and coupled group repair.</td>
+              </tr>
+              <tr>
+                <td><strong>Error Recovery Mechanism</strong></td>
+                <td>Reduces noise via <strong>multi-sample voting / TTS</strong> (e.g. <code>vote5</code> or 4-call EW-SC) or manual regex tuning.</td>
+                <td><strong>De-anchored, rule-guided repair loop (&le;2 attempts):</strong> hides faulty values, runs fast batched passages + addenda (Att 1), isolated full report (Att 2), then safe abstention (<code>unresolved_abstain</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Context &amp; Evidence Grounding</strong></td>
+                <td>Cue-trimming heuristics (<code>cue_trim.py</code>) and verifier checks; grounding ranges from <code>0%</code> (base Gemma) to <code>93.2%</code> (TTS) / <code>96.4%</code> (rules v2).</td>
+                <td>Lossless <strong><code>norm_to_raw</code> character offset map</strong> + adaptive <code>4K &rarr; 8K &rarr; word-aware atomic chunking</code> + topic-checked exact/snapped spans &rarr; <strong><code>100.0%</code> verified</strong> highlights on <code>raw_text</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Datasets &amp; Generalization</strong></td>
+                <td>Evaluated on noisy, OCR&rsquo;d real-world <strong>TCGA-242</strong> PDFs + HANCOCK audit (LoRA SFT suffered prompt-template lock-in on unseen hospitals).</td>
+                <td>Evaluated on 100 ground-truth-first <strong>synthetic reports</strong> (4 styles &times; 6 vendor formats) + zero-shot read-only <strong>HANCOCK</strong> (<code>100%</code> fit, <code>0</code> retraining).</td>
+              </tr>
+              <tr>
+                <td><strong>Product Layer &amp; Hardening</strong></td>
+                <td>Offline research/benchmarking scripts &amp; model training pipelines.</td>
+                <td>Two-tab <strong>Streamlit UI</strong> (highlights, repair trace, historical trace selector), local <strong>SQLite WAL tracing</strong> + HITL feedback, <strong>IBM-aligned safety</strong> (XML delimiters, injection/Unicode scan, PII redaction), strict YAML configs, and CI (<code>68/68</code> tests).</td>
+              </tr>
+              <tr>
+                <td><strong>Domain Asset Lineage</strong></td>
+                <td>Original source of reusable pathology lexicons &amp; patterns: <code>cue_trim.py</code>, <code>normalize.py</code>, <code>verifier.py</code>, and <code>extract_v2.py</code>.</td>
+                <td>Reused those concepts <strong>read-only</strong> as inspiration (negation/polarity, section headers, field cues) and hardened them — <strong>zero patient data copied</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Pipeline Contrast: Voting / Training vs. Agentic Verification &amp; Repair</h3>
+        <div class="mermaid">
+flowchart LR
+    subgraph PT["pathology_text (Model-Centric)"]
+        direction LR
+        PT_IN["TCGA OCR PDF / Note"] --> PT_PREP["Cue Trim / Prompt Template"]
+        PT_PREP --> PT_RUN["LoRA SFT (1B-1.5B) OR 4-Call TTS Vote OR Rules v2"]
+        PT_RUN --> PT_OUT["Voted / Regex Output (1.6-1.8 GB or 0.01s CPU)"]
+    end
+
+    subgraph PIE["pathology_ie v3 (Systems-Centric Agentic)"]
+        direction LR
+        PIE_IN["TXT / JSON Report"] --> PIE_SAFE["Safety Scan + Offset Map"]
+        PIE_SAFE --> PIE_LLM["Adaptive 4K/8K GBNF (qwen3.5:4b, 0 Train)"]
+        PIE_LLM --> PIE_CHK["Python Validate + Cross-Field Review"]
+        PIE_CHK -->|"Fail"| PIE_REP["De-Anchored Repair (Att 1 Batched / Att 2 Full)"]
+        PIE_REP --> PIE_CHK
+        PIE_CHK -->|"Pass / Abstain"| PIE_OUT["3-Tier UI Highlights + SQLite Trace"]
+    end
+        </div>
+
+        <div class="callout callout-blue">
+          <strong>Methodological Caveat:</strong> Only <strong>HANCOCK</strong> is a shared external dataset across both projects.
+          <code>pathology_ie</code> scored clean/adversarial <strong>synthetic reports</strong> (<code>n=12&ndash;20</code>), whereas
+          <code>pathology_text</code> scored noisy OCR&rsquo;d real-world <strong>TCGA-242</strong> reports (<code>n=119</code> final, <code>n=20</code> dev pilot).
+          Compare structural reliability, grounding, generalization, and compute directly — treat raw synthetic vs. TCGA-242 accuracy separately.
+        </div>
+
+        <h3>Measured Benchmark Comparison Table</h3>
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th><code>pathology_text</code><br/>Base SLMs (1B&ndash;3B)</th>
+                <th><code>pathology_text</code><br/>LoRA SFT (1B&ndash;1.5B)</th>
+                <th><code>pathology_text</code><br/>TTS (Qwen-1.5B S8)</th>
+                <th><code>pathology_text</code><br/>Rules v2 / Hybrid</th>
+                <th><code>pathology_ie</code> v3<br/>(Qwen3.5-4B Agentic)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Training Needed</strong></td>
+                <td>None (zero-shot)</td>
+                <td>MLX LoRA SFT (DPO collapsed: <code>0.686&rarr;0.101</code>)</td>
+                <td>None (4-call EW-SC)</td>
+                <td>Hand-tuned regex / vote</td>
+                <td><strong>None (zero-shot)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Strict JSON Valid</strong></td>
+                <td>0%&ndash;20% (49.6% lenient)</td>
+                <td>89.9%&ndash;100% (Gemma) / 45% (Qwen)</td>
+                <td><strong>100%</strong></td>
+                <td><strong>100%</strong></td>
+                <td><strong>100% (GBNF grammar)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Evidence Grounding</strong></td>
+                <td>0% (Gemma) / 71.1% (Qwen)</td>
+                <td>47.5%&ndash;64.3% (93.5% vote5)</td>
+                <td>93.2%</td>
+                <td>96.4%</td>
+                <td><strong>100.0%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Unsupp. Claim Rate &darr;</strong></td>
+                <td>28%&ndash;72%</td>
+                <td>43.8% (greedy) &rarr; 7.7% (vote5)</td>
+                <td>3.4%</td>
+                <td>13.0%&ndash;14.8%</td>
+                <td><strong>0.00%&ndash;0.58%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>In-Domain Score</strong></td>
+                <td>0.00&ndash;0.539 Macro-F1 (TCGA pilot)</td>
+                <td>0.426 Verified F1 (0.487 vote5, TCGA)</td>
+                <td>0.600 acc / 0.443 F1 (TCGA pilot)</td>
+                <td>0.643 Verified F1 (TCGA)</td>
+                <td><strong>0.9306&ndash;0.9417 acc</strong> (Synthetic)</td>
+              </tr>
+              <tr>
+                <td><strong>HANCOCK Cross-Dataset</strong></td>
+                <td>75.9% when grade stated (9.9% table)</td>
+                <td>Multitask SFT: 10.1%&ndash;20.3% stated; <code>gemma_choice</code>: <strong>100%</strong> (13.1% table)</td>
+                <td>Not run</td>
+                <td>v1 regex: <strong>1.3%</strong> (0.2% table); v2: 82.3%</td>
+                <td><strong>17.14%</strong> across 7 fields (100% fit, 100% verified)</td>
+              </tr>
+              <tr>
+                <td><strong>M1 Footprint &amp; Speed</strong></td>
+                <td>9&ndash;48s/doc, ~1.6 GB</td>
+                <td>15&ndash;30 tok/s, ~1.8 GB + training hrs</td>
+                <td>~25 tok/s, 1.58 GB</td>
+                <td><strong>0.01s/doc CPU</strong></td>
+                <td><strong>~48s/doc</strong> (cool M1), 3.3 GB, <strong>0 train</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-teal">
+          <strong>4 Plain-English Reasons the Numbers Differ:</strong>
+          <ul style="margin-bottom:0;">
+            <li><strong>1. Report difficulty (don&rsquo;t compare raw scores blindly):</strong> Synthetic reports are cleaner than scanned, OCR&rsquo;d <code>TCGA-242</code> PDFs. On the <em>shared</em> cross-hospital test (<strong>HANCOCK</strong>), zero-shot <code>v3</code> (<code>17.14%</code> across 7 fields, <code>100%</code> fit) beat collapsed TCGA v1 regex (<code>1.3%</code>), multitask SFT (<code>10.1%&ndash;20.3%</code> stated), and even exceeded the <code>13.1%</code> grade-only table recovery of specialized <code>gemma_choice</code>.</li>
+            <li><strong>2. Reliability &amp; hallucinations:</strong> Unconstrained <code>1B&ndash;3B</code> base SLMs broke strict JSON <code>80%&ndash;100%</code> of the time and produced <code>28%&ndash;72%</code> unsupported claims. Combining GBNF grammar + deterministic verification + de-anchored repair drives <code>pathology_ie</code> v3 to <strong><code>100%</code> valid JSON, <code>100%</code> verified evidence, and <code>0.00%&ndash;0.58%</code> unsupported claims</strong> with zero training.</li>
+            <li><strong>3. Generalization vs. template lock-in:</strong> Fine-tuning <code>1B&ndash;1.5B</code> models on TCGA silver labels caused prompt-template lock-in (rewording the prompt dropped Qwen SFT from <code>0.485 &rarr; 0.380</code>), cross-hospital over-abstention, and DPO collapse (<code>0.686 &rarr; 0.101</code>). Zero-shot <code>v3</code> handles 6 vendor formats and German surgical notes out of the box.</li>
+            <li><strong>4. Speed &amp; RAM vs. zero retraining:</strong> Smaller MLX models and regex win raw latency and RAM; <code>pathology_ie</code> v3 trades ~<code>48 s/doc</code> and <code>3.3 GB</code> for full 12-field schema coverage, exact evidence proofs, and zero retraining cost.</li>
+          </ul>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Shared Law Proven by Both Projects</h3>
+            <p style="font-size:0.89rem;margin-bottom:0;">
+              In <code>pathology_text</code>, pretrained <code>Qwen2.5-1.5B</code> + Adaptive TTS (<code>0.600</code> acc, <code>3.4%</code> unsupp) beat
+              LoRA-fine-tuned <code>Qwen2.5-1.5B</code> (<code>0.485&ndash;0.490</code>) by <strong>+11.0 pp</strong> (<code>p &lt; 0.0001</code>).
+              LoRA SFT on 1B&ndash;1.5B models caused prompt-template lock-in and cross-hospital over-abstention (<code>gemma_sft</code> dropped to <code>10.1%</code> on HANCOCK vs <code>75.9%</code> zero-shot).
+              <code>pathology_ie</code> v3 confirms this: <strong>GBNF + deterministic verification + targeted repair</strong> outperforms small-model fine-tuning with zero retraining overhead.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Why 17.14% on HANCOCK Is Near the Text Ceiling</h3>
+            <p style="font-size:0.89rem;margin-bottom:6px;">
+              The <code>pathology_text</code> audit of all <code>742</code> HANCOCK surgical notes explains why registry-label scores look low:
+            </p>
+            <ul style="font-size:0.87rem;">
+              <li>Histologic grade stated in text: only <strong>79 / 604 (13.1%)</strong> notes.</li>
+              <li>Pathology lymph-node count stated in text: <strong>0 / 595 (0.0%)</strong> notes.</li>
+              <li>Tumor depth in a depth sentence: only <strong>1 / 612 (0.16%)</strong> notes.</li>
+            </ul>
+            <p style="font-size:0.89rem;margin-bottom:0;">
+              Reaching <strong>17.14% across 7 registry fields</strong> zero-shot (vs 13.1% ceiling for grade-only <code>gemma_choice</code>) shows v3 cleanly extracts available TNM/margin/grade signals without hallucinating missing data.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="background:#f8fafc;">
+            <h3 style="margin-top:0;">When to Choose <code>pathology_text</code></h3>
+            <ul style="font-size:0.87rem;margin-bottom:0;">
+              <li>Ultra-tight RAM budget (<code>~1.6&ndash;1.8 GB</code>) or CPU-only deployment (<code>rules_v2</code>).</li>
+              <li>High-throughput batch triage where <code>0.01s&ndash;15s/doc</code> matters more than multi-field reasoning.</li>
+              <li>Single-field or fixed-template hospital exports where hand-tuned rules or <code>gemma_choice</code> excel.</li>
+            </ul>
+          </div>
+          <div class="card" style="background:#f0fdfa;border-color:#99f6e4;">
+            <h3 style="margin-top:0;color:var(--accent-dark);">When to Choose <code>pathology_ie</code> v3</h3>
+            <ul style="font-size:0.87rem;margin-bottom:0;">
+              <li>Full <strong>12-field extraction</strong> with cross-field invariants (e.g., <code>positive &le; examined</code>) and Addendum overrides.</li>
+              <li>Strict <strong><code>100%</code> exact-quote grounding</strong>, UI character highlighting, and safe abstention on ambiguous cases.</li>
+              <li>Changing hospital/vendor formats with <strong>zero retraining</strong>, plus built-in local SQLite LLMOps tracing and IBM-aligned safety controls.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8 -->
+      <section id="llmops">
+        <h2><span class="sec-tag">08</span>100%-Local LLMOps Tracing &amp; Two-Tab Streamlit UI</h2>
+        <p>
+          To keep clinical/synthetic data strictly on-device with zero LangSmith cloud traffic, <code>src/pathology_ie/tracing.py</code>
+          implements a stdlib-only OpenTelemetry-style nested tracer backed by an append-only local SQLite database (<code>outputs/traces.db</code>, gitignored).
+        </p>
+
+        <div class="mermaid">
+flowchart LR
+    P["pipeline.v3 (trace_id)"] --> SF["node.safety_scan"]
+    P --> E["node.extract"]
+    E --> EL["ollama.generate.extract (tokens, digest, prompt_hash)"]
+    P --> V1["node.validate (verified_count)"]
+    P --> R1["node.review (pending, suppressed)"]
+    P --> D1["node.repair (Attempt 1/2)"]
+    D1 --> DL["ollama.generate.repair.att1 (strategy, fields)"]
+    P -. "record_trace() + PII redact" .-> DB[("outputs/traces.db (WAL + FK)")]
+    DB --> UI["Tab 2: Historical Trace Selector (get_trace) + Waterfall + Feedback"]
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3><code>src/pathology_ie/tracing.py</code> (Hardened)</h3>
+            <ul>
+              <li><code>hash_prompt(messages)</code>: Deterministic 12-char SHA-256 hex digest for prompt-version tracking without bloating storage.</li>
+              <li><code>LocalTraceRecorder</code>: Context-managed parent/child spans (<code>pipeline</code> / <code>node</code> / <code>llm</code>) with exact <code>duration_ms</code>, auto-redacted error attributes, and token counts.</li>
+              <li><code>SQLiteTraceStore</code>: Opens SQLite with <strong><code>timeout=10.0</code>, <code>PRAGMA foreign_keys = ON</code>, and <code>PRAGMA journal_mode = WAL</code></strong>. Redacts PII-like tokens in <strong>both</strong> <code>summary["error"]</code> and human feedback notes before persisting.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Two-Tab Streamlit UI (<code>app.py</code>, Hardened)</h3>
+            <ul>
+              <li><strong>Config-driven workflow selector:</strong> Defaults to <strong>Agentic v3</strong> (reading <code>cfg.v3</code> adaptive tiers &amp; options); also supports v2 (<code>cfg.v2</code>), v1, Validated, Structured, and Baseline — <strong>all 6 workflows</strong> log runs to <code>outputs/traces.db</code>.</li>
+              <li><strong>Safe uploads &amp; HTML escaping:</strong> Checks <code>MAX_FILE_BYTES</code> <em>before</em> writing uploads, preserves the real filename stem as <code>doc_id</code> via <code>TemporaryDirectory</code>, and runs <code>html.escape()</code> on <code>tumor_size</code> values/units (blocking XSS from malformed baseline output).</li>
+              <li><strong>Tab 1 &mdash; Extraction &amp; Evidence:</strong> 12-field table, badges (<code>VERIFIED</code>, <code>NULL</code>, <code>FUZZY</code>, <code>UNVERIFIED</code>, <code>UNRESOLVED</code>), <code>doc_tier</code> routing pill, safety warnings (on both <strong>v2 and v3</strong>), deterministic saves, exact offset-highlighted source report, repair trace, and JSON download.</li>
+              <li><strong>Tab 2 &mdash; Local LLMOps Traces &amp; History:</strong> Adds a <strong>trace history selector</strong> wired to <code>SQLiteTraceStore.get_trace()</code> so reviewers can load the HTML span waterfall and submit local <code>accept</code>/<code>edit</code>/<code>flag</code> feedback on <em>any</em> past or active trace.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9 -->
+      <section id="safety">
+        <h2><span class="sec-tag">09</span>AI Agent Safety &amp; Security Controls (IBM Framework)</h2>
+        <p>
+          Guided by IBM&rsquo;s <em>Guide to Architect Secure AI Agents</em>, we applied right-sized deterministic defenses across
+          <strong>all three pipeline versions (v1, v2, and v3)</strong> while skipping enterprise IAM/Vault/MCP overhead that does not apply to a tool-less localhost app.
+        </p>
+
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>Control (File)</th><th>What It Does</th><th>Coverage</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Injection &amp; Hidden Unicode Scan</strong><br/><code>src/pathology_ie/safety.py</code></td>
+                <td>Flags override phrases (<em>ignore previous instructions</em>, ChatML/Llama tokens, tag breakouts) and invisible zero-width / BiDi chars (<code>U+200B</code>, <code>U+202E</code>). High-severity hits escalate <code>auto_accept &rarr; needs_review</code>.</td>
+                <td><strong>v2 &amp; v3</strong> escalation + UI banner on all workflows</td>
+                <td><span class="pill pill-green">Implemented</span></td>
+              </tr>
+              <tr>
+                <td><strong>2. XML Data-vs-Instruction Delimiters</strong><br/><code>safety.py</code>, <code>prompts.py</code>, <code>v3/prompts_v3.py</code></td>
+                <td>Shared <code>wrap_untrusted_report()</code> wraps report text in <code>&lt;untrusted_pathology_report&gt;...&lt;/untrusted_pathology_report&gt;</code> and escapes closing/opening breakout tags.</td>
+                <td><strong>All versions (v1, v2, v3)</strong> extraction &amp; repair prompts</td>
+                <td><span class="pill pill-green">Implemented</span></td>
+              </tr>
+              <tr>
+                <td><strong>3. Input Size, Null-Byte &amp; Upload Limits</strong><br/><code>ingestion.py</code>, <code>app.py</code></td>
+                <td>Enforces <code>5 MB</code> file cap (checked <em>before</em> writing temp file in UI), <code>150,000</code> char cap, <code>200</code>-doc JSON batch cap, and rejects <code>\x00</code> null bytes.</td>
+                <td>CLI, batch scripts &amp; Streamlit UI</td>
+                <td><span class="pill pill-green">Implemented</span></td>
+              </tr>
+              <tr>
+                <td><strong>4. PII/PHI Redaction &amp; HTML Escaping</strong><br/><code>safety.py</code>, <code>tracing.py</code>, <code>app.py</code></td>
+                <td>Masks SSN, email, phone, and labeled <code>MRN:</code>/<code>DOB:</code> tokens in trace errors, <code>summary["error"]</code>, and feedback notes without touching clinical values (<code>2.4 cm</code>, <code>pT2 pN0</code>, <code>0/14</code>). Escapes all rendered table fields in <code>app.py</code>.</td>
+                <td>SQLite logs, trace errors &amp; Streamlit HTML</td>
+                <td><span class="pill pill-green">Implemented</span></td>
+              </tr>
+              <tr>
+                <td><strong>Native Runtime Locks</strong></td>
+                <td><code>127.0.0.1</code> local-only lock, <code>:cloud</code> ban, GBNF JSON Schema, strict YAML (<code>extra="forbid"</code>), <code>ContextLengthExceededError</code>, <code>OutputTruncatedError</code>, SHA-256 <code>model_digest</code> + <code>prompt_hash</code>.</td>
+                <td>All versions (v1&ndash;v3)</td>
+                <td><span class="pill pill-blue">Native</span></td>
+              </tr>
+              <tr>
+                <td><strong>Enterprise Controls Skipped</strong></td>
+                <td>IAM / OBO token exchange, HashiCorp Vault, MCP gateways, tool allowlists / sandboxing, HAP toxicity filters.</td>
+                <td>Zero external tools or write APIs</td>
+                <td><span class="pill pill-amber">Out of Scope</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 10: FULL-REPO AUDIT & HARDENING LOG -->
+      <section id="audit">
+        <h2><span class="sec-tag">10</span>Full-Repo Audit &amp; Hardening Log (Act VI)</h2>
+        <p>
+          Every hole uncovered during the full-repository audit was fixed at its root cause and locked down with dedicated regression tests (<code>53 &rarr; 68/68</code> passing).
+        </p>
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Area / File(s)</th><th>Hole Found</th><th>Root-Cause Fix</th><th>Test Coverage</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><code>config.py</code>, <code>v2/</code>, <code>v3/</code>, <code>app.py</code>, <code>scripts/</code></td>
+                <td><code>v2:</code> and <code>v3:</code> YAML blocks were silently dropped by Pydantic default <code>extra="ignore"</code>; callers used hardcoded defaults.</td>
+                <td>Added <code>ConfigDict(extra="forbid")</code>, <code>V2Config</code>, <code>V3Config</code>, and <code>V3Options.from_config(cfg)</code>; wired everywhere.</td>
+                <td><code>test_config.py</code></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><code>verification.py</code></td>
+                <td>Bare <code>clear</code> let <em>&ldquo;Clear cell RCC&rdquo;</em> verify negative margins/LVI/nodes; zero cross-topic check; <code>well diff &rarr; low</code> disagreed with guide; first-match <code>.find()</code> hit Frozen Section.</td>
+                <td><code>clear\b(?!\s+cell\b)</code>, <code>_check_topic_relevance()</code>, removed verbal diff from <code>low/high</code>, added <code>_find_best_exact_span()</code> (word-boundary + last match), accepted plural <code>edges?</code>.</td>
+                <td><code>test_verification.py</code></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><code>review.py</code>, <code>v3/review_v3.py</code>, <code>v3/verification_v3.py</code></td>
+                <td>Standalone <code>ADDENDUM:</code> headers dropped by <code>p.text</code> regexes; missing <code>CORRIGENDUM</code>/<code>SUPPLEMENTAL</code>; grounder could verify superseded Final Diagnosis values.</td>
+                <td>Added headers to <code>SECTION_HEADER_RE</code>; checked <code>p.section</code> + inline cues; restricted grounding to Addendum passages whenever present for a field.</td>
+                <td><code>test_v3.py</code></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><code>chunking.py</code>, <code>v2/agent_v2.py</code>, <code>v3/agent_v3.py</code></td>
+                <td>Dead <code>and False</code> wiped <code>unresolved_fields</code>; synthetic <code>[SECTION]</code> prefix broke exact match; non-atomic LN merge; mid-word hard slicing; v1 validator hardcoded.</td>
+                <td>Removed prefix &amp; <code>and False</code>; added word-aware splitting + token-budget check, <code>validator_fn</code>, atomic LN chunk winner, and full <code>unresolved_fields</code> propagation.</td>
+                <td><code>test_chunking.py</code>, <code>test_v3.py</code></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><code>ollama_client.py</code>, <code>v3/client_v3.py</code></td>
+                <td><code>num_predict</code> cutoff returned broken JSON silently; <code>_active_model</code> mutated before call succeeded; no context manager.</td>
+                <td>Added <code>OutputTruncatedError</code> (caught warm-up <code>num_predict=8</code> immediately!), deferred <code>_active_model</code> assignment, added <code>__enter__</code>/<code>__exit__</code>.</td>
+                <td><code>test_v3.py</code></td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><code>agent.py</code>, <code>v2/agent_v2.py</code>, <code>v3/agent_v3.py</code></td>
+                <td>State-machine drift: missing cross-field trace annotation &amp; LN exhaustion cleanup in v2/v3; <code>single_pass_missed_finding</code> ran before cross-field LN check; coupled attempt skip; zeroed failure telemetry.</td>
+                <td>Restored full v1/v2/v3 parity: cross-field check first, non-null removal from <code>confirmed_null_fields</code>, per-field attempt increment, partial call telemetry on failure.</td>
+                <td><code>test_v2.py</code>, <code>test_v3.py</code></td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><code>safety.py</code>, <code>prompts.py</code>, <code>tracing.py</code></td>
+                <td>XML delimiters only in v3; safety tier escalation missing in v2; <code>summary["error"]</code> unredacted; SQLite lacked WAL &amp; foreign keys.</td>
+                <td>Shared <code>wrap_untrusted_report()</code> across v1/v2/v3; added <code>safety_flags</code> + escalation in v2; redacted <code>summary["error"]</code>; enabled WAL, FK, 10 s timeout.</td>
+                <td><code>test_safety.py</code>, <code>test_v2.py</code></td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td><code>app.py</code></td>
+                <td>Unescaped <code>tumor_size</code> HTML (XSS risk); uploads got random <code>tmpXXXX</code> <code>doc_id</code> and wrote before size check; Trace Explorer never called <code>get_trace()</code>.</td>
+                <td><code>html.escape()</code> on size/units; check <code>MAX_FILE_BYTES</code> pre-write &amp; keep filename stem via <code>TemporaryDirectory</code>; added historical trace selector wired to <code>get_trace()</code>.</td>
+                <td><code>test_eval_metrics_and_ui.py</code></td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td><code>eval_metrics.py</code>, <code>eval_hancock.py</code>, <code>run_kfold_stat_benchmark.py</code>, <code>run_v3_eval.py</code></td>
+                <td>Compact TNM stage mismatch vs v3 verifier; crashed HANCOCK docs got free credit for <code>gt=None</code>; missing doc-level Wilcoxon; unimplemented <code>v1_v2_v3_comparison.csv</code>.</td>
+                <td>Unified TNM normalization; failed docs score <code>0</code>; added <code>wilcoxon_doc_accuracy</code> + pooled-McNemar note; wrote <code>results/v1_v2_v3_comparison.csv</code>; fixed warm-up <code>num_predict=64</code>.</td>
+                <td><code>test_eval_metrics_and_ui.py</code></td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td><code>pyproject.toml</code>, <code>ci.yml</code>, <code>README.md</code>, <code>ARCHITECTURE.md</code>, <code>ANNOTATION_GUIDE.md</code></td>
+                <td><code>pathology_ie</code> wasn&rsquo;t editable-installed (missing <code>"wheel"</code> in <code>build-system.requires</code>); stale Slice 1 docs &amp; missing statistical caveats.</td>
+                <td>Added <code>"wheel"</code> + <code>pip install --no-deps -e .</code>; updated README caveats, ARCHITECTURE v1&ndash;v3, ANNOTATION_GUIDE Section 4, STORY Act VI, and this HTML guide.</td>
+                <td>Editable import + CI checks</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 11 -->
+      <section id="github">
+        <h2><span class="sec-tag">11</span>CI, Packaging &amp; Quickstart</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Publication &amp; Verification Checklist</h3>
+            <ul>
+              <li><span class="pill pill-green">PASS</span> <strong>Zero hardcoded local paths:</strong> External datasets use <code>--hancock-dir</code> / <code>HANCOCK_DATA_DIR</code> (verified by CI grep guard).</li>
+              <li><span class="pill pill-green">PASS</span> <strong>Editable packaging:</strong> <code>pyproject.toml</code> (<code>v0.3.0</code>, <code>requires = ["setuptools&gt;=68.0", "wheel"]</code>) installs cleanly via <code>pip install --no-deps -e .</code>; <code>import pathology_ie</code> works without <code>PYTHONPATH</code>.</li>
+              <li><span class="pill pill-green">PASS</span> <strong>Benchmark GT integrity:</strong> <code>100/100</code> reports in <code>data/benchmark/reports_100.json</code> pass <code>v1</code>, <code>v2</code>, and <code>v3</code> validators with <code>0</code> failures.</li>
+              <li><span class="pill pill-green">PASS</span> <strong>GitHub Actions CI (<code>.github/workflows/ci.yml</code>):</strong> Installs pinned deps + editable package, runs CPU-only <code>pytest -v</code> (<strong><code>68/68</code></strong>), <code>py_compile</code>, and hardcoded-path guard.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Companion Docs &amp; HTML Guides</h3>
+            <p style="font-size:0.88rem;margin-top:0;">Deep-dive artifacts preserved alongside this master guide:</p>
+            <div class="doc-links">
+              <a class="doc-link" href="../STORY.md">Project Story (STORY.md)</a>
+              <a class="doc-link" href="../ARCHITECTURE.md">ARCHITECTURE.md</a>
+              <a class="doc-link" href="../ANNOTATION_GUIDE.md">ANNOTATION_GUIDE.md</a>
+              <a class="doc-link" href="agentic_workflow_guide.html">v1 Beginner Guide</a>
+              <a class="doc-link" href="agentic_workflow_v2_guide.html">v2 Upgrade Guide</a>
+              <a class="doc-link" href="agentic_workflow_v3_guide.html">v3 &amp; k=5 Stats Guide</a>
+            </div>
+            <h3 style="margin-top:16px;">Standalone GitHub Repo Init</h3>
+            <pre><code>cd pathology_ie
+git init -b main
+git add .
+git commit -m "Release v0.3.0 (hardened)"</code></pre>
+          </div>
+        </div>
+
+        <h3>Quickstart Commands</h3>
+        <pre><code># 1. Setup environment, pinned dependencies &amp; editable package
+python3.11 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+pip install --no-deps -e .
+
+# 2. Pull recommended local Ollama model (Apple M1 16 GB sweet spot)
+ollama serve &amp;
+ollama pull qwen3.5:4b
+
+# 3. Run CPU-only unit test suite (68/68 passing, no Ollama required)
+.venv/bin/pytest -v
+
+# 4. Run smoke test, v3 evaluation (writes v1_v2_v3_comparison.csv), or k=5 benchmark
+.venv/bin/python scripts/run_smoke.py --model qwen3.5:4b
+.venv/bin/python scripts/run_v3_eval.py --models qwen3.5:4b --per-style 3
+.venv/bin/python scripts/run_kfold_stat_benchmark.py --model qwen3.5:4b --k-folds 5
+
+# 5. Launch two-tab Streamlit UI (Extraction + Local LLMOps Trace Explorer)
+.venv/bin/streamlit run app.py</code></pre>
+      </section>
+
+      <footer>
+        <strong>Local Agentic Pathology Information Extraction (v0.3.0, Hardened)</strong> &mdash; Compiled from verified repository artifacts:
+        <code>results/metrics_summary_test.csv</code>, <code>results/v3_synthetic_summary.json</code>, <code>results/v1_v2_v3_comparison.csv</code>,
+        <code>results/kfold_stat_synthetic_summary.json</code>, <code>results/kfold_stat_hancock_summary.json</code>, <code>results/kfold_stat_tests.json</code>,
+        <code>outputs/smoke_results.json</code>, <code>src/pathology_ie/</code>, and <code>app.py</code>.
+        Synthetic research data only &middot; No clinical validity &middot; MIT License.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

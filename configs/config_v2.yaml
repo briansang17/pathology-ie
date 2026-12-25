@@ -1,0 +1,178 @@
+# Pathology Information Extraction — v2 Configuration
+# Isolated from v1 (configs/config.yaml and configs/config_8k.yaml remain untouched).
+# Adds: snap_threshold (deterministic snap-to-exact-span), boilerplate suppression patterns,
+# universal AJCC/UICC R/L/V/Pn notation keywords, and num_ctx: 8192 (M1 16 GB safe for qwen3.5:4b).
+
+project:
+  name: pathology-ie-v2
+  config_version: "2.0.0"
+
+ollama:
+  base_url: "http://127.0.0.1:11434"
+  request_timeout_seconds: 240
+  keep_alive: "10m"
+  inference:
+    temperature: 0.0
+    seed: 42
+    num_ctx: 8192
+    expected_output_tokens_extraction: 1024
+    expected_output_tokens_repair: 384
+    chars_per_token_estimate: 3.0
+    disable_thinking: true
+
+models:
+  default_model: "qwen3.5:4b"
+  registry:
+    qwen3.5:2b:
+      tier: "small"
+      tag: "qwen3.5:2b"
+      approx_size_gb: 2.68
+      supports_thinking: true
+      notes: "Small dense model."
+    gemma3:1b:
+      tier: "small_reference"
+      tag: "gemma3:1b"
+      approx_size_gb: 0.81
+      supports_thinking: false
+      notes: "Compact reference model."
+    qwen3.5:4b:
+      tier: "mid"
+      tag: "qwen3.5:4b"
+      approx_size_gb: 3.32
+      supports_thinking: true
+      notes: "Recommended M1 16 GB sweet spot."
+    gemma4:e2b:
+      tier: "mid"
+      tag: "gemma4:e2b"
+      approx_size_gb: 4.59
+      supports_thinking: true
+      notes: "Effective 2B edge model."
+    qwen3.5:9b:
+      tier: "upper_bound_offline"
+      tag: "qwen3.5:9b"
+      approx_size_gb: 6.55
+      supports_thinking: true
+      notes: "Upper bound offline evaluation only."
+
+verification:
+  fuzzy_threshold: 90.0
+  # v2: Deterministic snap-to-exact-span if rapidfuzz >= snap_threshold AND passes all semantic checks
+  min_evidence_chars: 2
+  size_tolerance_mm: 0.5
+
+v2:
+  snap_threshold: 94.0
+  # Boilerplate / recommendation patterns: suppress missed-finding repair ONLY if
+  # EVERY sentence containing the field's keyword matches one of these patterns.
+  boilerplate_patterns:
+    - '\brecommended\s+for\b'
+    - '\bcomplete\s+excision\s+recommended\b'
+    - '\badditional\s+excision\s+recommended\b'
+    - '\bpending\b'
+    - '\belectronically\s+signed\b'
+    - '\belectronically\s+authenticated\b'
+    - '\bnot\s+stated\s+on\s+this\s+limited\b'
+    - '\bfor\s+complete\s+(?:margin|staging|lymph\s+node)\b'
+
+agent:
+  max_repair_attempts_per_field: 2
+  coupled_field_groups:
+    lymph_nodes:
+      - lymph_node_status
+      - positive_lymph_nodes
+      - examined_lymph_nodes
+
+# Universal AJCC/UICC keywords (incl. standard R0/R1/R2/RX, L0/L1, V0/V1, Pn0/Pn1)
+field_keywords:
+  tumor_type:
+    - '\bcarcinoma\b'
+    - '\badenocarcinoma\b'
+    - '\bsarcoma\b'
+    - '\bmelanoma\b'
+    - '\blymphoma\b'
+    - '\bglioblastoma\b'
+    - '\bmesothelioma\b'
+    - '\bhistologic\s+type\b'
+    - '\btumou?r\s+type\b'
+    - '\bhistopathologic\s+type\b'
+  tumor_site:
+    - '\btumou?r\s+site\b'
+    - '\bprimary\s+site\b'
+    - '\banatomic\s+site\b'
+    - '\bspecimen\s+site\b'
+    - '\b(?:breast|lung|pulmonary|colon|colonic|rectum|rectal|prostate|kidney|renal|liver|hepatic|thyroid|pancreas|pancreatic|stomach|gastric|ovary|ovarian|uterus|endometrium|endometrial|bladder|esophagus|esophageal|brain|skin|larynx|oropharynx|hypopharynx|oral\s+cavity)\b'
+  tumor_size:
+    - '\btumou?r\s+size\b'
+    - '\bgreatest\s+(?:dimension|diameter)\b'
+    - '\bmaximum\s+(?:dimension|diameter|size)\b'
+    - '\bmeasur(?:es|ing|ement)\b'
+    - '\b\d+(?:\.\d+)?\s*(?:x|×)\s*\d+(?:\.\d+)?(?:\s*(?:x|×)\s*\d+(?:\.\d+)?)?\s*(?:cm|mm)\b'
+    - '\b\d+(?:\.\d+)?\s*(?:cm|mm)\b'
+  histologic_grade:
+    - '\bgrade\b'
+    - '\bnottingham\b'
+    - '\bbloom\b'
+    - '\bfuhrman\b'
+    - '\bgleason\b'
+    - '\bgrade\s+group\b'
+    - '\bnuclear\s+grade\b'
+    - '\b(?:well|moderately|poorly|un)[\s-]*differentiated\b'
+    - '\b(?:low|high)[\s-]*grade\b'
+    - '\bG[1-4X]\b'
+  histologic_subtype:
+    - '\bsubtype\b'
+    - '\bvariant\b'
+    - '\bno\s+special\s+type\b'
+    - '\bNST\b'
+    - '\b(?:mucinous|papillary|tubular|lobular|acinar|solid|micropapillary|cribriform|medullary|serous|endometrioid|clear\s+cell|chromophobe|signet[\s-]*ring|lepidic|conventional|keratinizing|basaloid|sarcomatoid)\b'
+  margin_status:
+    - '\bmargins?\b'
+    - '\binked\b'
+    - '\bresection\s+(?:margins?|edges?|status)\b'
+    - '\bsurgical\s+(?:margins?|edges?)\b'
+    - '\bR[012X]\b'
+  lymph_node_status:
+    - '\blymph\s+nodes?\b'
+    - '\bsentinel\s+nodes?\b'
+    - '\bnodal\s+(?:status|metastasis|metastases|involvement)\b'
+    - '\b[yr]?p?N[0-3X][a-c]?\b'
+    - '\b\d+\s*(?:/|of)\s*\d+\s*(?:regional\s+|sentinel\s+|axillary\s+|pelvic\s+|cervical\s+)?(?:lymph\s+)?nodes?\b'
+  positive_lymph_nodes:
+    - '\blymph\s+nodes?\b'
+    - '\bsentinel\s+nodes?\b'
+    - '\bpositive\s+(?:lymph\s+)?nodes?\b'
+    - '\bnodes?\s+(?:positive|involved|with\s+metasta)\b'
+    - '\b\d+\s*(?:/|of)\s*\d+\s*(?:regional\s+|sentinel\s+|axillary\s+|pelvic\s+|cervical\s+)?(?:lymph\s+)?nodes?\b'
+  examined_lymph_nodes:
+    - '\blymph\s+nodes?\b'
+    - '\bsentinel\s+nodes?\b'
+    - '\bnodes?\s+(?:examined|identified|sampled|recovered|evaluated|resected)\b'
+    - '\b\d+\s*(?:/|of)\s*\d+\s*(?:regional\s+|sentinel\s+|axillary\s+|pelvic\s+|cervical\s+)?(?:lymph\s+)?nodes?\b'
+  lymphovascular_invasion:
+    - '\blympho?[\s-]?vascular\b'
+    - '\blymph[\s-]*vascular\b'
+    - '\bangiolymphatic\b'
+    - '\bvascular\s+invasion\b'
+    - '\blymphatic\s+invasion\b'
+    - '\bvenous\s+invasion\b'
+    - '\bLVI\b'
+    - '\bLVSI\b'
+    - '\bEMVI\b'
+    - '\b[LV][01X]\b'
+  perineural_invasion:
+    - '\bperineural\b'
+    - '\bneural\s+invasion\b'
+    - '\bPNI\b'
+    - '\bPn[01X]\b'
+  pathologic_stage:
+    - '\bpathologic(?:al)?\s+stage\b'
+    - '\bAJCC\b'
+    - '\bTNM\b'
+    - '\bstage\s+(?:0|I{1,3}[A-C]?|IV[A-C]?)\b'
+    - '\b[yr]?pT[0-4xX][a-d]?\b'
+    - '\b[yr]?pN[0-3xX][a-c]?\b'
+    - '\b[yr]?pM[01xX]\b'
+
+logging:
+  level: "INFO"
+  json_format: true

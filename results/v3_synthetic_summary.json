@@ -1,0 +1,36 @@
+[
+  {
+    "version": "v3",
+    "dataset": "synthetic_test",
+    "model": "qwen3.5:4b",
+    "ollama_version": "0.30.7",
+    "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "n_docs": 12,
+    "overall_accuracy": 0.9306,
+    "acc_ci95_low": 0.8889,
+    "acc_ci95_high": 0.9653,
+    "mean_cat_balanced_accuracy": 0.9529,
+    "mean_cat_macro_f1": 0.9133,
+    "evidence_coverage": 1.0,
+    "unsupported_claim_rate": 0.0,
+    "false_null_rate": 0.0288,
+    "unresolved_fields_total": 1,
+    "snapped_fields_total": 1,
+    "canonicalized_grades_total": 1,
+    "grounded_evidence_total": 1,
+    "suppressed_missed_total": 19,
+    "doc_tiers": {
+      "auto_accept": 5,
+      "needs_review": 6,
+      "unresolved_abstain": 1
+    },
+    "ctx_counts": {
+      "4096": 12
+    },
+    "avg_seconds_per_doc": 48.24,
+    "avg_llm_calls": 2.5,
+    "avg_prompt_tokens_per_doc": 1749.2,
+    "avg_eval_tokens_per_doc": 490.2,
+    "effective_eval_tok_per_sec": 10.16
+  }
+]

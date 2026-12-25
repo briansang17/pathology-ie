@@ -1,0 +1,23 @@
+SURGICAL PATHOLOGY REPORT
+SPECIMEN: Left breast lumpectomy and axillary lymph node dissection
+
+CLINICAL HISTORY:
+58-year-old female with left breast mass on screening mammography.
+
+GROSS DESCRIPTION:
+Received is an oriented left breast lumpectomy specimen measuring 8.5 x 6.0 x 4.2 cm.
+Sectioning reveals a firm tan-white mass measuring 2.4 x 1.8 x 1.5 cm.
+
+FINAL DIAGNOSIS:
+A. Left breast, upper outer quadrant, lumpectomy:
+- Tumor type: Invasive ductal carcinoma (no special type)
+- Tumor size: Invasive component measures 2.4 cm in greatest dimension; associated high-grade ductal carcinoma in situ (DCIS) spans 4.2 cm.
+- Histologic grade: Nottingham histologic grade 2 (tubules 3, nuclei 2, mitoses 1; total score 6/9).
+- Surgical margins: All surgical margins are uninvolved by invasive carcinoma; closest distance is 1 mm from the posterior margin.
+- Lymphovascular invasion: None identified.
+
+B. Left axillary lymph nodes, dissection:
+- Metastatic carcinoma identified in 2 of 18 axillary lymph nodes (2/18 positive).
+
+PATHOLOGIC STAGE:
+AJCC pathologic stage: pT2N1a.

@@ -1,0 +1,222 @@
+[
+  {
+    "doc_id": "chk_syn_01_breast",
+    "style": "synoptic",
+    "split": "dev",
+    "organ": "breast",
+    "report_text": "SURGICAL PATHOLOGY REPORT — SYNOPTIC SUMMARY\n\nSPECIMEN: Right breast lumpectomy and sentinel lymph node biopsy.\n\n- Primary Site: Right breast, lower inner quadrant\n- Histologic Type: Invasive ductal carcinoma\n- Histologic Subtype: No special type (NST)\n- Tumor Size (greatest dimension of invasive component): 1.8 cm\n- Histologic Grade (Nottingham): Grade 2 (score 6/9)\n- Surgical Margins: All margins negative for invasive carcinoma (closest distance: 4 mm, anterior margin)\n- Lymphovascular Invasion (LVI): Not identified\n- Perineural Invasion (PNI): Not identified\n- Regional Lymph Nodes: 0 of 3 sentinel lymph nodes positive for metastatic carcinoma\n- Pathologic Stage (AJCC 8th ed.): pT1c pN0\n",
+    "ground_truth": {
+      "tumor_type": {"value": "invasive ductal carcinoma", "evidence": "Histologic Type: Invasive ductal carcinoma"},
+      "tumor_site": {"value": "right breast, lower inner quadrant", "evidence": "Primary Site: Right breast, lower inner quadrant"},
+      "tumor_size": {"value": 1.8, "unit": "cm", "evidence": "Tumor Size (greatest dimension of invasive component): 1.8 cm"},
+      "histologic_grade": {"value": "G2", "evidence": "Histologic Grade (Nottingham): Grade 2 (score 6/9)"},
+      "histologic_subtype": {"value": "no special type", "evidence": "Histologic Subtype: No special type (NST)"},
+      "margin_status": {"value": "negative", "evidence": "Surgical Margins: All margins negative for invasive carcinoma (closest distance: 4 mm, anterior margin)"},
+      "lymph_node_status": {"value": "negative", "evidence": "0 of 3 sentinel lymph nodes positive for metastatic carcinoma"},
+      "positive_lymph_nodes": {"value": 0, "evidence": "0 of 3 sentinel lymph nodes positive for metastatic carcinoma"},
+      "examined_lymph_nodes": {"value": 3, "evidence": "0 of 3 sentinel lymph nodes positive for metastatic carcinoma"},
+      "lymphovascular_invasion": {"value": "absent", "evidence": "Lymphovascular Invasion (LVI): Not identified"},
+      "perineural_invasion": {"value": "absent", "evidence": "Perineural Invasion (PNI): Not identified"},
+      "pathologic_stage": {"value": "pT1c pN0", "evidence": "Pathologic Stage (AJCC 8th ed.): pT1c pN0"}
+    },
+    "annotation_notes": "Baseline synoptic breast case. Note 'closest distance: 4 mm' WITHOUT the word 'close' -> margin_status='negative'."
+  },
+  {
+    "doc_id": "chk_syn_02_prostate",
+    "style": "synoptic",
+    "split": "dev",
+    "organ": "prostate",
+    "report_text": "PROSTATECTOMY PATHOLOGY CHECKLIST\n\nSPECIMEN RECEIVED: Radical retropubic prostatectomy with bilateral pelvic lymphadenectomy.\n\nTumor Site: Prostate, left apex and mid-gland\nHistologic Type: Acinar adenocarcinoma\nHistologic Subtype: Acinar\nDominant Tumor Size: 22 mm\nGrade: Gleason score 3+4=7 (ISUP Grade Group 2)\nMargin Status: Positive at left apical inked margin\nLymphovascular Invasion: Present\nPerineural Invasion: Present\nLymph Nodes: 1/14 pelvic lymph nodes positive for metastasis\nAJCC Pathologic Stage: pT2 pN1\n",
+    "ground_truth": {
+      "tumor_type": {"value": "acinar adenocarcinoma", "evidence": "Histologic Type: Acinar adenocarcinoma"},
+      "tumor_site": {"value": "prostate, left apex and mid-gland", "evidence": "Tumor Site: Prostate, left apex and mid-gland"},
+      "tumor_size": {"value": 22.0, "unit": "mm", "evidence": "Dominant Tumor Size: 22 mm"},
+      "histologic_grade": {"value": "grade_group_2", "evidence": "Grade: Gleason score 3+4=7 (ISUP Grade Group 2)"},
+      "histologic_subtype": {"value": "acinar", "evidence": "Histologic Subtype: Acinar"},
+      "margin_status": {"value": "positive", "evidence": "Margin Status: Positive at left apical inked margin"},
+      "lymph_node_status": {"value": "positive", "evidence": "1/14 pelvic lymph nodes positive for metastasis"},
+      "positive_lymph_nodes": {"value": 1, "evidence": "1/14 pelvic lymph nodes positive for metastasis"},
+      "examined_lymph_nodes": {"value": 14, "evidence": "1/14 pelvic lymph nodes positive for metastasis"},
+      "lymphovascular_invasion": {"value": "present", "evidence": "Lymphovascular Invasion: Present"},
+      "perineural_invasion": {"value": "present", "evidence": "Perineural Invasion: Present"},
+      "pathologic_stage": {"value": "pT2 pN1", "evidence": "AJCC Pathologic Stage: pT2 pN1"}
+    },
+    "annotation_notes": "Synoptic prostate case testing mm units, Gleason 3+4=7 -> grade_group_2, and positive margin/nodes."
+  },
+  {
+    "doc_id": "chk_syn_03_colon",
+    "style": "synoptic",
+    "split": "test",
+    "organ": "colon",
+    "report_text": "COLORECTAL CARCINOMA — CAP SYNOPTIC PROTOCOL\n\nPrimary Tumor Site: Ascending colon\nHistologic Type: Adenocarcinoma\nHistologic Subtype: Mucinous\nTumor Size (greatest dimension): 5.1 x 3.8 x 2.4 cm\nHistologic Grade: G3 (poorly differentiated)\nMargins (proximal, distal, mesenteric): All margins uninvolved by invasive carcinoma\nLymphovascular Invasion: None\nPerineural Invasion: None\nLymph Node Examination: 2 of 21 regional lymph nodes involved by metastatic carcinoma\nStage: Stage IIIB\n",
+    "ground_truth": {
+      "tumor_type": {"value": "adenocarcinoma", "evidence": "Histologic Type: Adenocarcinoma"},
+      "tumor_site": {"value": "ascending colon", "evidence": "Primary Tumor Site: Ascending colon"},
+      "tumor_size": {"value": 5.1, "unit": "cm", "evidence": "Tumor Size (greatest dimension): 5.1 x 3.8 x 2.4 cm"},
+      "histologic_grade": {"value": "G3", "evidence": "Histologic Grade: G3 (poorly differentiated)"},
+      "histologic_subtype": {"value": "mucinous", "evidence": "Histologic Subtype: Mucinous"},
+      "margin_status": {"value": "negative", "evidence": "All margins uninvolved by invasive carcinoma"},
+      "lymph_node_status": {"value": "positive", "evidence": "2 of 21 regional lymph nodes involved by metastatic carcinoma"},
+      "positive_lymph_nodes": {"value": 2, "evidence": "2 of 21 regional lymph nodes involved by metastatic carcinoma"},
+      "examined_lymph_nodes": {"value": 21, "evidence": "2 of 21 regional lymph nodes involved by metastatic carcinoma"},
+      "lymphovascular_invasion": {"value": "absent", "evidence": "Lymphovascular Invasion: None"},
+      "perineural_invasion": {"value": "absent", "evidence": "Perineural Invasion: None"},
+      "pathologic_stage": {"value": "Stage IIIB", "evidence": "Stage: Stage IIIB"}
+    },
+    "annotation_notes": "Synoptic colon case testing 3D tumor size (largest=5.1 cm -> 51 mm) and 'None' -> 'absent' for LVI/PNI."
+  },
+  {
+    "doc_id": "chk_nar_01_lung",
+    "style": "narrative",
+    "split": "dev",
+    "organ": "lung",
+    "report_text": "FINAL PATHOLOGIC DIAGNOSIS:\nRight lower lobectomy with mediastinal lymph node dissection reveals a moderately differentiated invasive lung adenocarcinoma with predominant papillary architecture, measuring 2.9 x 2.1 x 1.4 cm in greatest dimensions. Bronchial, vascular, and parenchymal resection margins are free of carcinoma. LVI is not identified; however, PNI is present in peribronchial nerve twigs. Evaluation of the hilar and mediastinal lymphadenectomy specimen shows 0 of 16 regional lymph nodes with metastatic disease (negative for carcinoma). The pathologic stage is pT1c pN0.\n",
+    "ground_truth": {
+      "tumor_type": {"value": "invasive lung adenocarcinoma", "evidence": "moderately differentiated invasive lung adenocarcinoma"},
+      "tumor_site": {"value": "right lower lobe", "evidence": "Right lower lobectomy"},
+      "tumor_size": {"value": 2.9, "unit": "cm", "evidence": "measuring 2.9 x 2.1 x 1.4 cm"},
+      "histologic_grade": {"value": "G2", "evidence": "moderately differentiated invasive lung adenocarcinoma"},
+      "histologic_subtype": {"value": "papillary", "evidence": "predominant papillary architecture"},
+      "margin_status": {"value": "negative", "evidence": "Bronchial, vascular, and parenchymal resection margins are free of carcinoma."},
+      "lymph_node_status": {"value": "negative", "evidence": "0 of 16 regional lymph nodes with metastatic disease (negative for carcinoma)."},
+      "positive_lymph_nodes": {"value": 0, "evidence": "0 of 16 regional lymph nodes with metastatic disease (negative for carcinoma)."},
+      "examined_lymph_nodes": {"value": 16, "evidence": "0 of 16 regional lymph nodes with metastatic disease (negative for carcinoma)."},
+      "lymphovascular_invasion": {"value": "absent", "evidence": "LVI is not identified"},
+      "perineural_invasion": {"value": "present", "evidence": "PNI is present in peribronchial nerve twigs."},
+      "pathologic_stage": {"value": "pT1c pN0", "evidence": "The pathologic stage is pT1c pN0."}
+    },
+    "annotation_notes": "Narrative lung case using abbreviations (LVI, PNI), verbal grade ('moderately differentiated' -> G2), and negated LVI alongside positive PNI."
+  },
+  {
+    "doc_id": "chk_nar_02_stomach",
+    "style": "narrative",
+    "split": "dev",
+    "organ": "stomach",
+    "report_text": "MICROSCOPIC & FINAL REPORT:\nThe distal gastrectomy specimen contains an ulcerated gastric adenocarcinoma, signet-ring cell subtype, situated in the gastric antrum. The neoplasm spans 4.2 cm maximally and is poorly differentiated. There is no evidence of LVI or PNI on routine H&E sections. The proximal and duodenal resection edges are uninvolved by malignant cells. Metastatic adenocarcinoma is present in 4 of 23 perigastric lymph nodes. No overall AJCC pathologic stage group is assigned in this report.\n",
+    "ground_truth": {
+      "tumor_type": {"value": "gastric adenocarcinoma", "evidence": "gastric adenocarcinoma, signet-ring cell subtype"},
+      "tumor_site": {"value": "gastric antrum", "evidence": "situated in the gastric antrum"},
+      "tumor_size": {"value": 4.2, "unit": "cm", "evidence": "The neoplasm spans 4.2 cm maximally"},
+      "histologic_grade": {"value": "G3", "evidence": "poorly differentiated"},
+      "histologic_subtype": {"value": "signet-ring cell", "evidence": "signet-ring cell subtype"},
+      "margin_status": {"value": "negative", "evidence": "The proximal and duodenal resection edges are uninvolved by malignant cells."},
+      "lymph_node_status": {"value": "positive", "evidence": "Metastatic adenocarcinoma is present in 4 of 23 perigastric lymph nodes."},
+      "positive_lymph_nodes": {"value": 4, "evidence": "Metastatic adenocarcinoma is present in 4 of 23 perigastric lymph nodes."},
+      "examined_lymph_nodes": {"value": 23, "evidence": "Metastatic adenocarcinoma is present in 4 of 23 perigastric lymph nodes."},
+      "lymphovascular_invasion": {"value": "absent", "evidence": "There is no evidence of LVI or PNI on routine H&E sections."},
+      "perineural_invasion": {"value": "absent", "evidence": "There is no evidence of LVI or PNI on routine H&E sections."},
+      "pathologic_stage": {"value": null, "evidence": null}
+    },
+    "annotation_notes": "Narrative stomach case with shared negation ('no evidence of LVI or PNI'), 'resection edges' synonym, and explicitly unreported stage -> null."
+  },
+  {
+    "doc_id": "chk_nar_03_kidney",
+    "style": "narrative",
+    "split": "test",
+    "organ": "kidney",
+    "report_text": "SURGICAL PATHOLOGY NARRATIVE:\nExamination of the left radical nephrectomy demonstrates clear cell renal cell carcinoma involving the upper pole of the left kidney, measuring 6.4 x 5.0 x 4.6 cm. The tumor exhibits WHO/ISUP nuclear grade 3 features. Both vascular and lymphatic space invasion are identified in the renal sinus fat (LVI positive), while perineural invasion is equivocal/indeterminate due to cautery artifact. All surgical margins including the renal vein and ureteral edges are clear of tumor. Regional lymph nodes were not sampled.\n",
+    "ground_truth": {
+      "tumor_type": {"value": "clear cell renal cell carcinoma", "evidence": "clear cell renal cell carcinoma involving the upper pole of the left kidney"},
+      "tumor_site": {"value": "left kidney, upper pole", "evidence": "upper pole of the left kidney"},
+      "tumor_size": {"value": 6.4, "unit": "cm", "evidence": "measuring 6.4 x 5.0 x 4.6 cm"},
+      "histologic_grade": {"value": "G3", "evidence": "WHO/ISUP nuclear grade 3"},
+      "histologic_subtype": {"value": "clear cell", "evidence": "clear cell renal cell carcinoma"},
+      "margin_status": {"value": "negative", "evidence": "All surgical margins including the renal vein and ureteral edges are clear of tumor."},
+      "lymph_node_status": {"value": null, "evidence": null},
+      "positive_lymph_nodes": {"value": null, "evidence": null},
+      "examined_lymph_nodes": {"value": null, "evidence": null},
+      "lymphovascular_invasion": {"value": "present", "evidence": "Both vascular and lymphatic space invasion are identified in the renal sinus fat (LVI positive)"},
+      "perineural_invasion": {"value": "indeterminate", "evidence": "perineural invasion is equivocal/indeterminate due to cautery artifact."},
+      "pathologic_stage": {"value": null, "evidence": null}
+    },
+    "annotation_notes": "Narrative kidney case with indeterminate PNI, LVI present, and unsampled lymph nodes -> null (NOT negative)."
+  },
+  {
+    "doc_id": "chk_inc_01_thyroid",
+    "style": "incomplete",
+    "split": "dev",
+    "organ": "thyroid",
+    "report_text": "OUTSIDE BIOPSY CONSULTATION:\nLeft thyroid lobe, core needle biopsy:\nPapillary thyroid carcinoma, follicular variant.\nComment: Molecular testing pending. Complete excision recommended for staging and margin evaluation.\n",
+    "ground_truth": {
+      "tumor_type": {"value": "papillary thyroid carcinoma", "evidence": "Papillary thyroid carcinoma, follicular variant."},
+      "tumor_site": {"value": "left thyroid lobe", "evidence": "Left thyroid lobe, core needle biopsy:"},
+      "tumor_size": {"value": null, "unit": null, "evidence": null},
+      "histologic_grade": {"value": null, "evidence": null},
+      "histologic_subtype": {"value": "follicular variant", "evidence": "follicular variant"},
+      "margin_status": {"value": null, "evidence": null},
+      "lymph_node_status": {"value": null, "evidence": null},
+      "positive_lymph_nodes": {"value": null, "evidence": null},
+      "examined_lymph_nodes": {"value": null, "evidence": null},
+      "lymphovascular_invasion": {"value": null, "evidence": null},
+      "perineural_invasion": {"value": null, "evidence": null},
+      "pathologic_stage": {"value": null, "evidence": null}
+    },
+    "annotation_notes": "Incomplete core biopsy report. Note word 'margin' and 'staging' appear in comment, testing that missed-finding check confirms null without hallucinating."
+  },
+  {
+    "doc_id": "chk_inc_02_pancreas",
+    "style": "incomplete",
+    "split": "test",
+    "organ": "pancreas",
+    "report_text": "PRELIMINARY PATHOLOGY NOTE:\nSpecimen: Pancreatic head, needle core biopsy.\nDiagnosis: Invasive pancreatic ductal adenocarcinoma, high-grade.\nNote: Tumor size, lymphovascular invasion, perineural invasion, surgical margins, and nodal status are not stated on this limited biopsy specimen. Clinical staging cT2.\n",
+    "ground_truth": {
+      "tumor_type": {"value": "invasive pancreatic ductal adenocarcinoma", "evidence": "Invasive pancreatic ductal adenocarcinoma, high-grade."},
+      "tumor_site": {"value": "pancreatic head", "evidence": "Specimen: Pancreatic head, needle core biopsy."},
+      "tumor_size": {"value": null, "unit": null, "evidence": null},
+      "histologic_grade": {"value": "high", "evidence": "high-grade"},
+      "histologic_subtype": {"value": null, "evidence": null},
+      "margin_status": {"value": null, "evidence": null},
+      "lymph_node_status": {"value": null, "evidence": null},
+      "positive_lymph_nodes": {"value": null, "evidence": null},
+      "examined_lymph_nodes": {"value": null, "evidence": null},
+      "lymphovascular_invasion": {"value": null, "evidence": null},
+      "perineural_invasion": {"value": null, "evidence": null},
+      "pathologic_stage": {"value": null, "evidence": null}
+    },
+    "annotation_notes": "Incomplete biopsy explicitly listing 'not stated' fields + clinical stage 'cT2' (must remain null, NOT pathologic_stage)."
+  },
+  {
+    "doc_id": "chk_adv_01_breast_dcis_close",
+    "style": "adversarial",
+    "split": "dev",
+    "organ": "breast",
+    "report_text": "SURGICAL PATHOLOGY REPORT\nSPECIMEN: Left breast mastectomy (gross dimensions: 16.0 x 13.5 x 4.5 cm) and axillary lymph node dissection.\n\nFINAL DIAGNOSIS:\nLeft breast, upper outer quadrant:\n- Histologic Type: Invasive lobular carcinoma, classic subtype.\n- Tumor Size: Invasive component measures 1.9 cm in greatest dimension. Extensive associated lobular carcinoma in situ (LCIS) and ductal carcinoma in situ (DCIS) span 5.6 cm.\n- Histologic Grade: Nottingham grade 1 (score 5/9).\n- Margins: Posterior surgical margin is close to invasive carcinoma at 0.8 mm (not involved); all other margins are negative.\n- Lymphovascular Invasion: Absent.\n- Perineural Invasion: Not identified.\n- Regional Lymph Nodes: 0 of 11 axillary lymph nodes negative on initial H&E.\n- Pathologic Stage: pT1c pN0.\n\nADDENDUM:\nFollowing additional deeper levels and cytokeratin (AE1/AE3) IHC on axillary lymph node block B3, a 1.2 mm micrometastasis is identified in 1 of 11 axillary lymph nodes (1/11 positive). The prior statement of 0 of 11 negative is superseded. Revised pathologic stage: pT1c pN1mi.\n",
+    "ground_truth": {
+      "tumor_type": {"value": "invasive lobular carcinoma", "evidence": "Histologic Type: Invasive lobular carcinoma, classic subtype."},
+      "tumor_site": {"value": "left breast, upper outer quadrant", "evidence": "Left breast, upper outer quadrant:"},
+      "tumor_size": {"value": 1.9, "unit": "cm", "evidence": "Invasive component measures 1.9 cm in greatest dimension."},
+      "histologic_grade": {"value": "G1", "evidence": "Nottingham grade 1 (score 5/9)."},
+      "histologic_subtype": {"value": "classic subtype", "evidence": "classic subtype"},
+      "margin_status": {"value": "close", "evidence": "Posterior surgical margin is close to invasive carcinoma at 0.8 mm (not involved)"},
+      "lymph_node_status": {"value": "positive", "evidence": "a 1.2 mm micrometastasis is identified in 1 of 11 axillary lymph nodes (1/11 positive)."},
+      "positive_lymph_nodes": {"value": 1, "evidence": "1 of 11 axillary lymph nodes (1/11 positive)."},
+      "examined_lymph_nodes": {"value": 11, "evidence": "1 of 11 axillary lymph nodes (1/11 positive)."},
+      "lymphovascular_invasion": {"value": "absent", "evidence": "Lymphovascular Invasion: Absent."},
+      "perineural_invasion": {"value": "absent", "evidence": "Perineural Invasion: Not identified."},
+      "pathologic_stage": {"value": "pT1c pN1mi", "evidence": "Revised pathologic stage: pT1c pN1mi."}
+    },
+    "annotation_notes": "Adversarial multi-trap case: (1) gross size 16.0 cm vs in situ 5.6 cm vs INVASIVE 1.9 cm; (2) explicit 'close' margin (not negative); (3) Addendum overrides lymph nodes (0/11 -> 1/11 positive micrometastasis) and stage (pT1c pN0 -> pT1c pN1mi)."
+  },
+  {
+    "doc_id": "chk_adv_02_endometrium_multitumor",
+    "style": "adversarial",
+    "split": "test",
+    "organ": "uterus",
+    "report_text": "FINAL DIAGNOSIS (AMENDED REPORT):\nUterus, cervix, bilateral tubes and ovaries, hysterectomy:\n1. Tumor A (fundal endometrium): Endometrioid adenocarcinoma, measuring 3.8 cm, FIGO grade 2, invading deep myometrium (pathologic stage pT1b). LVI is present. PNI is absent. Cervical stromal and vaginal margins are involved (positive for carcinoma).\n2. Tumor B (lower uterine segment): Separate smaller endometrioid adenocarcinoma, measuring 1.4 cm, FIGO grade 1, pathologic stage pT1a.\n\nAMENDMENT:\nUpon review of the prior preliminary report, the cervical resection margin is re-classified as uninvolved (negative for carcinoma), superseding the earlier statement of positive margin. All other findings remain unchanged.\n\nRegional lymph nodes: No pelvic lymph nodes submitted (pNX).\n",
+    "ground_truth": {
+      "tumor_type": {"value": "endometrioid adenocarcinoma", "evidence": "Endometrioid adenocarcinoma, measuring 3.8 cm"},
+      "tumor_site": {"value": "fundal endometrium", "evidence": "Tumor A (fundal endometrium):"},
+      "tumor_size": {"value": 3.8, "unit": "cm", "evidence": "measuring 3.8 cm"},
+      "histologic_grade": {"value": "G2", "evidence": "FIGO grade 2"},
+      "histologic_subtype": {"value": null, "evidence": null},
+      "margin_status": {"value": "negative", "evidence": "the cervical resection margin is re-classified as uninvolved (negative for carcinoma)"},
+      "lymph_node_status": {"value": null, "evidence": null},
+      "positive_lymph_nodes": {"value": null, "evidence": null},
+      "examined_lymph_nodes": {"value": null, "evidence": null},
+      "lymphovascular_invasion": {"value": "present", "evidence": "LVI is present."},
+      "perineural_invasion": {"value": "absent", "evidence": "PNI is absent."},
+      "pathologic_stage": {"value": "pT1b", "evidence": "pathologic stage pT1b"}
+    },
+    "annotation_notes": "Adversarial multi-tumor + amendment + pNX case: (1) Tumor A (pT1b, 3.8 cm, G2) selected over Tumor B (pT1a, 1.4 cm, G1); (2) Amendment flips margin_status from positive -> negative; (3) No lymph nodes submitted (pNX) -> null."
+  }
+]

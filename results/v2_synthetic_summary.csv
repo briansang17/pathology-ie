@@ -1,0 +1,2 @@
+version,dataset,model,ollama_version,model_digest,n_docs,overall_accuracy,acc_ci95_low,acc_ci95_high,mean_cat_balanced_accuracy,mean_cat_macro_f1,evidence_coverage,unsupported_claim_rate,false_null_rate,unresolved_fields_total,snapped_fields_total,boilerplate_suppressed_total,avg_seconds_per_doc,avg_llm_calls
+v2,synthetic_test,qwen3.5:4b,0.30.7,d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04,12,0.8889,0.8472,0.9236,0.926,0.9124,1.0,0.0198,0.0481,5,0,12,74.53,3.83

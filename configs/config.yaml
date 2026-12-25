@@ -1,0 +1,175 @@
+# Pathology Information Extraction — Slice 1 Configuration
+# All model tags, Ollama runtime parameters, verification thresholds, and
+# missed-finding keyword lists live here (no hardcoded tags in Python code).
+
+project:
+  name: pathology-ie-slice1
+  config_version: "1.0.0"
+
+ollama:
+  # Local Ollama instance only (cloud hosts and :cloud tags are rejected loudly)
+  base_url: "http://127.0.0.1:11434"
+  request_timeout_seconds: 180
+  keep_alive: "10m"  # Keep active model loaded across documents in a run; explicitly unload before switching
+  inference:
+    temperature: 0.0
+    seed: 42
+    num_ctx: 4096
+    # Expected output token budget reserved when checking context-window fit (fail loudly if exceeded)
+    expected_output_tokens_extraction: 1024
+    expected_output_tokens_repair: 384
+    # Conservative chars-per-token divisor for pre-flight context overflow guard
+    chars_per_token_estimate: 3.0
+    # Top-level think=False passed for all models that support thinking mode
+    disable_thinking: true
+
+models:
+  # Verified against Ollama library manifests for Apple Silicon M1 (16 GB unified memory).
+  # Process strictly one model and one document at a time.
+  default_model: "qwen3.5:2b"
+  registry:
+    qwen3.5:2b:
+      tier: "small"
+      tag: "qwen3.5:2b"
+      approx_size_gb: 2.68
+      supports_thinking: true
+      notes: "Primary small dense model; fits comfortably in 16 GB unified memory."
+    gemma3:1b:
+      tier: "small_reference"
+      tag: "gemma3:1b"
+      approx_size_gb: 0.81
+      supports_thinking: false
+      notes: "Older compact reference model."
+    qwen3.5:4b:
+      tier: "mid"
+      tag: "qwen3.5:4b"
+      approx_size_gb: 3.32
+      supports_thinking: true
+      notes: "Mid-tier dense model; fits comfortably in 16 GB unified memory."
+    gemma4:e2b:
+      tier: "mid"
+      tag: "gemma4:e2b"
+      approx_size_gb: 4.59
+      supports_thinking: true
+      notes: "Effective 2B (5.1B total) edge model; fits in 16 GB unified memory. Alternative compact variant: gemma4:e2b-it-qat (~4.34 GB)."
+    gemma4:e2b-it-qat:
+      tier: "mid_compact"
+      tag: "gemma4:e2b-it-qat"
+      approx_size_gb: 4.34
+      supports_thinking: true
+      notes: "Optional QAT variant of gemma4:e2b for slightly extra memory headroom."
+    qwen3.5:9b:
+      tier: "upper_bound_offline"
+      tag: "qwen3.5:9b"
+      approx_size_gb: 6.55
+      supports_thinking: true
+      notes: "Optional upper bound for offline evaluation only; fits in 16 GB unified memory when run alone at num_ctx=4096."
+
+verification:
+  # Case-insensitive exact match on normalized text -> verified.
+  # rapidfuzz partial_ratio >= fuzzy_threshold without exact match -> fuzzy (flagged, NOT verified).
+  fuzzy_threshold: 90.0
+  min_evidence_chars: 2
+  size_tolerance_mm: 0.5
+
+agent:
+  max_repair_attempts_per_field: 2
+  # Coupled fields repaired jointly when any cross-field lymph-node rule fails
+  coupled_field_groups:
+    lymph_nodes:
+      - lymph_node_status
+      - positive_lymph_nodes
+      - examined_lymph_nodes
+
+# Field keywords/abbreviations for Review missed-finding detection AND Attempt 2
+# targeted passage extraction (adapted from pathology_text cue_trim.py & extract.py).
+# Entries are case-insensitive regex patterns.
+field_keywords:
+  tumor_type:
+    - '\bcarcinoma\b'
+    - '\badenocarcinoma\b'
+    - '\bsarcoma\b'
+    - '\bmelanoma\b'
+    - '\blymphoma\b'
+    - '\bglioblastoma\b'
+    - '\bmesothelioma\b'
+    - '\bhistologic\s+type\b'
+    - '\btumou?r\s+type\b'
+    - '\bhistopathologic\s+type\b'
+  tumor_site:
+    - '\btumou?r\s+site\b'
+    - '\bprimary\s+site\b'
+    - '\banatomic\s+site\b'
+    - '\bspecimen\s+site\b'
+    - '\b(?:breast|lung|pulmonary|colon|colonic|rectum|rectal|prostate|kidney|renal|liver|hepatic|thyroid|pancreas|pancreatic|stomach|gastric|ovary|ovarian|uterus|endometrium|endometrial|bladder|esophagus|esophageal|brain|skin)\b'
+  tumor_size:
+    - '\btumou?r\s+size\b'
+    - '\bgreatest\s+(?:dimension|diameter)\b'
+    - '\bmaximum\s+(?:dimension|diameter|size)\b'
+    - '\bmeasur(?:es|ing|ement)\b'
+    - '\b\d+(?:\.\d+)?\s*(?:x|×)\s*\d+(?:\.\d+)?(?:\s*(?:x|×)\s*\d+(?:\.\d+)?)?\s*(?:cm|mm)\b'
+    - '\b\d+(?:\.\d+)?\s*(?:cm|mm)\b'
+  histologic_grade:
+    - '\bgrade\b'
+    - '\bnottingham\b'
+    - '\bbloom\b'
+    - '\bfuhrman\b'
+    - '\bgleason\b'
+    - '\bgrade\s+group\b'
+    - '\bnuclear\s+grade\b'
+    - '\b(?:well|moderately|poorly|un)[\s-]*differentiated\b'
+    - '\b(?:low|high)[\s-]*grade\b'
+    - '\bG[1-4X]\b'
+  histologic_subtype:
+    - '\bsubtype\b'
+    - '\bvariant\b'
+    - '\bno\s+special\s+type\b'
+    - '\bNST\b'
+    - '\b(?:mucinous|papillary|tubular|lobular|acinar|solid|micropapillary|cribriform|medullary|serous|endometrioid|clear\s+cell|chromophobe|signet[\s-]*ring|lepidic|conventional)\b'
+  margin_status:
+    - '\bmargins?\b'
+    - '\binked\b'
+    - '\bresection\s+(?:margins?|edges?)\b'
+    - '\bsurgical\s+(?:margins?|edges?)\b'
+  lymph_node_status:
+    - '\blymph\s+nodes?\b'
+    - '\bsentinel\s+nodes?\b'
+    - '\bnodal\s+(?:status|metastasis|metastases|involvement)\b'
+    - '\bp?N[0-3X][a-c]?\b'
+    - '\b\d+\s*(?:/|of)\s*\d+\s*(?:regional\s+|sentinel\s+|axillary\s+|pelvic\s+)?(?:lymph\s+)?nodes?\b'
+  positive_lymph_nodes:
+    - '\blymph\s+nodes?\b'
+    - '\bsentinel\s+nodes?\b'
+    - '\bpositive\s+(?:lymph\s+)?nodes?\b'
+    - '\bnodes?\s+(?:positive|involved|with\s+metasta)\b'
+    - '\b\d+\s*(?:/|of)\s*\d+\s*(?:regional\s+|sentinel\s+|axillary\s+|pelvic\s+)?(?:lymph\s+)?nodes?\b'
+  examined_lymph_nodes:
+    - '\blymph\s+nodes?\b'
+    - '\bsentinel\s+nodes?\b'
+    - '\bnodes?\s+(?:examined|identified|sampled|recovered|evaluated)\b'
+    - '\b\d+\s*(?:/|of)\s*\d+\s*(?:regional\s+|sentinel\s+|axillary\s+|pelvic\s+)?(?:lymph\s+)?nodes?\b'
+  lymphovascular_invasion:
+    - '\blympho?[\s-]?vascular\b'
+    - '\bangiolymphatic\b'
+    - '\bvascular\s+invasion\b'
+    - '\blymphatic\s+invasion\b'
+    - '\bvenous\s+invasion\b'
+    - '\bLVI\b'
+    - '\bLVSI\b'
+    - '\bEMVI\b'
+  perineural_invasion:
+    - '\bperineural\b'
+    - '\bneural\s+invasion\b'
+    - '\bPNI\b'
+  pathologic_stage:
+    - '\bpathologic(?:al)?\s+stage\b'
+    - '\bAJCC\b'
+    - '\bTNM\b'
+    - '\bstage\s+(?:0|I{1,3}[A-C]?|IV[A-C]?)\b'
+    - '\b[yr]?pT[0-4xX][a-d]?\b'
+    - '\b[yr]?pN[0-3xX][a-c]?\b'
+    - '\b[yr]?pM[01xX]\b'
+
+logging:
+  level: "INFO"
+  json_format: true

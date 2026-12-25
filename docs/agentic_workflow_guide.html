@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Local Agentic Pathology IE — Complete Visual Guide</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+  if (window.mermaid) {
+    mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: {
+      primaryColor: '#f0fdfa',
+      primaryTextColor: '#0f172a',
+      primaryBorderColor: '#0f766e',
+      lineColor: '#475569',
+      secondaryColor: '#dbeafe',
+      tertiaryColor: '#fef3c7',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      fontSize: '13px'
+    }});
+  }
+</script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --blue: #1d4ed8;
+    --blue-soft: #dbeafe;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --rose: #be123c;
+    --rose-soft: #ffe4e6;
+    --violet: #6d28d9;
+    --violet-soft: #ede9fe;
+    --green: #047857;
+    --green-soft: #d1fae5;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+    color: #ffffff;
+    padding: 40px 24px 32px;
+    border-bottom: 4px solid #14b8a6;
+  }
+  .header-inner { max-width: 1220px; margin: 0 auto; }
+  header h1 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -0.02em; }
+  header p { margin: 0; color: #cbd5e1; max-width: 860px; font-size: 1.04rem; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #f8fafc;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .layout {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    gap: 28px;
+    padding: 28px 24px 64px;
+  }
+  nav.toc {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  nav.toc h3 { margin: 0 0 10px; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  nav.toc a {
+    display: block;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.86rem;
+    padding: 5px 8px;
+    border-radius: 6px;
+    margin-bottom: 2px;
+  }
+  nav.toc a:hover { background: var(--surface-2); color: var(--accent); font-weight: 600; }
+  main section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 26px 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 1.38rem;
+    color: #0f172a;
+    border-bottom: 2px solid var(--surface-2);
+    padding-bottom: 8px;
+  }
+  h3 { margin: 20px 0 8px; font-size: 1.05rem; color: #1e293b; }
+  p { margin: 0 0 12px; }
+  code {
+    background: var(--surface-2);
+    color: #0f172a;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 14px 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  .mermaid-box {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 14px 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .mermaid-box pre.mermaid {
+    background: transparent;
+    color: var(--text);
+    text-align: center;
+    margin: 0;
+    padding: 0;
+  }
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: #f0fdfa;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+    font-size: 0.93rem;
+  }
+  .callout.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .callout.danger { border-left-color: var(--rose); background: #fff1f2; }
+  .callout.info { border-left-color: var(--blue); background: #eff6ff; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #ffffff;
+  }
+  .card h4 { margin: 0 0 6px; font-size: 0.95rem; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-teal { background: var(--accent-soft); color: #115e59; }
+  .b-blue { background: var(--blue-soft); color: var(--blue); }
+  .b-amber { background: var(--amber-soft); color: var(--amber); }
+  .b-rose { background: var(--rose-soft); color: var(--rose); }
+  .b-violet { background: var(--violet-soft); color: var(--violet); }
+  .b-green { background: var(--green-soft); color: var(--green); }
+  .b-slate { background: var(--surface-2); color: #334155; }
+
+  /* Interactive Graph */
+  .graph-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 14px 0;
+  }
+  .node-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .gnode {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 11px 15px;
+    min-width: 150px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow);
+  }
+  .gnode:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .gnode.active { border-color: var(--accent); background: #f0fdfa; box-shadow: 0 0 0 3px rgba(20,184,166,0.22); }
+  .gnode .role { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+  .gnode .title { font-size: 0.96rem; font-weight: 700; margin: 2px 0; }
+  .gnode .sub { font-size: 0.76rem; color: var(--muted); }
+  .arrow { font-size: 1.3rem; color: #64748b; font-weight: 700; }
+  .node-detail {
+    margin-top: 14px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.85rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; color: #1e293b; }
+  tr.highlight td { background: #f0fdfa; font-weight: 600; }
+
+  /* Library & guardrail cards */
+  .lib-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .lib-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #ffffff;
+  }
+  .lib-card .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .lib-card .name { font-weight: 700; font-size: 0.98rem; color: #0f172a; }
+  .lib-card p { margin: 0 0 6px; font-size: 0.87rem; color: #334155; }
+  .lib-card .where { font-size: 0.78rem; color: var(--muted); }
+
+  /* Memory bars */
+  .mem-row { display: grid; grid-template-columns: 145px 1fr 72px; align-items: center; gap: 10px; margin: 8px 0; font-size: 0.86rem; }
+  .bar-bg { background: var(--surface-2); border-radius: 999px; height: 14px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .disclaimer {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #881337;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.88rem;
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.toc { position: static; }
+    .grid-2, .grid-3, .grid-4, .lib-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>Local Agentic Pathology IE — Complete Visual Guide</h1>
+    <p>Written for someone who <strong>already understands LLMs</strong> and wants to learn <strong>agentic workflows, LangGraph vs. LangChain, guardrails, chunking, and rigorous evaluation</strong> — illustrated with Mermaid diagrams, real code, and exact benchmark results.</p>
+    <div class="pill-row">
+      <span class="pill">Apple M1 · 16 GB Unified Memory</span>
+      <span class="pill">Local Ollama Only (Zero Cloud)</span>
+      <span class="pill">4-Node LangGraph StateGraph</span>
+      <span class="pill">10 Guardrail Layers</span>
+      <span class="pill">31 / 31 Pytest Passing</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc">
+    <h3>Contents</h3>
+    <a href="#mental-model">1. LLM vs. Agentic Workflow</a>
+    <a href="#langchain-langgraph">2. LangChain vs. LangGraph</a>
+    <a href="#four-configs">3. The 4 Configurations</a>
+    <a href="#state-machine">4. LangGraph Loop + Mermaid</a>
+    <a href="#guardrails">5. All 10 Guardrails Explained</a>
+    <a href="#repair-magic">6. Why Isolated Repair Works</a>
+    <a href="#chunking">7. Long Reports: 8K vs. Chunking</a>
+    <a href="#walkthrough">8. Real Worked Examples</a>
+    <a href="#libraries">9. Every Library Explained</a>
+    <a href="#runtime">10. M1 Runtime &amp; Offset Map</a>
+    <a href="#results">11. Benchmarks (Synth + HANCOCK)</a>
+    <a href="#file-map">12. Project File Map</a>
+    <a href="#glossary">13. Agentic Glossary</a>
+  </nav>
+
+  <main>
+
+    <!-- 1. MENTAL MODEL -->
+    <section id="mental-model">
+      <h2>1. Mental Model: Single-Pass LLM vs. Agentic Workflow</h2>
+      <p>Since you already understand how an LLM works (prompt in &rarr; next-token prediction out), think of an <strong>agentic workflow</strong> as wrapping the LLM inside a <strong>verify-and-repair control loop</strong> written in ordinary, deterministic Python.</p>
+
+      <div class="mermaid-box">
+        <pre class="mermaid">
+flowchart LR
+  subgraph S["Single-Pass LLM (Baseline / Structured)"]
+    direction LR
+    R1["Report Text"] --> L1["LLM (1 call)"] --> O1["JSON Output (hope it's right)"]
+  end
+
+  subgraph A["Agentic Workflow (Controlled Loop)"]
+    direction LR
+    R2["Report Text"] --> E["Extract (LLM)"] --> V["Validate (Python)"]
+    V --> RV["Review (Python)"]
+    RV -->|"issues &lt; 2 tries"| RP["Repair ONLY flagged fields (LLM)"]
+    RP --> V
+    RV -->|"all clear or 2 tries"| O2["Verified JSON + Unresolved Flags + Trace"]
+  end
+        </pre>
+      </div>
+
+      <div class="callout">
+        <strong>Common misconception:</strong> &ldquo;Agentic&rdquo; does <em>not</em> mean autonomous chatbots freely improvising forever. Here it is a <strong>bounded, deterministic state machine</strong>: the Python code decides what gets checked, what counts as an error, which exact field to re-ask, and when to stop (max 2 repair attempts per field).
+      </div>
+    </section>
+
+    <!-- 2. LANGCHAIN VS LANGGRAPH -->
+    <section id="langchain-langgraph">
+      <h2>2. LangChain vs. LangGraph (What's the Difference?)</h2>
+      <p>If you're new to the ecosystem, these names get mixed up constantly. Here is the clean mental model:</p>
+      <div class="grid-3">
+        <div class="card">
+          <h4>LangChain <span class="badge b-slate">Toolbox</span></h4>
+          <p style="font-size:0.87rem;">A big library of <strong>linear Lego bricks</strong>: prompt templates, document loaders, RAG vector-store connectors, output parsers, and chat wrappers. Great for simple <code>A &rarr; B &rarr; C</code> pipelines.</p>
+          <p style="font-size:0.82rem;color:var(--muted);"><strong>In this project:</strong> We only pull in tiny <code>langchain-core</code> indirectly (LangGraph depends on it). We do <em>not</em> use RAG, vector DBs, or LangChain chains.</p>
+        </div>
+        <div class="card" style="border-color: var(--accent); background: #f0fdfa;">
+          <h4>LangGraph <span class="badge b-teal">State Machine</span></h4>
+          <p style="font-size:0.87rem;">Built by the same team, specifically for <strong>loops, branching, and shared state</strong>. You define a typed dictionary (<code>AgentState</code>), plain Python functions (<strong>nodes</strong>), and routing logic (<strong>conditional edges</strong>). LangGraph executes cycles safely.</p>
+          <p style="font-size:0.82rem;color:var(--muted);"><strong>In this project:</strong> Powers the entire <code>extract &rarr; validate &rarr; review &rarr; repair</code> cycle in <code>src/pathology_ie/agent.py</code>.</p>
+        </div>
+        <div class="card">
+          <h4>Why not plain <code>while</code> loop? <span class="badge b-blue">Engineering</span></h4>
+          <p style="font-size:0.87rem;">You <em>could</em> write a 60-line <code>while</code> loop! LangGraph earns its keep because it gives you <strong>explicit graph topology</strong>, immutable per-node state updates, easy visualization, and clean hooks for Slice 3 streaming/checkpointing without spaghetti control flow.</p>
+        </div>
+      </div>
+
+      <h3>What LangGraph Code Actually Looks Like (from <code>agent.py</code>)</h3>
+      <pre>graph = StateGraph(AgentState)              # 1. Shared state schema (a TypedDict)
+graph.add_node("extract",  extract_node)    # 2. Register 4 plain Python functions
+graph.add_node("validate", validate_node)
+graph.add_node("review",   review_node)
+graph.add_node("repair",   repair_node)
+
+graph.add_edge(START, "extract")            # 3. Always go START -> extract -> validate -> review
+graph.add_edge("extract",  "validate")
+graph.add_edge("validate", "review")
+graph.add_conditional_edges(                # 4. Branch! Repair ONLY if flagged fields remain
+    "review", route_after_review,
+    {"repair": "repair", END: END},
+)
+graph.add_edge("repair", "validate")        # 5. Loop back to re-validate repaired fields!
+app = graph.compile()</pre>
+    </section>
+
+    <!-- 3. FOUR CONFIGS -->
+    <section id="four-configs">
+      <h2>3. The 4 Configurations (Controlled Ablation Design)</h2>
+      <p>In scientific engineering, an <strong>ablation</strong> tests one added idea at a time while holding everything else constant. Configurations 2, 3, and 4 all reuse the <strong>exact same initial extraction output</strong> (same <code>initial_extraction_id</code>), so every delta comes strictly from the added checks and repair.</p>
+      <div class="grid-4">
+        <div class="card">
+          <h4>1. Baseline <span class="badge b-slate">LLM only</span></h4>
+          <p style="font-size:0.85rem;">Free-form prompt asking for JSON. Parsed with regex/brace fallback. No grammar constraint, no verification, no repair.</p>
+        </div>
+        <div class="card">
+          <h4>2. Structured <span class="badge b-blue">+ Grammar</span></h4>
+          <p style="font-size:0.85rem;">Passes <code>PathologyExtraction.model_json_schema()</code> to Ollama so decoding is strictly locked to valid 12-field JSON.</p>
+        </div>
+        <div class="card">
+          <h4>3. Validated <span class="badge b-amber">+ Flags Only</span></h4>
+          <p style="font-size:0.85rem;">Reuses Config 2 output. Runs Validation + Review in Python to <strong>flag</strong> errors and missed keywords — <em>zero</em> LLM repair calls.</p>
+        </div>
+        <div class="card" style="border-color: var(--accent);">
+          <h4>4. Agentic <span class="badge b-teal">+ Repair Loop</span></h4>
+          <p style="font-size:0.85rem;">Reuses Config 2 output. Runs Validation + Review, then sends <em>only</em> flagged fields to isolated LLM repair (&le; 2 tries).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LANGGRAPH STATE MACHINE + INTERACTIVE -->
+    <section id="state-machine">
+      <h2>4. The 4-Node LangGraph State Machine</h2>
+
+      <div class="mermaid-box">
+        <pre class="mermaid">
+flowchart TD
+  S((START)) --> A["Node A: extract (LLM)<br/>12-field JSON Schema<br/>or reuse Config 2 output"]
+  A --> B["Node B: validate (Python)<br/>Pydantic v2 coercions +<br/>exact vs fuzzy>=90 quote check +<br/>negation / unit / ratio / grade / stage"]
+  B --> C["Node C: review (Python, no LLM)<br/>Cross-field lymph-node math +<br/>missed-finding keyword scan +<br/>resolve exhausted fields (&gt;=2 tries)"]
+  C -->|"pending_repair_units non-empty<br/>(attempts &lt; 2)"| D["Node D: repair (Targeted LLM)<br/>NO faulty value / NO full JSON<br/>Try 1: full_report<br/>Try 2: keyword_passages ONLY<br/>Coupled LN group repaired together"]
+  D --> B
+  C -->|"no pending repairs<br/>(verified, confirmed null, or unresolved)"| E((END))
+        </pre>
+      </div>
+
+      <h3>Click Any Node to Inspect Its Exact Contract</h3>
+      <div class="graph-wrap">
+        <div class="node-row">
+          <div class="gnode active" data-node="extract" onclick="selectNode('extract')">
+            <div class="role">Node A · LLM</div>
+            <div class="title">Extract</div>
+            <div class="sub">12-field JSON Schema</div>
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="gnode" data-node="validate" onclick="selectNode('validate')">
+            <div class="role">Node B · Python</div>
+            <div class="title">Validate</div>
+            <div class="sub">Schema + Quotes + Rules</div>
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="gnode" data-node="review" onclick="selectNode('review')">
+            <div class="role">Node C · Python</div>
+            <div class="title">Review</div>
+            <div class="sub">Cross-field + Keywords</div>
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="gnode" data-node="repair" onclick="selectNode('repair')">
+            <div class="role">Node D · LLM</div>
+            <div class="title">Repair</div>
+            <div class="sub">Isolated (&le; 2 attempts)</div>
+          </div>
+        </div>
+        <div class="node-detail" id="node-detail"></div>
+      </div>
+
+      <h3>Sequence Diagram: How One Field Gets Repaired on Attempt 2</h3>
+      <div class="mermaid-box">
+        <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant P as PathologyPipeline
+  participant G as LangGraph (AgentState)
+  participant V as Validator &amp; Reviewer (Python)
+  participant O as Local Ollama (/api/generate)
+
+  P->>O: Extract 12 fields (format=Schema, think=False)
+  O-->>G: histologic_grade="G3" + quote "Nottingham grade 2"
+  G->>V: Validate &amp; Review
+  V-->>G: FAIL grade_mismatch (attempt 0 &lt; 2)
+  Note over G,O: Attempt 1 (full_report, NO faulty value "G3" sent!)
+  G->>O: Re-extract ONLY histologic_grade (full report)
+  O-->>G: histologic_grade="G3" (still wrong!)
+  G->>V: Re-validate
+  V-->>G: FAIL grade_mismatch (attempt 1 &lt; 2)
+  Note over G,O: Attempt 2 (keyword_passages ONLY — zoomed in!)
+  G->>O: Re-extract ONLY histologic_grade (grade line only)
+  O-->>G: histologic_grade="G2" + exact verbatim span
+  G->>V: Re-validate
+  V-->>G: VERIFIED (exact span + raw_span mapped!)
+  G-->>P: END (repair_trace records both attempts)
+        </pre>
+      </div>
+    </section>
+
+    <!-- 5. ALL 10 GUARDRAILS -->
+    <section id="guardrails">
+      <h2>5. Guardrails Explained (Defense in Depth)</h2>
+      <p>LLMs are probabilistic — they can sound confident while being completely wrong. A <strong>guardrail</strong> is a deterministic check around the LLM that catches, blocks, or flags unsafe behavior <em>before</em> an output can pass downstream. This project layers <strong>10 distinct guardrails</strong>:</p>
+
+      <div class="lib-grid">
+        <div class="lib-card">
+          <div class="top"><span class="name">1. Local-Only / No-Cloud Guard</span><span class="badge b-rose">Security</span></div>
+          <p>Rejects any Ollama <code>:cloud</code> tag and any non-localhost URL (<code>127.0.0.1</code> / <code>localhost</code> / <code>::1</code>) immediately at config load — guarantees zero data leaves your machine.</p>
+          <div class="where"><code>config.py:validate_local_model_tag / validate_local_ollama_url</code></div>
+        </div>
+        <div class="lib-card">
+          <div class="top"><span class="name">2. No-Silent-Truncation Guard</span><span class="badge b-amber">Context</span></div>
+          <p>Checks estimated prompt + output reserve <em>before</em> sending AND checks <code>prompt_eval_count</code>, <code>eval_count</code>, and <code>done_reason == "length"</code> <em>after</em> receiving. Raises <code>ContextLengthExceededError</code> loudly instead of cutting off half the report silently.</p>
+          <div class="where"><code>ollama_client.py</code> — caught 6/12 long HANCOCK notes &amp; a 3,155-token 1B loop!</div>
+        </div>
+        <div class="lib-card">
+          <div class="top"><span class="name">3. Top-Level <code>think=False</code> Guard</span><span class="badge b-teal">Runtime</span></div>
+          <p>Passes <code>think=False</code> at the <strong>top level</strong> of Ollama's <code>/api/generate</code> payload (never inside <code>options={}</code> where it's silently ignored) — stops reasoning traces from bloating latency or breaking JSON grammar.</p>
+          <div class="where"><code>ollama_client.py</code> (verified live on Ollama 0.30.7)</div>
+        </div>
+        <div class="lib-card">
+          <div class="top"><span class="name">4. Grammar-Constrained Schema Guard</span><span class="badge b-blue">Structure</span></div>
+          <p>Pydantic v2 builds a strict JSON Schema where all 12 keys and their <code>value</code>/<code>evidence</code> (<code>unit</code> for size) slots are <code>required</code>. Ollama masks out invalid tokens <em>during</em> generation. Also coerces <code>"N/A"</code>/<code>""</code>/<code>"not stated"</code> &rarr; <code>null</code> and enforces <code>value=null &rArr; evidence=null</code>.</p>
+          <div class="where"><code>schema.py</code> — achieved 100% JSON validity across all 4 models in Structured/Agentic!</div>
+        </div>
+        <div class="lib-card">
+          <div class="top"><span class="name">5. Exact vs. Fuzzy Evidence Guard</span><span class="badge b-teal">Grounding</span></div>
+          <p>Every non-null claim <strong>must</strong> quote an exact case-insensitive substring of the normalized report. A <code>rapidfuzz &ge; 90</code> near-match is labeled <strong><code>fuzzy</code></strong> (flagged, <em>not</em> verified). Anything lower is <strong><code>unmatched</code></strong> (likely hallucinated).</p>
+          <div class="where"><code>verification.py:verify_field</code></div>
+        </div>
+        <div class="lib-card">
+          <div class="top"><span class="name">6. Negation &amp; Polarity Guard</span><span class="badge b-amber">Semantics</span></div>
+          <p>Blocks flips like <code>"uninvolved"</code> labeled <code>positive</code>, <code>"0 of 14 positive"</code> labeled <code>positive</code>, <code>pNX</code> (not submitted) labeled <code>negative</code>, or <code>"closest distance: 1 mm"</code> labeled <code>close</code> without the explicit word <code>"close"</code>.</p>
+          <div class="where"><code>verification.py:_check_polarity_support</code></div>
+        </div>
+        <div class="lib-card">
+          <div class="top"><span class="name">7. Number, Unit, Grade &amp; Stage Guard</span><span class="badge b-amber">Semantics</span></div>
+          <p>Checks <code>cm</code> vs <code>mm</code> units, forces largest dimension of <code>A x B x C</code> tuples, checks positional lymph-node ratios (<code>2/18 &rArr; pos=2, exam=18</code>), validates Gleason/Nottingham mappings, and rejects clinical stage (<code>cT</code>) as <code>pathologic_stage</code>.</p>
+          <div class="where"><code>verification.py:_check_tumor_size_support / _check_node_count_support / _check_grade_support</code></div>
+        </div>
+        <div class="lib-card">
+          <div class="top"><span class="name">8. Cross-Field Math &amp; Missed-Finding Guard</span><span class="badge b-blue">Consistency</span></div>
+          <p>Pure Python checks <code>positive &le; examined</code> and consistency between <code>lymph_node_status</code> and counts. Also scans <code>null</code> fields against configured keywords (<code>LVI</code>, <code>PNI</code>, <code>margin</code>, <code>pT</code>) so silently skipped findings get double-checked.</p>
+          <div class="where"><code>review.py:check_cross_field_rules / check_missed_findings</code></div>
+        </div>
+        <div class="lib-card">
+          <div class="top"><span class="name">9. De-Anchored &amp; Bounded Repair Guard</span><span class="badge b-violet">Safety</span></div>
+          <p>Never feeds the wrong answer back (prevents self-anchoring). Caps retries at 2 per field (prevents infinite loops). Forces persistent failures to <code>value=null</code> and marks them <strong><code>unresolved</code></strong> with full <code>repair_trace</code> audit history.</p>
+          <div class="where"><code>agent.py</code> &amp; <code>prompts.py:build_repair_messages</code></div>
+        </div>
+        <div class="lib-card">
+          <div class="top"><span class="name">10. Memory &amp; Reproducibility Guard</span><span class="badge b-green">Ops</span></div>
+          <p>Processes strictly 1 model and 1 doc at a time, unloads models explicitly (<code>keep_alive=0</code>) before switching, pins <code>temperature=0.0</code> + <code>seed=42</code>, and records <code>ollama_version</code> + <code>model_digest</code> on every output.</p>
+          <div class="where"><code>ollama_client.py</code> &amp; <code>configs/config.yaml</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHY ISOLATED REPAIR WORKS -->
+    <section id="repair-magic">
+      <h2>6. Why Isolated, Differentiated Repair Beats &ldquo;Just Retry&rdquo;</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h4>De-Anchoring <span class="badge b-violet">No wrong answer</span></h4>
+          <p style="font-size:0.86rem;">Telling a small LLM <em>&ldquo;You wrote positive, fix it&rdquo;</em> anchors it to its mistake. We send only the text, an isolated question for the flagged field(s), and the exact rule that failed.</p>
+        </div>
+        <div class="card">
+          <h4>Attempt 1 &ne; Attempt 2 <span class="badge b-teal">Zoom in</span></h4>
+          <p style="font-size:0.86rem;">At <code>temperature=0</code>, repeating the same prompt gives the same error. Attempt 1 sends <code>full_report</code>; Attempt 2 sends <strong>only</strong> section-labeled passages matching that field's keywords.</p>
+        </div>
+        <div class="card">
+          <h4>Coupled Repair <span class="badge b-blue">Atomic fix</span></h4>
+          <p style="font-size:0.86rem;">When a lymph-node rule fails, <code>lymph_node_status</code>, <code>positive_lymph_nodes</code>, and <code>examined_lymph_nodes</code> are repaired <strong>together</strong> in one narrow schema so counts and status stay coherent.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LONG REPORTS: 8K VS CHUNKING -->
+    <section id="chunking">
+      <h2>7. Handling Long Reports (HANCOCK): 8K Window vs. Section Chunking</h2>
+      <p>Real-world hospital surgical notes (like HANCOCK) are much longer than typical pathology summaries (up to 16,465 chars / ~6,589 tokens). At <code>num_ctx=4096</code>, <strong>6 of 12</strong> sampled HANCOCK notes failed loudly. We built and benchmarked <strong>two clean solutions</strong> without ever truncating silently:</p>
+
+      <div class="mermaid-box">
+        <pre class="mermaid">
+flowchart TD
+  D["Oversized Report (&gt; num_ctx=4096)"] --> C1["Option 1: configs/config_8k.yaml<br/>Raise num_ctx to 8192<br/>100% of HANCOCK (742/742) fits in 1 pass"]
+  D --> C2["Option 3: src/pathology_ie/chunking.py<br/>Split at section headers + 2-line overlap"]
+  C2 --> K1["Chunk 0 (e.g. CLINICAL / GROSS)<br/>auth = 0–1"]
+  C2 --> K2["Chunk 1 (FINAL DIAGNOSIS)<br/>auth = 3"]
+  C2 --> K3["Chunk 2 (ADDENDUM)<br/>auth = 4"]
+  K1 --> M["Deterministic Precedence Merge<br/>1. Section authority (Addendum &gt; Final &gt; Gross)<br/>2. Verified evidence &gt; Unverified<br/>3. Worst-case polarity (pos &gt; close &gt; neg)"]
+  K2 --> M
+  K3 --> M
+  M --> FV["Re-verify ALL winning spans<br/>against FULL original document"]
+        </pre>
+      </div>
+
+      <div class="callout info">
+        <strong>Which should you use?</strong> For HANCOCK on a 16 GB M1, <strong>Option 1 (<code>configs/config_8k.yaml</code>)</strong> is clearly better: 100% fit in one pass, <strong>1.9&times; faster</strong> in <code>structured</code> (38.4s vs 72.4s), and <strong>1.6&times; faster</strong> in <code>agentic</code> (110.1s vs 177.7s). Keep <strong>Option 3 (<code>chunking.py</code>)</strong> for giant multi-page packets (&gt;8K tokens) where expanding <code>num_ctx</code> isn't feasible.
+      </div>
+    </section>
+
+    <!-- 8. WORKED EXAMPLES -->
+    <section id="walkthrough">
+      <h2>8. Real Worked Examples from Our Live Ollama Runs</h2>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'ex-grade')">A: Grade Fixed on Attempt 2</button>
+        <button class="tab-btn" onclick="openTab(event, 'ex-addendum')">B: Addendum Override</button>
+        <button class="tab-btn" onclick="openTab(event, 'ex-pnx')">C: Safe Abstention on pNX</button>
+      </div>
+      <div id="ex-grade" class="tab-panel active">
+        <p><strong><code>syn_01_breast_idc</code> (<code>qwen3.5:2b</code>):</strong> <em>&ldquo;Histologic grade: Nottingham histologic grade 2 (tubules 3, nuclei 2, mitoses 1; total score 6/9).&rdquo;</em></p>
+        <ol style="font-size:0.9rem;">
+          <li><strong>Extract:</strong> Emitted <code>"G3"</code> (distracted by &ldquo;tubules 3&rdquo;).</li>
+          <li><strong>Validate:</strong> Caught <code>grade_mismatch</code> (Nottingham 2 &ne; G3).</li>
+          <li><strong>Repair Attempt 1 (<code>full_report</code>):</strong> Still returned <code>"G3"</code>.</li>
+          <li><strong>Repair Attempt 2 (<code>keyword_passages</code>):</strong> Fed <em>only</em> the grade sentence &rarr; corrected to <strong><code>"G2"</code></strong> with exact <code>raw_span=[643, 672]</code> &rarr; <strong>VERIFIED</strong>.</li>
+        </ol>
+      </div>
+      <div id="ex-addendum" class="tab-panel">
+        <p><strong><code>syn_03_colon_addendum</code> (<code>qwen3.5:2b</code>):</strong> Body says LVI <em>&ldquo;Not identified&rdquo;</em>, but the <code>ADDENDUM</code> says <em>&ldquo;lymphovascular invasion is present (small-vessel lymphatic emboli identified).&rdquo;</em></p>
+        <ol style="font-size:0.9rem;">
+          <li><strong>Extract:</strong> Got <code>"present"</code>, but paraphrased the quote (unverified).</li>
+          <li><strong>Repair Attempt 1:</strong> Copied the exact addendum sentence verbatim &rarr; <strong>VERIFIED</strong> (<code>raw_span=[600, 754]</code>).</li>
+          <li><strong>Review bonus:</strong> Flagged <code>perineural_invasion</code> via keyword scan &rarr; recovered <code>"absent"</code> with exact span.</li>
+        </ol>
+      </div>
+      <div id="ex-pnx" class="tab-panel">
+        <p><strong><code>syn_05_kidney_minimal</code> (<code>qwen3.5:2b</code>):</strong> <em>&ldquo;Regional lymph nodes: No lymph nodes submitted (pNX).&rdquo;</em></p>
+        <ol style="font-size:0.9rem;">
+          <li><strong>Extract:</strong> Hallucinated <code>lymph_node_status: "positive"</code> with <code>positive_lymph_nodes: 0</code>.</li>
+          <li><strong>Validate + Review:</strong> Caught both the cross-field contradiction and <code>unassessed_not_negative</code>.</li>
+          <li><strong>Exhausted (2 tries):</strong> Forced to <code>null</code>, marked <strong><code>unresolved</code></strong>, full history saved in <code>repair_trace</code>. Zero hallucinated claim escaped!</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 9. EVERY LIBRARY EXPLAINED -->
+    <section id="libraries">
+      <h2>9. Every Library Explained (What It Is &amp; Why We Use It)</h2>
+      <div class="filter-bar">
+        <button class="tab-btn active" onclick="filterLibs('all', this)">All (11)</button>
+        <button class="tab-btn" onclick="filterLibs('runtime', this)">Core Runtime</button>
+        <button class="tab-btn" onclick="filterLibs('eval', this)">Evaluation &amp; Plots</button>
+        <button class="tab-btn" onclick="filterLibs('ui', this)">UI &amp; Testing</button>
+      </div>
+      <div class="lib-grid" id="lib-grid">
+        <div class="lib-card" data-cat="runtime">
+          <div class="top"><span class="name">Ollama (<code>ollama==0.6.5</code>)</span><span class="badge b-teal">Core Runtime</span></div>
+          <p>Runs quantized open-weight LLMs (<code>gemma3:1b</code>, <code>qwen3.5:2b/4b/9b</code>) locally on Apple Silicon Metal. Enforces JSON Schema decoding (<code>format=</code>) and disables thinking via top-level <code>think=False</code>.</p>
+          <div class="where"><code>src/pathology_ie/ollama_client.py</code></div>
+        </div>
+        <div class="lib-card" data-cat="runtime">
+          <div class="top"><span class="name">LangGraph (<code>langgraph==1.3.6</code>)</span><span class="badge b-teal">Core Runtime</span></div>
+          <p>State-machine orchestrator managing <code>AgentState</code>, nodes, conditional edges, and the bounded <code>Repair &rarr; Validate</code> loop (no fragile custom loop spaghetti).</p>
+          <div class="where"><code>src/pathology_ie/agent.py</code> (with <code>langchain-core</code>)</div>
+        </div>
+        <div class="lib-card" data-cat="runtime">
+          <div class="top"><span class="name">Pydantic v2 (<code>pydantic==2.14.4</code>)</span><span class="badge b-teal">Core Runtime</span></div>
+          <p>Generates JSON Schema for Ollama AND validates/coerces outputs in Python (placeholder &rarr; <code>null</code>, per-field <code>"none"</code>, strict enums, <code>value=null &rArr; evidence=null</code>).</p>
+          <div class="where"><code>src/pathology_ie/schema.py</code>, <code>config.py</code></div>
+        </div>
+        <div class="lib-card" data-cat="runtime">
+          <div class="top"><span class="name">RapidFuzz (<code>rapidfuzz==4.0.1</code>)</span><span class="badge b-teal">Core Runtime</span></div>
+          <p>Fast string-similarity matcher. Non-exact quotes scoring &ge; 90 are flagged <strong><code>fuzzy</code></strong> (not verified) so subtle typos/paraphrases never sneak through as exact quotes.</p>
+          <div class="where"><code>src/pathology_ie/verification.py</code></div>
+        </div>
+        <div class="lib-card" data-cat="runtime">
+          <div class="top"><span class="name">PyYAML (<code>PyYAML==6.0.5</code>)</span><span class="badge b-teal">Core Runtime</span></div>
+          <p>Loads <code>configs/config.yaml</code> and <code>configs/config_8k.yaml</code> so model tags, runtime flags, fuzzy threshold, and keyword lists are centralized — never hardcoded.</p>
+          <div class="where"><code>src/pathology_ie/config.py</code></div>
+        </div>
+        <div class="lib-card" data-cat="runtime">
+          <div class="top"><span class="name">HTTPX (<code>httpx==0.29.0</code>)</span><span class="badge b-teal">Core Runtime</span></div>
+          <p>Direct REST calls to local Ollama: <code>GET /api/version</code> (reproducibility metadata) and <code>GET /api/tags</code> (listing installed models in the Streamlit UI).</p>
+          <div class="where"><code>ollama_client.py</code>, <code>app.py</code></div>
+        </div>
+        <div class="lib-card" data-cat="eval">
+          <div class="top"><span class="name">scikit-learn (<code>1.9.1</code>)</span><span class="badge b-blue">Eval &amp; Plots</span></div>
+          <p>Computes categorical balanced accuracy, Macro-F1, and per-class precision/recall/F1 with <code>null</code> as its own explicit class.</p>
+          <div class="where"><code>src/pathology_ie/eval_metrics.py</code></div>
+        </div>
+        <div class="lib-card" data-cat="eval">
+          <div class="top"><span class="name">NumPy (<code>2.4.6</code>) &amp; Pandas (<code>3.1.2</code>)</span><span class="badge b-blue">Eval &amp; Plots</span></div>
+          <p>NumPy computes 1,000-resample bootstrap 95% CIs; Pandas slices CSV metric tables by report style and vendor format for analysis &amp; plotting.</p>
+          <div class="where"><code>eval_metrics.py</code>, <code>scripts/generate_plots.py</code></div>
+        </div>
+        <div class="lib-card" data-cat="eval">
+          <div class="top"><span class="name">Matplotlib (<code>3.11.2</code>) &amp; Seaborn (<code>0.13.2</code>)</span><span class="badge b-blue">Eval &amp; Plots</span></div>
+          <p>Renders the 6 comparison charts in <code>results/plots/</code> (accuracy, reliability, style breakdown, cross-vendor robustness, repair impact, latency tradeoff).</p>
+          <div class="where"><code>scripts/generate_plots.py</code></div>
+        </div>
+        <div class="lib-card" data-cat="ui">
+          <div class="top"><span class="name">Streamlit (<code>1.69.0</code>)</span><span class="badge b-violet">UI &amp; Testing</span></div>
+          <p>Builds the interactive web UI (<code>app.py</code>): upload TXT/JSON, choose model &amp; workflow, see color-coded badges + highlighted raw evidence spans + repair trace, download JSON.</p>
+          <div class="where"><code>app.py</code></div>
+        </div>
+        <div class="lib-card" data-cat="ui">
+          <div class="top"><span class="name">pytest (<code>9.2.0</code>)</span><span class="badge b-violet">UI &amp; Testing</span></div>
+          <p>Runs all <strong>31 unit tests</strong> in &lt;0.5s with zero live LLM required (schema, offsets, verifier, review, chunking/merge, runtime guardrails, and 4-config smoke test).</p>
+          <div class="where"><code>tests/</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. RUNTIME & OFFSET MAP -->
+    <section id="runtime">
+      <h2>10. M1 16 GB Memory Budget &amp; Lossless Offset Mapping</h2>
+      <div class="mem-row"><span><code>gemma3:1b</code></span><div class="bar-bg"><div class="bar-fill" style="width:7.6%;background:#64748b;"></div></div><span>0.81 GB</span></div>
+      <div class="mem-row"><span><code>qwen3.5:2b</code></span><div class="bar-bg"><div class="bar-fill" style="width:25%;background:#0ea5e9;"></div></div><span>2.68 GB</span></div>
+      <div class="mem-row"><span><code>qwen3.5:4b</code> &#9733;</span><div class="bar-bg"><div class="bar-fill" style="width:31%;background:#0f766e;"></div></div><span>3.32 GB</span></div>
+      <div class="mem-row"><span><code>gemma4:e2b</code></span><div class="bar-bg"><div class="bar-fill" style="width:42.9%;background:#8b5cf6;"></div></div><span>4.59 GB</span></div>
+      <div class="mem-row"><span><code>qwen3.5:9b</code></span><div class="bar-bg"><div class="bar-fill" style="width:61.2%;background:#d97706;"></div></div><span>6.55 GB</span></div>
+      <p style="font-size:0.84rem;color:var(--muted);">Ollama reports a <strong>10.7 GiB Metal GPU pool</strong> on M1 16 GB. Keeping 1 model loaded per run (and unloading via <code>keep_alive=0</code> before switching) keeps <code>qwen3.5:4b</code> comfortable even at <code>num_ctx=8192</code>.</p>
+
+      <div class="callout warn">
+        <strong>Ollama 0.30.7 discovery:</strong> On <code>qwen3.5</code>, <code>/api/chat</code> silently drops the GBNF JSON Schema grammar sampler when <code>think=False</code>. Switching to <code>/api/generate</code> (<code>system=</code>, <code>prompt=</code>, top-level <code>think=False</code>, <code>format=Schema.model_json_schema()</code>) reliably enforces <strong>both</strong> JSON grammar and disabled thinking.
+      </div>
+      <pre>raw_start = doc.norm_to_raw[norm_start][0]
+raw_end   = doc.norm_to_raw[norm_end - 1][1]
+exact_raw = doc.raw_text[raw_start:raw_end]   # exact highlight on original raw_text!</pre>
+    </section>
+
+    <!-- 11. RESULTS -->
+    <section id="results">
+      <h2>11. Measured Benchmark Results</h2>
+      <h3>A. Held-Out Synthetic Test Split (<code>n=12</code> stratified, 144 fields/model, Ollama 0.30.7)</h3>
+      <table>
+        <thead>
+          <tr><th>Model</th><th>Config</th><th>Accuracy [95% CI]</th><th>Cat. Macro-F1</th><th>Verified Evid.</th><th>Unsupported (&darr;)</th><th>False-Null (&darr;)</th><th>Unres.</th><th>Avg s/doc</th><th>Calls</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>gemma3:1b</code></td><td>baseline</td><td>0.271 [0.118, 0.451]</td><td>0.112</td><td>0.000</td><td>1.000</td><td>1.000</td><td>0</td><td>4.96</td><td>1.0</td></tr>
+          <tr><td><code>gemma3:1b</code></td><td>structured</td><td>0.507 [0.354, 0.653]</td><td>0.362</td><td>0.180</td><td>0.827</td><td>0.000</td><td>0</td><td>8.66</td><td>1.0</td></tr>
+          <tr><td><code>gemma3:1b</code></td><td>agentic</td><td>0.458 [0.347, 0.584]</td><td>0.425</td><td><strong>1.000</strong></td><td>0.053</td><td>0.654</td><td>102</td><td>36.70</td><td>16.3</td></tr>
+          <tr><td><code>qwen3.5:2b</code></td><td>structured</td><td>0.653 [0.576, 0.729]</td><td>0.614</td><td>0.592</td><td>0.408</td><td>0.289</td><td>0</td><td>24.42</td><td>1.0</td></tr>
+          <tr><td><code>qwen3.5:2b</code></td><td>agentic</td><td>0.681 [0.590, 0.778]</td><td>0.697</td><td><strong>1.000</strong></td><td><strong>0.014</strong></td><td>0.337</td><td>21</td><td>60.59</td><td>10.9</td></tr>
+          <tr><td><code>qwen3.5:4b</code></td><td>structured</td><td>0.854 [0.806, 0.910]</td><td>0.784</td><td>0.892</td><td>0.108</td><td>0.039</td><td>0</td><td>43.02</td><td>1.0</td></tr>
+          <tr class="highlight"><td><code>qwen3.5:4b</code></td><td>agentic &#9733;</td><td><strong>0.896 [0.861, 0.931]</strong></td><td><strong>0.912</strong></td><td><strong>1.000</strong></td><td><strong>0.020</strong></td><td>0.048</td><td>5</td><td>74.49</td><td>5.2</td></tr>
+          <tr><td><code>qwen3.5:9b</code></td><td>structured</td><td>0.882 [0.813, 0.944]</td><td>0.833</td><td>0.980</td><td>0.031</td><td>0.077</td><td>0</td><td>56.34</td><td>1.0</td></tr>
+          <tr><td><code>qwen3.5:9b</code></td><td>agentic</td><td>0.924 [0.868, 0.972]</td><td>0.931</td><td>1.000</td><td>0.028</td><td>0.000</td><td>0</td><td>103.00</td><td>4.3</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.87rem;color:var(--muted);">
+        <strong>1B vs. 4B (Agentic):</strong> <code>qwen3.5:4b</code> beats <code>gemma3:1b</code> by <strong>+43.8 pts accuracy</strong> (<code>0.896</code> vs <code>0.458</code>) and <strong>+48.7 pts Macro-F1</strong> (<code>0.912</code> vs <code>0.425</code>), with <strong>+6 net repair gain</strong> vs <strong>&minus;7</strong> for 1B. Even more importantly, <strong><code>qwen3.5:4b + Agentic</code> matches/surpasses <code>qwen3.5:9b</code> single-pass</strong> at half the model size!
+      </p>
+
+      <h3>B. Zero-Shot HANCOCK Comparison: 4K vs. Option 1 (8K) vs. Option 3 (4K Chunked)</h3>
+      <table>
+        <thead>
+          <tr><th>Strategy (<code>qwen3.5:4b</code>)</th><th>Config</th><th>Docs Fit</th><th>JSON Valid</th><th>Accuracy [95% CI]</th><th>Verified Evid.</th><th>False-Null</th><th>Avg s/doc</th><th>Calls</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Original <code>4K</code></td><td>structured</td><td>6 / 12</td><td>0.500</td><td>0.131 [0.048, 0.238]</td><td>0.091</td><td>0.883</td><td>15.1</td><td>0.50</td></tr>
+          <tr><td>Original <code>4K</code></td><td>agentic</td><td>6 / 12</td><td>0.500</td><td>0.083 [0.000, 0.167]</td><td><strong>1.000</strong></td><td>0.987</td><td>41.6</td><td>3.00</td></tr>
+          <tr class="highlight"><td><strong>Option 1 (<code>8K</code>)</strong> &#9733;</td><td>structured</td><td><strong>12 / 12</strong></td><td><strong>1.000</strong></td><td><strong>0.155 [0.071, 0.250]</strong></td><td>0.118</td><td><strong>0.805</strong></td><td><strong>38.4</strong></td><td><strong>1.00</strong></td></tr>
+          <tr class="highlight"><td><strong>Option 1 (<code>8K</code>)</strong> &#9733;</td><td>agentic</td><td><strong>12 / 12</strong></td><td><strong>1.000</strong></td><td><strong>0.095 [0.024, 0.179]</strong></td><td><strong>1.000</strong></td><td><strong>0.974</strong></td><td><strong>110.1</strong></td><td><strong>6.17</strong></td></tr>
+          <tr><td>Option 3 (<code>4K</code> chunked)</td><td>structured</td><td><strong>12 / 12</strong></td><td><strong>1.000</strong></td><td>0.143 [0.059, 0.238]</td><td>0.077</td><td>0.857</td><td>72.4</td><td>1.67</td></tr>
+          <tr><td>Option 3 (<code>4K</code> chunked)</td><td>agentic</td><td><strong>12 / 12</strong></td><td><strong>1.000</strong></td><td><strong>0.095 [0.024, 0.179]</strong></td><td><strong>1.000</strong></td><td><strong>0.974</strong></td><td>177.7</td><td>9.17</td></tr>
+        </tbody>
+      </table>
+      <div class="callout danger">
+        <strong>Key OOD takeaway:</strong> Both Option 1 and Option 3 completely eliminated context-window failures (<strong>12/12 fit, 100% valid JSON</strong>). The remaining accuracy gap zero-shot is <strong>domain &amp; notation shift</strong>: HANCOCK surgical notes often omit pathology-only fields or use compact European notation (<code>R0</code>/<code>R1</code>, <code>L0</code>/<code>L1</code>, <code>V0</code>/<code>V1</code>, <code>Pn0</code>/<code>Pn1</code>), so the unmodified engine safely abstained (<code>ev_cov=1.000</code> in <code>agentic</code>) rather than hallucinating.
+      </div>
+    </section>
+
+    <!-- 12. FILE MAP -->
+    <section id="file-map">
+      <h2>12. Project File Map (<code>pathology_ie/</code>)</h2>
+      <table>
+        <thead><tr><th>Path</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><code>configs/config.yaml</code> &amp; <code>config_8k.yaml</code></td><td>Single source of truth (<code>4096</code> baseline &amp; <code>8192</code> HANCOCK override).</td></tr>
+          <tr><td><code>ANNOTATION_GUIDE.md</code> &amp; <code>ARCHITECTURE.md</code></td><td>Clinical rules, ambiguity proposals, schema, state graph, and Slice 2/3 hooks.</td></tr>
+          <tr><td><code>src/pathology_ie/ingestion.py</code></td><td>TXT/JSON loader + lossless whitespace normalization &amp; <code>norm_to_raw</code> offset map.</td></tr>
+          <tr><td><code>src/pathology_ie/schema.py</code></td><td>Shallow Pydantic v2 12-field schema, coercions, per-field <code>"none"</code>, <code>cm&rarr;mm</code>.</td></tr>
+          <tr><td><code>src/pathology_ie/prompts.py</code></td><td>Shared annotation-guided prompts + isolated, de-anchored repair prompts.</td></tr>
+          <tr><td><code>src/pathology_ie/ollama_client.py</code></td><td>Local-only <code>/api/generate</code> client with <code>think=False</code>, overflow guard, unload, digest.</td></tr>
+          <tr><td><code>src/pathology_ie/verification.py</code></td><td>Exact vs. <code>rapidfuzz &ge; 90</code> matching + negation, size/unit, ratio, grade, stage checks.</td></tr>
+          <tr><td><code>src/pathology_ie/review.py</code></td><td>Cross-field lymph-node rules, missed-finding keywords, Attempt 2 passage extractor.</td></tr>
+          <tr><td><code>src/pathology_ie/chunking.py</code></td><td>Option 3 section-based chunking + deterministic precedence merge.</td></tr>
+          <tr><td><code>src/pathology_ie/agent.py</code></td><td>4-node LangGraph <code>StateGraph</code> + conditional repair routing + <code>repair_trace</code>.</td></tr>
+          <tr><td><code>src/pathology_ie/pipeline.py</code></td><td>Orchestrator for Baseline, Structured, Validated, and Agentic configs.</td></tr>
+          <tr><td><code>src/pathology_ie/eval_metrics.py</code></td><td>Balanced accuracy, Macro-F1, synonym map, repair impact, bootstrap 95% CIs.</td></tr>
+          <tr><td><code>scripts/build_benchmark_dataset.py</code></td><td>Builds &amp; validates 100 synthetic reports (4 styles &times; 6 vendor formats).</td></tr>
+          <tr><td><code>scripts/run_evaluation.py</code> &amp; <code>generate_plots.py</code></td><td>Slice 2 benchmark runner + 6 matplotlib/seaborn plots.</td></tr>
+          <tr><td><code>scripts/eval_hancock.py</code></td><td>Read-only zero-shot HANCOCK adapter (supports <code>--config</code> &amp; <code>--chunked</code>, aggregate-only).</td></tr>
+          <tr><td><code>app.py</code></td><td>Slice 3 Streamlit UI wired directly to Slice 1 (upload, highlight, trace, download).</td></tr>
+          <tr><td><code>tests/</code></td><td><strong>31 passing unit tests</strong> (incl. <code>test_chunking.py</code>).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 13. GLOSSARY -->
+    <section id="glossary">
+      <h2>13. Agentic Workflow Glossary</h2>
+      <div class="grid-2">
+        <div class="card"><h4><code>State</code> / <code>AgentState</code></h4><p style="font-size:0.86rem;">The shared dictionary passed between every node: text, current 12 fields, validation results, flags, attempt counts, unresolved list, and repair trace.</p></div>
+        <div class="card"><h4><code>Node</code> &amp; <code>Conditional Edge</code></h4><p style="font-size:0.86rem;">A <strong>node</strong> is a Python function updating state. A <strong>conditional edge</strong> is an <code>if/else</code> branch choosing whether to loop to <code>repair</code> or stop at <code>END</code>.</p></div>
+        <div class="card"><h4>Guardrail</h4><p style="font-size:0.86rem;">Any deterministic check wrapped around an LLM (schema, quote match, math rule, overflow stop, no-cloud filter) that prevents silent or unsafe failures.</p></div>
+        <div class="card"><h4>De-Anchoring</h4><p style="font-size:0.86rem;">Omitting the LLM's own prior wrong answer during repair so it genuinely re-reads the text instead of defending its mistake.</p></div>
+        <div class="card"><h4>Abstention vs. Hallucination</h4><p style="font-size:0.86rem;"><strong>Abstention</strong> = returning <code>null</code> when unsupported (safe). <strong>Hallucination</strong> = inventing a value or quote (unsafe).</p></div>
+        <div class="card"><h4>Precedence Merge</h4><p style="font-size:0.86rem;">Combining chunked extractions deterministically (e.g., <code>ADDENDUM</code> overrides <code>FINAL DIAGNOSIS</code>, verified beats unverified).</p></div>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Disclaimer:</strong> This application and its benchmark reports use <strong>synthetic data only</strong> (except the read-only, aggregate-only zero-shot test on the public CC BY 4.0 HANCOCK dataset). It has <strong>no clinical validity</strong> and must not be used for patient care, diagnosis, or clinical decision-making.
+    </div>
+
+  </main>
+</div>
+
+<script>
+const NODE_DATA = {
+  extract: {
+    title: "Node A: Extract (LLM — Ollama /api/generate)",
+    badge: "Uses LLM (1 call)",
+    color: "b-teal",
+    inText: "Normalized report text + ANNOTATION_GUIDE.md rules + PathologyExtraction JSON Schema.",
+    does: "Runs once with temperature=0.0, seed=42, num_ctx=4096 (or 8192 override), and top-level think=False. Configs 3 (Validated) and 4 (Agentic) reuse Config 2's exact pre-computed output for fair ablation.",
+    outText: "12 shallow fields: {value, evidence} (tumor_size adds unit: 'mm' | 'cm')."
+  },
+  validate: {
+    title: "Node B: Validate (Pure Python — No LLM)",
+    badge: "Deterministic",
+    color: "b-blue",
+    inText: "Current 12 fields + IngestedDocument (normalized text + norm_to_raw offset map).",
+    does: "1) Pydantic v2 coercions & per-field 'none' rules. 2) Case-insensitive exact substring match -> VERIFIED with mapped raw_span. 3) rapidfuzz >= 90 -> FUZZY (flagged, NOT verified). 4) Negation, unit/size, positional node ratio (2/18), Nottingham/Gleason grade, and pathologic vs clinical stage checks.",
+    outText: "FieldValidationResult per field (match_status, verified, raw_span, issues)."
+  },
+  review: {
+    title: "Node C: Review (Pure Python — No LLM)",
+    badge: "Deterministic",
+    color: "b-amber",
+    inText: "Validation results + configured keyword regexes from configs/config.yaml.",
+    does: "1) Cross-field lymph-node rules (positive <= examined, status/count agreement). 2) Missed-finding keyword scan on null fields. 3) Marks fields unresolved (forced to null) after 2 failed attempts.",
+    outText: "pending_repair_units (single fields or coupled lymph-node group) -> Repair or END."
+  },
+  repair: {
+    title: "Node D: Repair (Targeted LLM — <= 2 attempts/field)",
+    badge: "Uses LLM (isolated)",
+    color: "b-violet",
+    inText: "ONLY the flagged field(s), exact failed rule description(s), and text context (NO faulty value, NO full JSON!).",
+    does: "Dynamic subset Pydantic schema for target field(s) only. Attempt 1 sends full_report. Attempt 2 sends ONLY keyword_passages. Loops back to Node B (Validate).",
+    outText: "Updated field dict(s) + full audit entry appended to repair_trace."
+  }
+};
+
+function selectNode(key) {
+  document.querySelectorAll('.gnode').forEach(n => n.classList.toggle('active', n.dataset.node === key));
+  const d = NODE_DATA[key];
+  document.getElementById('node-detail').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <strong style="font-size:1.02rem;">${d.title}</strong>
+      <span class="badge ${d.color}">${d.badge}</span>
+    </div>
+    <p style="margin:4px 0;font-size:0.9rem;"><strong>Input:</strong> ${d.inText}</p>
+    <p style="margin:4px 0;font-size:0.9rem;"><strong>What it does:</strong> ${d.does}</p>
+    <p style="margin:4px 0 0;font-size:0.9rem;"><strong>Output:</strong> ${d.outText}</p>
+  `;
+}
+
+function openTab(evt, id) {
+  const section = evt.target.closest('section');
+  section.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  section.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  evt.target.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+function filterLibs(cat, btn) {
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#lib-grid .lib-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+selectNode('extract');
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+version,dataset,model,config,n_docs,overall_accuracy,mean_cat_macro_f1,evidence_coverage,unsupported_claim_rate,false_null_rate,avg_seconds_per_doc,avg_llm_calls,avg_prompt_tokens_per_doc
+v1,synthetic_test,gemma3:1b,structured,12,0.5069,0.3624,0.1799,0.8273,0.0,8.659,1.0,
+v1,synthetic_test,gemma3:1b,agentic,12,0.4583,0.4246,1.0,0.0526,0.6538,36.697,16.33,
+v1,synthetic_test,qwen3.5:2b,structured,12,0.6528,0.6136,0.5921,0.4079,0.2885,24.417,1.0,
+v1,synthetic_test,qwen3.5:2b,agentic,12,0.6806,0.6974,1.0,0.0143,0.3365,60.593,10.92,
+v1,synthetic_test,qwen3.5:4b,structured,12,0.8542,0.7842,0.8922,0.1078,0.0385,43.017,1.0,
+v1,synthetic_test,qwen3.5:4b,agentic,12,0.8958,0.9124,1.0,0.0198,0.0481,74.493,5.17,
+v1,synthetic_test,qwen3.5:9b,structured,12,0.8819,0.8325,0.9796,0.0306,0.0769,56.342,1.0,
+v1,synthetic_test,qwen3.5:9b,agentic,12,0.9236,0.9306,1.0,0.028,0.0,103.0,4.25,
+v2,synthetic_test,qwen3.5:4b,agentic_v2,12,0.8889,0.9124,1.0,0.0198,0.0481,74.53,3.83,
+v3,synthetic_test,qwen3.5:4b,agentic_v3,12,0.9306,0.9133,1.0,0.0,0.0288,48.24,2.5,1749.2
+v2,hancock_zero_shot,qwen3.5:4b,agentic_v2,12,0.119,,1.0,,0.9221,114.78,5.5,

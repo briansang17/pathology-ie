@@ -1,0 +1,18 @@
+SURGICAL PATHOLOGY REPORT
+SPECIMEN: Radical prostatectomy and bilateral pelvic lymph node dissection
+
+FINAL DIAGNOSIS:
+A. Prostate, radical prostatectomy:
+- Histologic type: Prostatic adenocarcinoma, acinar subtype.
+- Tumor site: Prostate, bilateral lobes (predominantly right posterior peripheral zone).
+- Tumor size: Dominant invasive tumor nodule measures 18 mm in greatest dimension.
+- Histologic grade: Gleason score 4+3=7 (ISUP Grade Group 3).
+- Margins: Positive for adenocarcinoma at the right apical surgical margin (focal, 2 mm).
+- Lymphovascular invasion: Absent.
+- Perineural invasion: Present, extensive.
+
+B. Bilateral pelvic lymph nodes:
+- 0 of 12 pelvic lymph nodes positive for metastatic carcinoma (all 12 lymph nodes benign).
+
+SYNOPTIC SUMMARY:
+Pathologic stage: pT3a pN0.

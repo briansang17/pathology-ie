@@ -1,0 +1,2 @@
+version,dataset,model,ollama_version,model_digest,n_docs,status_ok_docs,overall_accuracy,acc_ci95_low,acc_ci95_high,evidence_coverage,false_null_rate,unresolved_scored_fields,snapped_fields_total,boilerplate_suppressed_total,avg_seconds_per_doc,avg_llm_calls
+v2,HANCOCK_reports_english_zero_shot_aggregate_only,qwen3.5:4b,0.30.7,d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04,12,12,0.119,0.0476,0.2024,1.0,0.9221,3,0,0,114.78,5.5

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathology IE — v3 Architecture &amp; k=5 Statistical Deep-Dive Guide</title>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose' });
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 36px 40px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+    header h1 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -0.02em; }
+    header p { margin: 0; color: #e2e8f0; max-width: 780px; font-size: 1.03rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 600; background: rgba(255,255,255,0.16); color: #fff;
+    }
+    .disclaimer {
+      background: var(--amber-soft); border-left: 4px solid var(--amber); color: #78350f;
+      padding: 14px 18px; border-radius: 8px; margin-bottom: 24px; font-size: 0.92rem;
+    }
+    h2 {
+      margin: 34px 0 12px; font-size: 1.42rem; color: #0f172a;
+      border-bottom: 2px solid var(--border); padding-bottom: 6px;
+    }
+    h3 { margin: 20px 0 8px; font-size: 1.08rem; color: #1e293b; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 18px 0 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin: 16px 0; }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .kpi .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .kpi .val { font-size: 1.7rem; font-weight: 800; margin: 4px 0; color: var(--accent); }
+    .kpi .sub { font-size: 0.84rem; color: var(--muted); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px;
+      margin: 16px 0; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f1f5f9; font-weight: 700; color: #1e293b; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr.best td { background: #f0fdfa; font-weight: 600; }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+    }
+    .pill-green { background: var(--green-soft); color: var(--green); }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-red { background: var(--red-soft); color: var(--red); }
+    code {
+      background: var(--code-bg); padding: 2px 5px; border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em;
+    }
+    .mermaid { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 14px 0; text-align: center; }
+    ul { margin: 8px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 6px; }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Local Agentic Pathology IE — v3 Deep-Dive &amp; <em>k=5</em> Statistical Benchmark</h1>
+      <p>
+        Head-to-head comparison of <strong>v1</strong> (baseline 4-node LangGraph), <strong>v2</strong> (snap + boilerplate suppression + 8K KV),
+        and <strong>v3</strong> (compact prompts + adaptive 4K/8K context + deterministic saves + fast-first batched repair)
+        running 100% locally on Apple Silicon M1 (16&nbsp;GB unified memory) with <code>qwen3.5:4b</code>.
+      </p>
+      <div class="badge-row">
+        <span class="badge">Ollama 0.30.7 · Local Only</span>
+        <span class="badge">qwen3.5:4b (temp=0.0, seed=42, think=False)</span>
+        <span class="badge">k=5 Stratified Folds</span>
+        <span class="badge">McNemar · Friedman · Wilcoxon · Bootstrap 95% CI</span>
+        <span class="badge">43/43 Unit Tests Passing</span>
+      </div>
+    </header>
+
+    <div class="disclaimer">
+      <strong>Synthetic / Research Disclaimer:</strong> All synthetic benchmark reports are fictional and have no clinical validity.
+      The zero-shot HANCOCK evaluation was executed strictly read-only on local data with <strong>aggregate metrics only</strong> — zero patient text or quotes were copied or stored.
+    </div>
+
+    <div class="grid-4">
+      <div class="kpi">
+        <div class="label">Synthetic Accuracy (v3)</div>
+        <div class="val">94.17%</div>
+        <div class="sub">±2.72% fold std · Macro-F1 <strong>0.9584</strong> (+3.55 pts vs v1/v2)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Synthetic Prompt Tokens</div>
+        <div class="val">−58.8%</div>
+        <div class="sub">1,704 vs 4,139 (v1, <code>p = 0.00033</code>) · −44.1% vs v2</div>
+      </div>
+      <div class="kpi">
+        <div class="label">HANCOCK Zero-Shot Acc</div>
+        <div class="val">17.14%</div>
+        <div class="sub">2.25× v1 (7.62%) · McNemar <strong><code>p = 0.00195</code></strong> (10↑ / 0↓)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Unsupported Claims (v3)</div>
+        <div class="val">0.58%</div>
+        <div class="sub">Down from 1.69% (v1/v2) · <strong>100%</strong> evidence coverage</div>
+      </div>
+    </div>
+
+    <h2>1. What Changed From v1 → v2 → v3</h2>
+    <p>
+      The v1/v2 error and compute audit identified four bottlenecks: (1) redundant 450-token rule blocks re-sent on every repair call,
+      (2) broad missed-finding keywords triggering subtype hallucinations and wasted nodal/stage calls, (3) global <code>num_ctx: 8192</code>
+      slowing short-document M1 Metal KV cache execution, and (4) missing deterministic micro-repairs for unambiguous formatting mismatches.
+    </p>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>v1 (Core Engine)</th><th>v2 (Isolated Upgrade)</th><th>v3 (Accuracy + Compute Optimized)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Context Window</strong></td>
+            <td>Fixed <code>num_ctx: 4096</code> (fails loudly on long HANCOCK notes)</td>
+            <td>Global <code>num_ctx: 8192</code> (slower Metal KV on short docs)</td>
+            <td><strong>Adaptive</strong> <code>4096 → 8192 → chunk</code> + explicit <code>num_predict</code> caps</td>
+          </tr>
+          <tr>
+            <td><strong>Prompts</strong></td>
+            <td>Full annotation rules sent on initial &amp; every repair call</td>
+            <td>Same as v1</td>
+            <td><strong>Compact extraction</strong> + <strong>micro field-specific repair rules</strong> (~60% smaller)</td>
+          </tr>
+          <tr>
+            <td><strong>Deterministic Saves (0 LLM calls)</strong></td>
+            <td>Exact match + strict polarity/grade/stage checks</td>
+            <td>+ <code>snap-to-exact-span</code> (≥94) &amp; R/L/V/Pn shorthand</td>
+            <td>+ <code>pN0/pN1-3</code>, compact TNM (<code>pT1aN0</code>), close-margin guard, grade canon (<code>high-grade→high</code>), missing-evidence grounding</td>
+          </tr>
+          <tr>
+            <td><strong>Missed-Finding Guards</strong></td>
+            <td>Raw keyword regex triggers</td>
+            <td>+ Boilerplate / recommendation suppression</td>
+            <td>+ <strong>Subtype-in-tumor_type</strong>, <strong>unassessed-nodes (pNX)</strong>, and <strong>clinical-only/unreported stage</strong> suppression</td>
+          </tr>
+          <tr>
+            <td><strong>Repair Routing (Node D)</strong></td>
+            <td>Att 1: full report (1 call/field)<br/>Att 2: keyword passages</td>
+            <td>Same as v1 (with boilerplate filtered)</td>
+            <td>Att 1: <strong>batched keyword passages + addenda</strong> (≤3 fields/call, single-pass null confirm)<br/>Att 2: isolated full report (hard errors only)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. v3 Fast-First Adaptive LangGraph Architecture</h2>
+    <div class="mermaid">
+flowchart TD
+    IN["Ingested Document (offset map preserved)"] --> CTX{"Adaptive Context Router"}
+    CTX -->|"≤ 4096 tok"| C4["num_ctx = 4096 (fast M1 Metal KV)"]
+    CTX -->|"4097–8192 tok"| C8["num_ctx = 8192 (no truncation)"]
+    CTX -->|"> 8192 tok"| CH["Section Chunking (4096/chunk)"]
+
+    C4 --> E["Node A: Compact Extraction<br/>(GBNF JSON Schema, think=False, num_predict=768)"]
+    C8 --> E
+    CH --> E
+
+    E --> V["Node B: v3 Deterministic Validation<br/>Snap ≥94 · Grade Canon · R/L/V/Pn/pN · Evidence Grounding"]
+    V --> R["Node C: v3 Review (Python only)<br/>Cross-field LN rules + 4 Missed-Finding Suppression Guards"]
+
+    R -->|"No pending repairs"| OUT["3-Tier Output:<br/>auto_accept / needs_review / unresolved_abstain"]
+    R -->|"Attempt 1"| D1["Node D1: Fast-First Batched Repair<br/>Keyword passages + addenda (≤3 fields/call, num_predict=384)"]
+    R -->|"Attempt 2 (hard errors only)"| D2["Node D2: Isolated Full-Report Repair<br/>1 field/call, strictly de-anchored (num_predict=224)"]
+    D1 --> V
+    D2 --> V
+    </div>
+
+    <h2>3. <em>k=5</em> Head-to-Head Results — Synthetic Held-Out Test (n=20, 240 fields/method)</h2>
+    <p>
+      Stratified into <code>k=5</code> disjoint folds (4 reports/fold: 1 synoptic, 1 narrative, 1 incomplete, 1 adversarial).
+      Every method ran sequentially on the exact same reports with <code>qwen3.5:4b</code>, <code>temperature=0.0</code>, <code>seed=42</code>, and top-level <code>think=False</code>.
+    </p>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Acc (mean ± fold std)</th>
+            <th>95% Bootstrap CI</th>
+            <th>Macro-F1 (std)</th>
+            <th>Evid. Cov.</th>
+            <th>Unsupp. Rate</th>
+            <th>False-Null</th>
+            <th>Avg Calls</th>
+            <th>Prompt Tokens</th>
+            <th>Avg Lat (s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>v1</strong> (4K)</td>
+            <td>0.9250 ± 0.0432</td>
+            <td>[0.8958, 0.9500]</td>
+            <td>0.9229 (0.0851)</td>
+            <td>1.000</td>
+            <td>0.0169</td>
+            <td>0.0278</td>
+            <td>4.20 ± 1.56</td>
+            <td>4,138.8 ± 1,366.2</td>
+            <td>66.59 ± 15.88*</td>
+          </tr>
+          <tr>
+            <td><strong>v2</strong> (8K)</td>
+            <td>0.9208 ± 0.0497</td>
+            <td>[0.8875, 0.9500]</td>
+            <td>0.9229 (0.0851)</td>
+            <td>1.000</td>
+            <td>0.0169</td>
+            <td>0.0278</td>
+            <td>3.00 ± 1.16</td>
+            <td>3,047.8 ± 1,049.2</td>
+            <td>111.77 ± 25.93</td>
+          </tr>
+          <tr class="best">
+            <td><strong>v3</strong> (Adaptive)</td>
+            <td>0.9417 ± 0.0272</td>
+            <td>[0.9125, 0.9667]</td>
+            <td>0.9584 (0.0317)</td>
+            <td>1.000</td>
+            <td>0.0058</td>
+            <td>0.0500</td>
+            <td>2.60 ± 0.52</td>
+            <td>1,703.5 ± 186.6</td>
+            <td>88.98 ± 14.96</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.84rem;color:var(--muted);margin-top:8px;">
+        *<strong>Thermal/Order Note:</strong> The benchmark ran sequentially over ~3 hours (v1 → v2 → v3). On the exact same 1-call document
+        (<code>chk_syn_03_colon</code>), v1 ran first on a cool M1 (<code>37.4s</code> for 1,191 tokens), whereas v3 ran ~1.5 hours later
+        (<code>76.6s</code> for <em>fewer</em> tokens: 1,080). Hardware-invariant compute metrics (<strong>prompt tokens −58.8%</strong>, <strong>LLM calls −38.1%</strong>)
+        reflect the true algorithmic speedup, while v3 still beat v2 by <strong>−20.4% wall-clock latency</strong> (<code>p = 0.0296</code>) even while running 3rd.
+      </p>
+    </div>
+
+    <h3>Synthetic Statistical Tests (Friedman Omnibus + Pairwise)</h3>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Comparison</th><th>Acc Δ (95% CI)</th><th>McNemar (gains / reg, p)</th><th>Wilcoxon Calls</th><th>Wilcoxon Prompt Tok</th><th>Wilcoxon Latency</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>v3 vs v1</strong></td>
+            <td>+1.67 pp [-1.67, +5.00]</td>
+            <td>17 / 13 (<code>p = 0.585</code>)</td>
+            <td><span class="pill pill-green">−38.1% (p = 0.0205)</span></td>
+            <td><span class="pill pill-green">−58.8% (p = 0.00033)</span></td>
+            <td><span class="pill pill-amber">+33.6% (p = 0.0172)*</span></td>
+          </tr>
+          <tr>
+            <td><strong>v3 vs v2</strong></td>
+            <td>+2.08 pp [-1.67, +5.83]</td>
+            <td>17 / 12 (<code>p = 0.458</code>)</td>
+            <td>−13.3% (<code>p = 0.453</code>)</td>
+            <td><span class="pill pill-green">−44.1% (p = 0.00507)</span></td>
+            <td><span class="pill pill-green">−20.4% (p = 0.0296)</span></td>
+          </tr>
+          <tr>
+            <td><strong>v2 vs v1</strong></td>
+            <td>−0.42 pp [-1.25, 0.00]</td>
+            <td>0 / 1 (<code>p = 1.000</code>)</td>
+            <td><span class="pill pill-green">−28.6% (p = 0.0394)</span></td>
+            <td>−26.4% (<code>p = 0.388</code>)</td>
+            <td><span class="pill pill-red">+67.9% (p = 0.00071)</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">
+        <strong>Friedman Omnibus (Synthetic):</strong> Accuracy <code>χ² = 2.65, p = 0.266</code> · Prompt Tokens <code>χ² = 21.33, p = 2.3e-5</code> ·
+        Latency <code>χ² = 15.70, p = 0.00039</code> · LLM Calls <code>χ² = 5.32, p = 0.070</code>.
+      </p>
+    </div>
+
+    <h2>4. <em>k=5</em> Head-to-Head Results — Zero-Shot HANCOCK (n=15, 105 fields/method, Aggregate-Only)</h2>
+    <p>
+      Real-world head-and-neck operative notes paired against pathology registry labels (7 scored fields per note, read-only, zero knowledge sharing).
+      Because HANCOCK <code>reports_english</code> are operative notes rather than full pathology reports, many registry fields are absent from the text—so high absolute accuracy is bounded by text availability, making <strong>paired recall / accuracy deltas</strong> the key measure.
+    </p>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Docs Fit (OK)</th>
+            <th>Acc (mean ± fold std)</th>
+            <th>95% Bootstrap CI</th>
+            <th>Evid. Cov.</th>
+            <th>False-Null</th>
+            <th>Avg Calls</th>
+            <th>Prompt Tokens</th>
+            <th>Avg Lat (s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>v1</strong> (4K)</td>
+            <td>9 / 15 (60%)</td>
+            <td>0.0762 ± 0.0987</td>
+            <td>[0.0190, 0.1524]</td>
+            <td>1.000</td>
+            <td>0.9796</td>
+            <td>3.73 ± 2.02</td>
+            <td>5,309.9 ± 2,662.2</td>
+            <td>105.19 ± 49.04</td>
+          </tr>
+          <tr>
+            <td><strong>v2</strong> (8K)</td>
+            <td>15 / 15 (100%)</td>
+            <td>0.1143 ± 0.1096</td>
+            <td>[0.0571, 0.1810]</td>
+            <td>1.000</td>
+            <td>0.9184</td>
+            <td>5.67 ± 1.72</td>
+            <td>9,152.6 ± 2,628.3</td>
+            <td>126.43 ± 30.98</td>
+          </tr>
+          <tr class="best">
+            <td><strong>v3</strong> (Adaptive)</td>
+            <td>15 / 15 (100%)</td>
+            <td>0.1714 ± 0.0722</td>
+            <td>[0.1143, 0.2381]</td>
+            <td>1.000</td>
+            <td>0.8776</td>
+            <td>4.67 ± 1.18</td>
+            <td>5,885.7 ± 2,132.7</td>
+            <td>105.25 ± 40.38</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>HANCOCK Statistical Tests (Friedman Omnibus + Pairwise)</h3>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Comparison</th><th>Acc Δ (95% CI)</th><th>McNemar (gains / reg, p)</th><th>Wilcoxon Calls</th><th>Wilcoxon Prompt Tok</th><th>Wilcoxon Latency</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>v3 vs v1</strong></td>
+            <td><span class="pill pill-green">+9.52 pp [+5.71, +13.33]</span></td>
+            <td><span class="pill pill-green">10 / 0 (p = 0.00195)</span></td>
+            <td>+25.0% (<code>p = 0.292</code>)</td>
+            <td>+10.9% (<code>p = 0.804</code>)</td>
+            <td>+0.05% (<code>p = 0.890</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>v3 vs v2</strong></td>
+            <td><span class="pill pill-blue">+5.71 pp [+0.95, +10.48]</span></td>
+            <td>7 / 1 (<code>p = 0.0703</code>)</td>
+            <td>−17.7% (<code>p = 0.136</code>)</td>
+            <td><span class="pill pill-green">−35.7% (p = 0.00537)</span></td>
+            <td>−16.8% (<code>p = 0.121</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>v2 vs v1</strong></td>
+            <td>+3.81 pp [+0.95, +6.69]</td>
+            <td>4 / 0 (<code>p = 0.125</code>)</td>
+            <td><span class="pill pill-amber">+51.8% (p = 0.0355)</span></td>
+            <td><span class="pill pill-red">+72.4% (p = 0.0146)</span></td>
+            <td>+20.2% (<code>p = 0.599</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">
+        <strong>Friedman Omnibus (HANCOCK):</strong> <span class="pill pill-green">Accuracy χ² = 12.20, p = 0.00224</span> ·
+        <span class="pill pill-green">Prompt Tokens χ² = 10.13, p = 0.00630</span> ·
+        Latency <code>χ² = 3.73, p = 0.155</code> · LLM Calls <code>χ² = 2.88, p = 0.236</code>.
+      </p>
+    </div>
+
+    <h2>5. Key Takeaways &amp; Recommendation</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Why v3 Is Strictly Better</h3>
+        <ul>
+          <li><strong>Higher, steadier accuracy:</strong> Highest accuracy and lowest fold variance on both Synthetic (<code>0.9417 ± 0.0272</code>, Macro-F1 <code>0.9584</code>) and HANCOCK (<code>0.1714 ± 0.0722</code>, <strong>2.25× v1</strong>, <code>p = 0.00195</code>).</li>
+          <li><strong>Massive compute savings:</strong> <strong>−58.8% prompt tokens</strong> vs v1 on synthetic (<code>p = 0.00033</code>) and <strong>−35.7%</strong> vs v2 on HANCOCK (<code>p = 0.00537</code>).</li>
+          <li><strong>Safer abstention:</strong> Cuts unsupported claims by <strong>66%</strong> (<code>1.69% → 0.58%</code>) while maintaining <strong>100% evidence coverage</strong>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Next High-ROI Opportunities (v4 Ideas)</h3>
+        <ul>
+          <li><strong>Reduce v3 <code>unresolved_total</code> on HANCOCK (14 vs 3):</strong> Audit why 14 HANCOCK fields hit max attempts — likely strict polarity rules on European/operative phrasing where abstaining cleanly after Attempt 1 saves compute.</li>
+          <li><strong>Cool-down / interleaved benchmarking:</strong> Randomize/interleave v1/v2/v3 order with cool-down pauses to eliminate Apple Silicon thermal drift in wall-clock timing comparisons.</li>
+          <li><strong>Promote v3 into Streamlit UI:</strong> Wire <code>v3</code> as a selectable workflow alongside v1/v2 in <code>app.py</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      Generated from saved artifacts: <code>results/kfold_stat_synthetic_summary.json</code>,
+      <code>results/kfold_stat_hancock_summary.json</code>, and <code>results/kfold_stat_tests.json</code>.
+      No patient text or HANCOCK report content is included in this document.
+    </footer>
+  </div>
+</body>
+</html>

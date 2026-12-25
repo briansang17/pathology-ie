@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install pinned dependencies and package
+        run: |
+          pip install -r requirements.txt
+          pip install --no-deps -e .
+
+      - name: Run unit tests (CPU-only, no Ollama required)
+        run: pytest -v
+
+      - name: Byte-compile Python sources
+        run: python -m py_compile app.py scripts/*.py src/pathology_ie/*.py src/pathology_ie/v2/*.py src/pathology_ie/v3/*.py
+
+      - name: Guard against hardcoded local paths
+        run: |
+          if grep -rn "/Users/" --exclude-dir=.git --exclude-dir=.venv --exclude-dir=.pytest_cache --exclude-dir=__pycache__ --exclude="CONTRIBUTING.md" --exclude="ci.yml" .; then
+            echo "ERROR: Hardcoded /Users/ path detected."
+            exit 1
+          fi

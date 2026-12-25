@@ -1,0 +1,288 @@
+{
+  "dataset": "HANCOCK (reports_english, read-only, zero-shot, no knowledge sharing)",
+  "n_samples": 12,
+  "runtime_metadata": {
+    "ollama_version": "0.30.7",
+    "model_tag": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "think_disabled": true,
+    "config_version": "1.0.0",
+    "timestamp_utc": "2026-12-24T21:08:51.659947+00:00"
+  },
+  "model_load_seconds": 8.134,
+  "configs": {
+    "baseline": {
+      "model": "qwen3.5:4b",
+      "config": "baseline",
+      "n_docs": 12,
+      "overall_accuracy": 0.1071,
+      "acc_ci95_low": 0.0357,
+      "acc_ci95_high": 0.1905,
+      "json_validity": 0.5,
+      "evidence_coverage": 0.2857,
+      "false_null_rate": 0.9351,
+      "unresolved_scored_fields": 0,
+      "avg_seconds_per_doc": 16.81,
+      "avg_llm_calls": 0.5,
+      "status_ok_docs": 6,
+      "per_field": {
+        "histologic_grade": {
+          "accuracy": 0.0833,
+          "evidence_coverage": 1.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 11
+        },
+        "margin_status": {
+          "accuracy": 0.0833,
+          "evidence_coverage": 0.5,
+          "false_null_rate": 0.8333,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "lymphovascular_invasion": {
+          "accuracy": 0.0833,
+          "evidence_coverage": 0.0,
+          "false_null_rate": 0.9167,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "perineural_invasion": {
+          "accuracy": 0.0,
+          "evidence_coverage": 1.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "positive_lymph_nodes": {
+          "accuracy": 0.1667,
+          "evidence_coverage": 0.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 9
+        },
+        "examined_lymph_nodes": {
+          "accuracy": 0.0,
+          "evidence_coverage": 1.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "lymph_node_status": {
+          "accuracy": 0.3333,
+          "evidence_coverage": 0.3333,
+          "false_null_rate": 0.7778,
+          "unresolved": 0,
+          "gt_non_null": 9
+        }
+      }
+    },
+    "structured": {
+      "model": "qwen3.5:4b",
+      "config": "structured",
+      "n_docs": 12,
+      "overall_accuracy": 0.131,
+      "acc_ci95_low": 0.0476,
+      "acc_ci95_high": 0.2381,
+      "json_validity": 0.5,
+      "evidence_coverage": 0.0909,
+      "false_null_rate": 0.8831,
+      "unresolved_scored_fields": 0,
+      "avg_seconds_per_doc": 15.12,
+      "avg_llm_calls": 0.5,
+      "status_ok_docs": 6,
+      "per_field": {
+        "histologic_grade": {
+          "accuracy": 0.0833,
+          "evidence_coverage": 1.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 11
+        },
+        "margin_status": {
+          "accuracy": 0.25,
+          "evidence_coverage": 0.25,
+          "false_null_rate": 0.6667,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "lymphovascular_invasion": {
+          "accuracy": 0.0833,
+          "evidence_coverage": 0.0,
+          "false_null_rate": 0.9167,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "perineural_invasion": {
+          "accuracy": 0.0,
+          "evidence_coverage": 0.0,
+          "false_null_rate": 0.9167,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "positive_lymph_nodes": {
+          "accuracy": 0.1667,
+          "evidence_coverage": 0.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 9
+        },
+        "examined_lymph_nodes": {
+          "accuracy": 0.0,
+          "evidence_coverage": 1.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "lymph_node_status": {
+          "accuracy": 0.3333,
+          "evidence_coverage": 0.0,
+          "false_null_rate": 0.6667,
+          "unresolved": 0,
+          "gt_non_null": 9
+        }
+      }
+    },
+    "validated": {
+      "model": "qwen3.5:4b",
+      "config": "validated",
+      "n_docs": 12,
+      "overall_accuracy": 0.131,
+      "acc_ci95_low": 0.0476,
+      "acc_ci95_high": 0.2381,
+      "json_validity": 0.5,
+      "evidence_coverage": 0.0909,
+      "false_null_rate": 0.8831,
+      "unresolved_scored_fields": 0,
+      "avg_seconds_per_doc": 15.12,
+      "avg_llm_calls": 0.5,
+      "status_ok_docs": 6,
+      "per_field": {
+        "histologic_grade": {
+          "accuracy": 0.0833,
+          "evidence_coverage": 1.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 11
+        },
+        "margin_status": {
+          "accuracy": 0.25,
+          "evidence_coverage": 0.25,
+          "false_null_rate": 0.6667,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "lymphovascular_invasion": {
+          "accuracy": 0.0833,
+          "evidence_coverage": 0.0,
+          "false_null_rate": 0.9167,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "perineural_invasion": {
+          "accuracy": 0.0,
+          "evidence_coverage": 0.0,
+          "false_null_rate": 0.9167,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "positive_lymph_nodes": {
+          "accuracy": 0.1667,
+          "evidence_coverage": 0.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 9
+        },
+        "examined_lymph_nodes": {
+          "accuracy": 0.0,
+          "evidence_coverage": 1.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "lymph_node_status": {
+          "accuracy": 0.3333,
+          "evidence_coverage": 0.0,
+          "false_null_rate": 0.6667,
+          "unresolved": 0,
+          "gt_non_null": 9
+        }
+      }
+    },
+    "agentic": {
+      "model": "qwen3.5:4b",
+      "config": "agentic",
+      "n_docs": 12,
+      "overall_accuracy": 0.0833,
+      "acc_ci95_low": 0.0,
+      "acc_ci95_high": 0.1667,
+      "json_validity": 0.5,
+      "evidence_coverage": 1.0,
+      "false_null_rate": 0.987,
+      "unresolved_scored_fields": 1,
+      "avg_seconds_per_doc": 41.59,
+      "avg_llm_calls": 3.0,
+      "status_ok_docs": 6,
+      "per_field": {
+        "histologic_grade": {
+          "accuracy": 0.0833,
+          "evidence_coverage": 1.0,
+          "false_null_rate": 1.0,
+          "unresolved": 1,
+          "gt_non_null": 11
+        },
+        "margin_status": {
+          "accuracy": 0.0,
+          "evidence_coverage": 1.0,
+          "false_null_rate": 0.9167,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "lymphovascular_invasion": {
+          "accuracy": 0.0,
+          "evidence_coverage": 1.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "perineural_invasion": {
+          "accuracy": 0.0,
+          "evidence_coverage": 1.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "positive_lymph_nodes": {
+          "accuracy": 0.25,
+          "evidence_coverage": 1.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 9
+        },
+        "examined_lymph_nodes": {
+          "accuracy": 0.0,
+          "evidence_coverage": 1.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 12
+        },
+        "lymph_node_status": {
+          "accuracy": 0.25,
+          "evidence_coverage": 1.0,
+          "false_null_rate": 1.0,
+          "unresolved": 0,
+          "gt_non_null": 9
+        }
+      }
+    }
+  },
+  "repair_impact": {
+    "fields_fixed": 2,
+    "fields_regressed": 6,
+    "fields_unchanged": 76,
+    "net_gain": -4
+  }
+}

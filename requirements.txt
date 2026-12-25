@@ -1,0 +1,20 @@
+# Pinned runtime, evaluation, plotting, UI, and test dependencies for pathology-ie
+ollama==0.6.5
+langgraph==1.3.6
+langgraph-checkpoint==4.4.2
+langgraph-prebuilt==1.2.0
+langgraph-sdk==0.4.17
+langchain-core==1.9.6
+pydantic==2.14.4
+pydantic-core==2.50.5
+rapidfuzz==4.0.1
+PyYAML==6.0.5
+httpx==0.29.0
+scikit-learn==1.9.1
+numpy==2.4.6
+pandas==3.1.2
+scipy==1.17.1
+matplotlib==3.11.2
+seaborn==0.13.2
+streamlit==1.69.0
+pytest==9.2.0
