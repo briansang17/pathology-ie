@@ -388,7 +388,56 @@
 
       <!-- SECTION 01: CV <-> AGENTIC ROSETTA STONE -->
       <section id="rosetta">
-        <h2><span class="sec-tag">01</span>First-Principles Rosetta Stone (Computer Vision &harr; Agentic IE)</h2>
+        <h2><span class="sec-tag">01</span>Agentic Engineering Fundamentals &amp; CV Rosetta Stone</h2>
+
+        <h3>A. Agentic Engineering Fundamentals (The 6 Core Primitives)</h3>
+        <p style="font-size:0.92rem;">
+          Before diving into code, here are the <strong>6 first-principles building blocks</strong> behind modern agentic LLM systems (written for someone who already understands neural networks, Transformers, and Computer Vision):
+        </p>
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card">
+            <h4 style="margin:0 0 6px;color:var(--accent-dark);">1. Prompting vs. Workflows vs. Autonomous Agents</h4>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              <strong>Single Prompt:</strong> <code>x &rarr; LLM &rarr; y</code> (fast, zero error recovery).<br/>
+              <strong>Agentic Workflow (StateGraph):</strong> Deterministic Python control flow with bounded verify-and-repair loops (<code>&le;2</code> retries). <em>This is what we build here.</em><br/>
+              <strong>Autonomous ReAct Agent:</strong> LLM chooses its own tools and loop termination (flexible, but unpredictable latency/cost and risky in clinical/regulated domains).
+            </p>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 6px;color:var(--accent-dark);">2. LangChain vs. LangGraph (State Machines)</h4>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              <strong>LangChain</strong> models linear DAG pipes (<code>A | B | C</code>). <strong>LangGraph</strong> models a <strong>cyclic finite-state machine</strong> with three primitives: a typed <code>State</code> dictionary (shared memory), <code>Nodes</code> (pure Python or LLM functions returning state diffs), and <code>Conditional Edges</code> (<code>if issues and attempts &lt; 2: repair else: END</code>).
+            </p>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 6px;color:var(--accent-dark);">3. Structured Outputs &amp; GBNF Constrained Decoding</h4>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              Asking an LLM to &ldquo;output valid JSON&rdquo; in prose fails <code>50&ndash;100%</code> of the time on 1B&ndash;2B models. Passing a <strong>Pydantic JSON Schema</strong> compiles a <strong>GBNF grammar</strong> that masks invalid next-token logits to <code>-&infin;</code> before Softmax — making malformed JSON mathematically impossible (<code>p = 0</code>).
+            </p>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 6px;color:var(--accent-dark);">4. External Verification &amp; De-Anchored Repair</h4>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              <strong>Why LLMs can&rsquo;t grade their own homework:</strong> Showing an LLM its own prior wrong answer triggers <em>sycophancy / anchoring bias</em> (it rationalizes the mistake). Reliable systems use <strong>deterministic external verifiers</strong> (exact substring, math, polarity) and <strong>de-anchored repair</strong> (re-ask only the failed field + rule, <em>omitting</em> the bad value).
+            </p>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 6px;color:var(--accent-dark);">5. Context Window, KV-Cache &amp; Decode Physics</h4>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              Transformer <strong>prefill</strong> is compute-bound (<code>O(N&sup2;)</code> attention), while <strong>autoregressive decode</strong> is <em>memory-bandwidth-bound</em> (every generated token streams all weights + KV cache from RAM). Raising <code>num_ctx</code> globally (<code>4K &rarr; 8K</code>) doubles KV allocation even on short docs — hence adaptive <code>4K &rarr; 8K &rarr; chunk</code> routing and strict <code>num_predict</code> caps.
+            </p>
+          </div>
+          <div class="card">
+            <h4 style="margin:0 0 6px;color:var(--accent-dark);">6. Observability, Safety &amp; Statistical Evaluation</h4>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              <strong>Tracing:</strong> Record nested spans (<code>pipeline &rarr; node &rarr; llm</code>) with prompt hashes and token counts locally.<br/>
+              <strong>Safety:</strong> Separate untrusted data from instructions via XML delimiters; scan for indirect prompt injection.<br/>
+              <strong>Stats:</strong> Fields inside one report are correlated (not i.i.d.) — use <strong>document-cluster bootstrap 95% CIs</strong> and <strong>paired Wilcoxon / McNemar</strong> tests on identical interleaved documents.
+            </p>
+          </div>
+        </div>
+
+        <h3>B. First-Principles Rosetta Stone (Computer Vision &harr; Agentic IE)</h3>
         <p>
           Every mechanism in <code>pathology_ie</code> is an exact information-theoretic or systems cousin of a classic
           <strong>Computer Vision</strong> pattern. Use this mapping to transfer your CV intuition directly into LLM systems engineering:
