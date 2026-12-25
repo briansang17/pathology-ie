@@ -224,7 +224,8 @@
     <nav class="toc" aria-label="Table of contents">
       <div class="brand">Pathology IE Teaching Guide</div>
       <span class="ver">v0.3.0 · First-Principles + CV Edition</span>
-      <div class="toc-group">Part I — Mental Models</div>
+      <div class="toc-group">Part I — Start Here &amp; Mental Models</div>
+      <a href="#exec-summary"><span class="toc-num">&starf;</span>Goal, Intention &amp; Results</a>
       <a href="#story"><span class="toc-num">00</span>The Whole Story (Acts I&ndash;VII)</a>
       <a href="#rosetta"><span class="toc-num">01</span>CV &harr; Agentic Rosetta Stone</a>
       <a href="#hardware"><span class="toc-num">02</span>M1 Memory Physics &amp; Guardrails</a>
@@ -256,13 +257,13 @@
           Designed for engineers with an <strong>ML / LLM &amp; Computer Vision</strong> background: learn the entire
           <code>pathology-ie</code> system seamlessly from first principles—using CV analogies (coordinate warps, RoI re-querying,
           tile NMS, KV-cache bandwidth), custom inline SVG visualizations, an interactive LangGraph explorer, real failure-mode
-          walkthroughs, full benchmarks vs. <code>pathology_text</code>, and an <strong>18-question Senior/Staff interview bank</strong>.
+          walkthroughs, full benchmarks vs. <code>pathology_text</code>, and a <strong>22-question Senior/Staff interview bank</strong>.
         </p>
         <div class="badge-row">
           <span class="hero-badge">Apple Silicon M1 (16 GB)</span>
           <span class="hero-badge">Ollama 0.30.7 · Local Only</span>
           <span class="hero-badge">LangGraph 1.3.6 + Pydantic v2</span>
-          <span class="hero-badge">5 Inline SVGs + 6 Mermaid Diagrams</span>
+          <span class="hero-badge">5 Inline SVGs + 7 Mermaid Diagrams</span>
           <span class="hero-badge">79/79 Unit Tests Passing</span>
           <span class="hero-badge">v4 HANCOCK: 100% Bal. Acc</span>
           <span class="hero-badge">100/100 GT Validated</span>
@@ -304,6 +305,84 @@
           <div class="k-sub">CPU-only <code>pytest</code> (v1&ndash;v4) + <code>100/100</code> benchmark GT validated</div>
         </div>
       </div>
+
+      <!-- EXECUTIVE SUMMARY: GOAL, INTENTION, DEFINITIONS & RESULTS -->
+      <section id="exec-summary" style="border-top:4px solid var(--accent);">
+        <h2><span class="sec-tag">START HERE</span>Executive Summary — Goal, Intention, Key Definitions &amp; Headline Results</h2>
+
+        <div class="grid-3">
+          <div class="card" style="background:#f8fafc;">
+            <span class="pill pill-blue">1. The Problem &amp; Goal</span>
+            <h3>What Are We Building?</h3>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              Surgical pathology reports are messy, unstructured clinical narratives (varying wildly across hospitals and OCR scans).
+              Our goal is <strong>Information Extraction (IE)</strong>: automatically turning free text into <strong>12 typed, structured JSON fields</strong> (<code>tumor_type</code>, <code>tumor_size</code>, <code>histologic_grade</code>, <code>margin_status</code>, <code>LVI</code>, <code>PNI</code>, <code>lymph_nodes</code>, <code>pathologic_stage</code>, etc.) where <em>every single non-null value</em> is backed by an exact character-offset verbatim quote from the report.
+            </p>
+          </div>
+          <div class="card" style="background:#f0fdfa;border-color:#99f6e4;">
+            <span class="pill pill-green">2. The Intention &amp; Core Bet</span>
+            <h3>Why This Architecture?</h3>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              Real clinical data cannot leave a hospital&rsquo;s network, and fine-tuning small LLMs on one hospital&rsquo;s templates causes template lock-in.
+              Our core bet is <strong>systems-centric agentic engineering</strong> running <strong>100% locally on a 16 GB Apple M1</strong> with <strong>zero cloud calls and zero model training</strong>: pair a fast <code>&lt;10 ms</code> deterministic proposer (Stage 1) with a constrained-JSON local LLM (Stage 2), deterministic Python proof-checking, and <strong>de-anchored repair</strong> — and compare it <em>apples-to-apples</em> against fine-tuned MLX models and regex rules (<code>pathology_text</code>).
+            </p>
+          </div>
+          <div class="card" style="background:#eff6ff;border-color:#bfdbfe;">
+            <span class="pill pill-purple">3. What Success Looks Like</span>
+            <h3>Zero Silent Hallucinations</h3>
+            <p style="font-size:0.86rem;margin-bottom:0;">
+              In clinical IE, a confident hallucination is far worse than saying &ldquo;I don&rsquo;t know.&rdquo;
+              Every design choice enforces three invariants: <strong>(1) 100% parseable JSON</strong> via GBNF grammar, <strong>(2) 100% verbatim-grounded evidence</strong> mapped back to original character offsets for UI highlighting, and <strong>(3) calibrated abstention</strong> (routing uncertain fields to a human reviewer instead of guessing).
+            </p>
+          </div>
+        </div>
+
+        <h3>Big-Picture Overview (Goal &rarr; Engine &rarr; Verified Output)</h3>
+        <div class="mermaid">
+flowchart LR
+    RAW["Unstructured Pathology Report<br/>(Synoptic / Narrative / OCR PDF / German Note)"] --> PRE["1. Local Ingestion &amp; Safety<br/>Lossless norm_to_raw offsets<br/>+ Prompt-Injection Scan + XML Tags"]
+    PRE --> ENG["2. Hybrid Cascade Engine (16 GB M1)<br/>Stage 1: &lt;10 ms Deterministic Proposer<br/>Stage 2: Selective Local LLM (GBNF JSON)<br/>Node B/C: Python Proof-Checker<br/>Node D: De-Anchored Fault-Isolated Repair"]
+    ENG --> OUT["3. Auditable Clinical Output<br/>12 Typed JSON Fields (100% Grounded)<br/>+ Exact UI Character Highlights<br/>+ 3-Tier Human Review Queue<br/>+ Local SQLite Trace Store"]
+        </div>
+        <div class="callout" style="font-size:0.84rem;background:#f8fafc;border-left-color:#64748b;">
+          <strong>Key Definitions Upfront (Read Before Diving In):</strong>
+          <strong>IE (Information Extraction)</strong> = turning free text into typed JSON fields + character coordinates (CV analogy: object detection on text) &middot;
+          <strong>Agentic Workflow (LangGraph)</strong> = deterministic Python state machine wrapping an LLM in a bounded verify-and-repair loop (&le;2 retries) &middot;
+          <strong>GBNF</strong> = grammar-constrained decoding that masks invalid JSON token logits to <code>-&infin;</code> (guarantees 100% valid JSON) &middot;
+          <strong>Evidence Grounding</strong> = verifying that the LLM&rsquo;s quoted substring actually exists verbatim in the source report &middot;
+          <strong>De-Anchored Repair</strong> = re-asking the LLM to fix a failed field <em>without</em> showing its prior wrong answer (prevents self-confirmation bias) &middot;
+          <strong>Abstention vs. Hallucination</strong> = safely returning <code>null</code> when unsupported vs. inventing a false value &middot;
+          <strong>HITL</strong> = Human-in-the-Loop 3-tier routing (<code>auto_accept</code> / <code>needs_review</code> / <code>unresolved_abstain</code>) &middot;
+          <strong>LoRA SFT</strong> = Low-Rank Adaptation supervised fine-tuning (tested in <code>pathology_text</code>) &middot;
+          <strong>OOD</strong> = Out-of-Distribution testing on unseen hospital formats with zero retraining.
+        </div>
+
+        <h3>At-a-Glance Results Summary Across All 3 Test Datasets (<code>v4 Hybrid</code> vs. <code>v3</code> vs. <code>pathology_text</code>)</h3>
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>Dataset &amp; Purpose</th><th>Best <code>pathology_ie</code> Result (0 Training)</th><th>Apples-to-Apples vs. <code>pathology_text</code> / Earlier Versions</th></tr>
+            </thead>
+            <tbody>
+              <tr class="highlight">
+                <td><strong>1. Held-Out Synthetic (<code>n=12</code> / <code>k=5 n=20</code>)</strong><br/><span style="font-size:0.78rem;color:var(--muted);">12 fields &middot; 4 styles &middot; 6 vendor formats</span></td>
+                <td><strong><code>v4 Hybrid (4B)</code>:</strong> <strong><code>93.06%</code> acc</strong>, <code>100%</code> grounded, <strong><code>0.0%</code> unsupported</strong>, <strong><code>38.13 s/doc</code></strong> (<code>4.33</code> fields locked in &lt;10 ms)</td>
+                <td><code>v3</code> hit <code>94.17%</code> on <code>k=5</code> (<code>&minus;58.8%</code> prompt tokens vs v1); <code>v4 Hybrid</code> kept identical <code>93.06%</code> accuracy while cutting latency <strong><code>&minus;21.0%</code></strong> vs hardened <code>v3</code> (<code>48.24s</code>) and <strong><code>&minus;48.8%</code></strong> vs <code>v1/v2</code> (<code>74.5s</code>).</td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>2. <code>TCGA-242 final</code> Expert Gold (<code>n=12</code>)</strong><br/><span style="font-size:0.78rem;color:var(--muted);">9 shared fields &middot; noisy OCR PDFs &middot; 10 systems</span></td>
+                <td><strong><code>v4 Hybrid (2B)</code>:</strong> <strong><code>0.537</code> acc (#1 tie)</strong>, <strong><code>0.472</code> Verified F1 (#1)</strong>, <code>12/12</code> ok<br/><strong><code>v4 Hybrid (4B)</code>:</strong> <strong><code>0.425</code> Known Acc (#1)</strong>, <code>12/12</code> ok</td>
+                <td>Exact iso-backbone <strong><code>ie_v4_hybrid_gemma3_1b</code></strong> (<code>0.509</code> acc, <code>0.460</code> VF1, <code>12/12</code> ok) beat <em>every</em> <code>pathology_text</code> 1B MLX LoRA SFT model (<code>0.417&ndash;0.463</code> acc, <code>0.173&ndash;0.206</code> VF1) with <strong>zero training</strong>.</td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>3. <code>HANCOCK</code> Zero-Shot OOD (<code>n=16</code>)</strong><br/><span style="font-size:0.78rem;color:var(--muted);">8 stated + 8 silent &middot; zero knowledge sharing &middot; 10 systems</span></td>
+                <td><strong><code>v4 Hybrid (4B)</code>:</strong> <strong><code>1.000</code> Balanced Acc</strong> (<code>8/8</code> stated + <code>8/8</code> silent), <strong><code>65.29 s/doc</code></strong> (all 12 fields)</td>
+                <td>Beat <code>v3</code> on <strong>both accuracy (<code>+6.2&ndash;6.3 pp</code>) and latency (<code>&minus;10%</code> to <code>&minus;25%</code>)</strong> on <em>every</em> backbone (<code>1B/2B/4B</code>), matching fine-tuned single-field <code>pt_gemma_choice</code> (<code>1.000</code>) with zero training.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <!-- SECTION 00: THE WHOLE STORY -->
       <section id="story">
@@ -947,6 +1026,14 @@ flowchart TD
     D1 -. "span" .-> TR
     D2 -. "span" .-> TR
         </div>
+        <div class="callout" style="font-size:0.83rem;background:#f8fafc;border-left-color:#0f766e;">
+          <strong>Diagram Definitions (v3 Adaptive LangGraph):</strong>
+          <strong><code>num_ctx</code></strong> = context window size allocated in Metal KV-cache (<code>4096</code> fast default, escalates to <code>8192</code> only for long notes) &middot;
+          <strong><code>num_predict</code></strong> = hard output token cap preventing infinite repetition loops (triggers <code>OutputTruncatedError</code> if hit) &middot;
+          <strong><code>Node B (Validate)</code></strong> = pure-Python deterministic proof-checker (0 LLM calls) &middot;
+          <strong><code>Node C (Review)</code></strong> = checks cross-field lymph-node invariants + missed keywords &middot;
+          <strong><code>Node D1 / D2</code></strong> = Attempt 1 batches up to 3 fields on keyword passages + addenda; Attempt 2 isolates hard failures on the full report.
+        </div>
 
         <h3>Worked Sequence Diagram (Close-Margin + Missed-Finding Repair)</h3>
         <div class="mermaid">
@@ -996,6 +1083,13 @@ flowchart TD
     REV4 -->|"Flagged &amp; tries &lt; 2"| REP4["Fault-Isolated Repair Node<br/>(2x retry on truncation; if still truncated,<br/>abstain ONLY that field -> 0 doc crashes!)"]
     REP4 --> VAL4
     REV4 -->|"Done"| OUT4["3-Tier Output (auto_accept / needs_review / unresolved_abstain)<br/>+ Nested SQLite WAL Trace"]
+        </div>
+        <div class="callout" style="font-size:0.83rem;background:#f8fafc;border-left-color:#1d4ed8;">
+          <strong>Diagram Definitions (v4 Hybrid Cascade):</strong>
+          <strong>Stage-1 Deterministic Proposer</strong> = <code>&lt;10 ms</code> CPU clinical regex extractor proposing unambiguous structured fields (<code>grade</code>, <code>margins</code>, <code>LVI</code>, <code>PNI</code>, multi-station <code>lymph_nodes</code>) &middot;
+          <strong>Strict Verification Gate</strong> = every Stage-1 proposal must pass exact verbatim substring + polarity + topic + Addendum priority + LN math before locking &middot;
+          <strong>Dynamic Subset Schema</strong> = a shrunken Pydantic JSON schema asking the Stage-2 LLM for <em>only</em> the <code>12 &minus; k</code> unlocked fields &middot;
+          <strong>Repair-Node Fault Isolation</strong> = per-field circuit breaker (retries once at <code>2&times; num_predict</code>, then abstains on <em>only</em> that field instead of crashing the whole document).
         </div>
 
         <div class="svg-wrap" style="margin-top:14px;">
@@ -1077,6 +1171,12 @@ flowchart LR
   OUT["v2 / v3 / v4 Pipeline Output"] --> Q1["auto_accept<br/>(exact quote, 0 flags, math OK, 0 high-sev safety)<br/>Ready for downstream export"]
   OUT --> Q2["needs_review<br/>(snapped_from_fuzzy / canonicalized_grade /<br/>grounded_from_report / indeterminate / high-sev safety)<br/>Fast 10-second human check"]
   OUT --> Q3["unresolved_abstain<br/>(failed 2 repair attempts -> forced null)<br/>Requires manual abstraction"]
+        </div>
+        <div class="callout" style="font-size:0.83rem;background:#f8fafc;border-left-color:#6d28d9;">
+          <strong>Diagram Definitions (3-Tier HITL Queue):</strong>
+          <strong><code>auto_accept</code></strong> = every extracted field matched verbatim with 0 flags, valid cross-field math, and 0 high-severity safety hits &middot;
+          <strong><code>needs_review</code></strong> = valid extraction containing an auditable soft signal (fuzzy snap &ge;94, grade canonicalization, missing-evidence grounding, <code>indeterminate</code>, or safety flag) needing a quick 10-second human glance &middot;
+          <strong><code>unresolved_abstain</code></strong> = field still failed verification after 2 repair attempts, so its value is forcibly cleared to <code>null</code> (never emitted unverified).
         </div>
 
         <h3>Comparing All 6 Architectures Chosen Across Both Repos (Tradeoff Matrix)</h3>
