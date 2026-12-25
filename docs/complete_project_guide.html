@@ -1021,7 +1021,8 @@ sequenceDiagram
               <tr><td><code>v1</code> <code>structured</code> (<code>4b</code>)</td><td>12</td><td>0.8542</td><td>0.7842</td><td>0.8922</td><td>10.78%</td><td>3.85%</td><td>1.00</td><td>&mdash;</td><td>43.02</td></tr>
               <tr><td><code>v1</code> <code>agentic</code> (<code>4b</code>)</td><td>12</td><td>0.8958</td><td>0.9124</td><td>1.000</td><td>1.98%</td><td>4.81%</td><td>5.17</td><td>&mdash;</td><td>74.49</td></tr>
               <tr><td><code>v2</code> <code>agentic_v2</code> (<code>4b</code>)</td><td>12</td><td>0.8889</td><td>0.9124</td><td>1.000</td><td>1.98%</td><td>4.81%</td><td>3.83</td><td>&mdash;</td><td>74.53</td></tr>
-              <tr class="highlight"><td><strong><code>v3</code> <code>agentic_v3</code> (<code>4b</code>, hardened)</strong></td><td>12</td><td><strong>0.9306</strong> [0.889, 0.965]</td><td><strong>0.9133</strong> (bal 0.953)</td><td><strong>1.000</strong></td><td><strong>0.00%</strong></td><td><strong>2.88%</strong></td><td><strong>2.50</strong></td><td><strong>1,749.2</strong></td><td><strong>48.24</strong></td></tr>
+              <tr class="highlight"><td><strong><code>v3</code> <code>agentic_v3</code> (<code>4b</code>, hardened)</strong></td><td>12</td><td><strong>0.9306</strong> [0.889, 0.965]</td><td><strong>0.9133</strong> (bal 0.953)</td><td><strong>1.000</strong></td><td><strong>0.00%</strong></td><td><strong>2.88%</strong></td><td><strong>2.50</strong></td><td><strong>1,749.2</strong></td><td>48.24</td></tr>
+              <tr class="highlight"><td><strong><code>v4</code> <code>hybrid</code> (<code>4b</code>, Stage-1+2)</strong></td><td>12</td><td><strong>0.9306</strong> [0.875, 0.972]</td><td>&mdash; (6 auto_accept)</td><td><strong>1.000</strong></td><td><strong>0.00%</strong></td><td>&mdash;</td><td>2.67 (4.33 locked)</td><td>&mdash;</td><td><strong>38.13 (&minus;21%)</strong></td></tr>
             </tbody>
           </table>
           <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0;">
@@ -1143,9 +1144,11 @@ flowchart LR
               <tr><td><code>pt_v3_seed2026_greedy</code></td><td>Gemma-1B MLX SFT</td><td>0.463 [0.389, 0.519]</td><td>0.247</td><td>0.206</td><td>0.735</td><td><strong>0.086</strong></td><td>7.45s</td></tr>
               <tr><td><code>pt_v3_seed42_vote5</code></td><td>Gemma-1B SFT + Vote5</td><td>0.417 [0.352, 0.482]</td><td>0.178</td><td>0.186</td><td>0.833</td><td><strong>0.086</strong></td><td>25.69s</td></tr>
               <tr><td><code>ie_v3_gemma3_1b</code></td><td>1B Zero-Shot Agentic</td><td>0.389 [0.343, 0.435]</td><td>0.192</td><td>0.252</td><td>0.967</td><td>0.200</td><td>42.88s</td></tr>
+              <tr class="highlight"><td><strong><code>ie_v4_hybrid_gemma3_1b</code></strong></td><td><strong>1B Hybrid (iso-backbone)</strong></td><td><strong>0.509</strong> [0.444, 0.574]</td><td>0.397</td><td>0.460</td><td><strong>1.000</strong></td><td>0.257</td><td>52.40s</td></tr>
               <tr><td><code>ie_v3_qwen3.5_2b</code></td><td>2B Zero-Shot Agentic</td><td>0.472 [0.398, 0.556]</td><td>0.288</td><td>0.385</td><td><strong>1.000</strong></td><td>0.143</td><td>71.65s</td></tr>
-              <tr class="highlight"><td><strong><code>ie_v3_qwen3.5_4b</code></strong></td><td><strong>4B Zero-Shot Agentic</strong></td><td>0.500 [0.380, 0.602]</td><td>0.411</td><td><strong>0.462</strong></td><td><strong>1.000</strong></td><td>0.314</td><td>105.18s</td></tr>
-              <tr class="highlight"><td><strong><code>ie_v4_hybrid_qwen3.5_4b</code></strong></td><td><strong>4B Hybrid Cascade (v4)</strong></td><td>0.500 [0.407, 0.593]</td><td><strong>0.425 (#1)</strong></td><td>0.456</td><td><strong>1.000</strong></td><td>0.343</td><td>166.41s (12/12 ok)</td></tr>
+              <tr class="highlight"><td><strong><code>ie_v4_hybrid_qwen3.5_2b</code></strong></td><td><strong>2B Hybrid (#1 VF1!)</strong></td><td><strong>0.537</strong> [0.463, 0.602]</td><td>0.411</td><td><strong>0.472 (#1)</strong></td><td><strong>1.000</strong></td><td>0.200</td><td>79.84s</td></tr>
+              <tr><td><code>ie_v3_qwen3.5_4b</code></td><td>4B Zero-Shot Agentic</td><td>0.500 [0.380, 0.602]</td><td>0.411</td><td>0.462</td><td><strong>1.000</strong></td><td>0.314</td><td>105.18s</td></tr>
+              <tr class="highlight"><td><strong><code>ie_v4_hybrid_qwen3.5_4b</code></strong></td><td><strong>4B Hybrid (#1 Known!)</strong></td><td>0.500 [0.407, 0.593]</td><td><strong>0.425 (#1)</strong></td><td>0.456</td><td><strong>1.000</strong></td><td>0.343</td><td>166.41s (12/12 ok)</td></tr>
             </tbody>
           </table>
         </div>

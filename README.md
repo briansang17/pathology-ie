@@ -78,8 +78,9 @@ Evaluated sequentially on Apple Silicon M1 (16 GB unified memory) with pinned `t
 
 `src/pathology_ie/v4/` combines a `<10 ms` precision-gated Stage-1 deterministic proposer (`proposer_v4.py`) with a Stage-2 selective subset-schema agentic LLM (`agent_v4.py`) and repair-node fault isolation (`79/79` unit tests passing):
 
-- **HANCOCK Zero-Shot Apples-to-Apples (`n = 16`: `8` stated + `8` silent, zero knowledge sharing, interleaved):** `ie_v4_hybrid_qwen3.5_4b` achieved **`1.000` Stated-Grade Acc (`8/8`)**, **`1.000` Silent Abstention (`8/8`)**, and **`1.000` Balanced Accuracy** — matching fine-tuned single-field `pt_gemma_choice` (`1.000`) with zero training while running **`−25.0%` faster** than `ie_v3` (`65.29s` vs `87.08s`).
-- **TCGA-242 Final Apples-to-Apples (`n = 12`, 9 shared fields, read-only):** `ie_v4_hybrid_qwen3.5_4b` achieved **`12/12` (`100%`) parse valid**, **`0.425` Known-Field Accuracy (#1 of all 8 systems**, beating `pt_rules_v2_tool` `0.384` and MLX SFT `0.178–0.247`), **`0.456` Verified F1**, and **`100%` evidence grounding**.
+- **TCGA-242 Final Apples-to-Apples (`n = 12`, 9 shared fields, 10 systems):** `v4_hybrid` reached **`12/12` (`100%`) parse valid** and **`100%` grounding** across all 3 backbones: iso-backbone `ie_v4_hybrid_gemma3_1b` (`0.509` acc, `0.460` VF1) beat every `pathology_text` 1B MLX LoRA SFT model (`0.417–0.463` acc, `0.173–0.206` VF1); `ie_v4_hybrid_qwen3.5_2b` tied `pt_rules_v2_tool` for **`#1` Overall Acc (`0.537`)** with **`#1` Verified F1 (`0.472`)**; `ie_v4_hybrid_qwen3.5_4b` achieved **`#1` Known-Field Acc (`0.425`)**.
+- **HANCOCK Zero-Shot Apples-to-Apples (`n = 16`: `8` stated + `8` silent, 10 systems, zero knowledge sharing):** `v4_hybrid` beat `v3` on **both accuracy (`+6.2–6.3 pp`) and latency (`−10%` to `−25%`)** on every backbone (`1B` `0.938`, `2B` `0.938`, `4B` **`1.000` Balanced Acc** matching fine-tuned `pt_gemma_choice` with zero training).
+- **Held-Out Synthetic (`n = 12`, 12 fields):** `ie_v4_hybrid_qwen3.5_4b` matched `v3`'s **`93.06%` accuracy** with **`0.0%` unsupported claims** while cutting latency **`−21.0%`** (`48.24s → 38.13 s/doc`, locking `4.33` fields/doc deterministically).
 
 ### Plots
 

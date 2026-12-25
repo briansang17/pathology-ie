@@ -421,6 +421,88 @@
       "avg_llm_calls": 6.67
     },
     {
+      "system": "ie_v4_hybrid_gemma3_1b",
+      "n_docs": 12,
+      "n_fields_scored": 108,
+      "overall_accuracy": 0.5093,
+      "overall_accuracy_ci95": [
+        0.4444,
+        0.5741
+      ],
+      "known_value_accuracy": 0.3973,
+      "numeric_known_accuracy": 0.1786,
+      "categorical_known_accuracy": 0.5333,
+      "status_balanced_accuracy": 0.6495,
+      "status_macro_f1": 0.6625,
+      "verified_precision": 0.5472,
+      "verified_recall": 0.3973,
+      "verified_f1": 0.4603,
+      "evidence_grounding_rate": 1.0,
+      "hallucination_rate_on_absent": 0.2571,
+      "missing_abstention_accuracy": 0.7429,
+      "negation_accuracy": 0.6316,
+      "parse_valid_rate": 1.0,
+      "latency_s_per_doc": 52.4,
+      "per_field": {
+        "tumor_type": {
+          "overall_acc": 0.1667,
+          "known_acc": 0.1667,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "histologic_grade": {
+          "overall_acc": 0.8333,
+          "known_acc": 0.8182,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "tumor_size": {
+          "overall_acc": 0.4167,
+          "known_acc": 0.3333,
+          "gold_known": 6,
+          "grounding_rate": 1.0
+        },
+        "margin_status": {
+          "overall_acc": 0.5833,
+          "known_acc": 0.5833,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "lymphovascular_invasion": {
+          "overall_acc": 0.75,
+          "known_acc": 0.7143,
+          "gold_known": 7,
+          "grounding_rate": 1.0
+        },
+        "perineural_invasion": {
+          "overall_acc": 1.0,
+          "known_acc": 1.0,
+          "gold_known": 1,
+          "grounding_rate": 1.0
+        },
+        "positive_lymph_nodes": {
+          "overall_acc": 0.25,
+          "known_acc": 0.1818,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "examined_lymph_nodes": {
+          "overall_acc": 0.1667,
+          "known_acc": 0.0909,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "pathologic_stage": {
+          "overall_acc": 0.4167,
+          "known_acc": 0.0,
+          "gold_known": 2,
+          "grounding_rate": 1.0
+        }
+      },
+      "avg_llm_calls": 10.0,
+      "avg_stage1_locked": 2.25
+    },
+    {
       "system": "ie_v3_qwen3.5_2b",
       "n_docs": 12,
       "n_fields_scored": 108,
@@ -500,6 +582,88 @@
         }
       },
       "avg_llm_calls": 7.25
+    },
+    {
+      "system": "ie_v4_hybrid_qwen3.5_2b",
+      "n_docs": 12,
+      "n_fields_scored": 108,
+      "overall_accuracy": 0.537,
+      "overall_accuracy_ci95": [
+        0.463,
+        0.6019
+      ],
+      "known_value_accuracy": 0.411,
+      "numeric_known_accuracy": 0.25,
+      "categorical_known_accuracy": 0.5111,
+      "status_balanced_accuracy": 0.6582,
+      "status_macro_f1": 0.6725,
+      "verified_precision": 0.5556,
+      "verified_recall": 0.411,
+      "verified_f1": 0.4724,
+      "evidence_grounding_rate": 1.0,
+      "hallucination_rate_on_absent": 0.2,
+      "missing_abstention_accuracy": 0.8,
+      "negation_accuracy": 0.5263,
+      "parse_valid_rate": 1.0,
+      "latency_s_per_doc": 79.84,
+      "per_field": {
+        "tumor_type": {
+          "overall_acc": 0.0833,
+          "known_acc": 0.0833,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "histologic_grade": {
+          "overall_acc": 0.9167,
+          "known_acc": 0.9091,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "tumor_size": {
+          "overall_acc": 0.5833,
+          "known_acc": 0.8333,
+          "gold_known": 6,
+          "grounding_rate": 1.0
+        },
+        "margin_status": {
+          "overall_acc": 0.5833,
+          "known_acc": 0.5833,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "lymphovascular_invasion": {
+          "overall_acc": 0.75,
+          "known_acc": 0.7143,
+          "gold_known": 7,
+          "grounding_rate": 1.0
+        },
+        "perineural_invasion": {
+          "overall_acc": 0.9167,
+          "known_acc": 0.0,
+          "gold_known": 1,
+          "grounding_rate": 1.0
+        },
+        "positive_lymph_nodes": {
+          "overall_acc": 0.1667,
+          "known_acc": 0.0909,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "examined_lymph_nodes": {
+          "overall_acc": 0.1667,
+          "known_acc": 0.0909,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "pathologic_stage": {
+          "overall_acc": 0.6667,
+          "known_acc": 0.0,
+          "gold_known": 2,
+          "grounding_rate": 1.0
+        }
+      },
+      "avg_llm_calls": 5.83,
+      "avg_stage1_locked": 2.25
     },
     {
       "system": "ie_v3_qwen3.5_4b",

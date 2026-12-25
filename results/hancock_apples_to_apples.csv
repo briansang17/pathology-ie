@@ -1,7 +1,11 @@
 system,n_docs,n_stated,n_silent,stated_grade_acc,silent_abstention_acc,balanced_accuracy,overall_accuracy,latency_s_per_doc,avg_llm_calls,avg_stage1_locked
-pt_gemma_base,16,8,8,0.875,1.0,0.9375,0.9375,,,
 pt_gemma_sft,16,8,8,0.0,1.0,0.5,0.5,,,
-pt_gemma_choice,16,8,8,1.0,1.0,1.0,1.0,,,
 pt_v3_seed42,16,8,8,0.375,1.0,0.6875,0.6875,,,
+pt_gemma_base,16,8,8,0.875,1.0,0.9375,0.9375,,,
+pt_gemma_choice,16,8,8,1.0,1.0,1.0,1.0,,,
+ie_v3_gemma3_1b,16,8,8,0.75,1.0,0.875,0.875,51.77,12.31,
+ie_v4_hybrid_gemma3_1b,16,8,8,0.875,1.0,0.9375,0.9375,46.46,11.31,1.06
+ie_v3_qwen3.5_2b,16,8,8,0.75,1.0,0.875,0.875,57.44,4.94,
+ie_v4_hybrid_qwen3.5_2b,16,8,8,0.875,1.0,0.9375,0.9375,45.7,4.31,1.06
 ie_v3_qwen3.5_4b,16,8,8,0.875,1.0,0.9375,0.9375,87.08,3.88,
 ie_v4_hybrid_qwen3.5_4b,16,8,8,1.0,1.0,1.0,1.0,65.29,3.56,1.06

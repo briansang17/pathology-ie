@@ -1,0 +1,18 @@
+{
+  "version": "v4_hybrid",
+  "model": "qwen3.5:4b",
+  "n_docs": 12,
+  "overall_accuracy": 0.9306,
+  "acc_ci95_low": 0.875,
+  "acc_ci95_high": 0.9722,
+  "evidence_coverage": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "doc_tiers": {
+    "auto_accept": 6,
+    "needs_review": 5,
+    "unresolved_abstain": 1
+  },
+  "avg_seconds_per_doc": 38.13,
+  "avg_llm_calls": 2.67,
+  "avg_stage1_locked": 4.33
+}

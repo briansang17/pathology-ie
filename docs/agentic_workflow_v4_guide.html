@@ -325,10 +325,14 @@ flowchart LR
           <tr><td><code>pt_v3_seed42</code></td><td>Gemma-1B MLX v3 SFT (TCGA)</td><td>0.375</td><td><strong>1.000</strong></td><td>0.688</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
           <tr><td><code>pt_gemma_base</code></td><td>Gemma-1B Zero-Shot Choice</td><td>0.875</td><td><strong>1.000</strong></td><td>0.938</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
           <tr><td><code>pt_gemma_choice</code></td><td>Gemma-1B Fine-Tuned Line Picker (1 field)</td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-          <tr><td><code>ie_v3_qwen3.5_4b</code></td><td>Zero-Shot Agentic (all 12 fields)</td><td>0.875</td><td><strong>1.000</strong></td><td>0.938</td><td>3.88</td><td>0.00</td><td>87.08s</td></tr>
+          <tr><td><code>ie_v3_gemma3_1b</code></td><td>1B Zero-Shot Agentic (12 fields)</td><td>0.750</td><td><strong>1.000</strong></td><td>0.875</td><td>12.31</td><td>0.00</td><td>51.77s</td></tr>
+          <tr class="hl"><td><strong><code>ie_v4_hybrid_gemma3_1b</code></strong></td><td><strong>1B Zero-Shot Hybrid (iso-backbone)</strong></td><td><strong>0.875</strong></td><td><strong>1.000</strong></td><td><strong>0.938</strong></td><td>11.31</td><td>1.06</td><td><strong>46.46s (&minus;10.3%)</strong></td></tr>
+          <tr><td><code>ie_v3_qwen3.5_2b</code></td><td>2B Zero-Shot Agentic (12 fields)</td><td>0.750</td><td><strong>1.000</strong></td><td>0.875</td><td>4.94</td><td>0.00</td><td>57.44s</td></tr>
+          <tr class="hl"><td><strong><code>ie_v4_hybrid_qwen3.5_2b</code></strong></td><td><strong>2B Zero-Shot Hybrid (12 fields)</strong></td><td><strong>0.875</strong></td><td><strong>1.000</strong></td><td><strong>0.938</strong></td><td>4.31</td><td>1.06</td><td><strong>45.70s (&minus;20.4%)</strong></td></tr>
+          <tr><td><code>ie_v3_qwen3.5_4b</code></td><td>4B Zero-Shot Agentic (12 fields)</td><td>0.875</td><td><strong>1.000</strong></td><td>0.938</td><td>3.88</td><td>0.00</td><td>87.08s</td></tr>
           <tr class="hl">
             <td><strong><code>ie_v4_hybrid_qwen3.5_4b</code></strong></td>
-            <td><strong>Zero-Shot Hybrid Cascade (all 12 fields)</strong></td>
+            <td><strong>4B Zero-Shot Hybrid Cascade (all 12 fields)</strong></td>
             <td><strong>1.000 (8/8)</strong></td>
             <td><strong>1.000 (8/8)</strong></td>
             <td><strong>1.000</strong></td>
@@ -373,10 +377,12 @@ flowchart LR
           <tr><td><code>pt_v3_seed2026_greedy</code> (1B MLX SFT)</td><td>0.463 [0.389, 0.519]</td><td>0.247</td><td>0.206</td><td>0.735</td><td><strong>0.086</strong></td><td>1.000</td><td>7.45s</td></tr>
           <tr><td><code>pt_v3_seed42_vote5</code> (1B SFT + Vote5)</td><td>0.417 [0.352, 0.482]</td><td>0.178</td><td>0.186</td><td>0.833</td><td><strong>0.086</strong></td><td>1.000</td><td>25.69s</td></tr>
           <tr><td><code>ie_v3_gemma3_1b</code> (1B Zero-Shot)</td><td>0.389 [0.343, 0.435]</td><td>0.192</td><td>0.252</td><td>0.967</td><td>0.200</td><td>0.667</td><td>42.88s</td></tr>
+          <tr class="hl"><td><strong><code>ie_v4_hybrid_gemma3_1b</code> (1B Hybrid &mdash; iso-backbone!)</strong></td><td><strong>0.509</strong> [0.444, 0.574]</td><td>0.397</td><td>0.460</td><td><strong>1.000</strong></td><td>0.257</td><td><strong>1.000</strong></td><td>52.40s</td></tr>
           <tr><td><code>ie_v3_qwen3.5_2b</code> (2B Zero-Shot)</td><td>0.472 [0.398, 0.556]</td><td>0.288</td><td>0.385</td><td><strong>1.000</strong></td><td>0.143</td><td>1.000</td><td>71.65s</td></tr>
-          <tr><td><code>ie_v3_qwen3.5_4b</code> (4B Zero-Shot)</td><td>0.500 [0.380, 0.602]</td><td>0.411</td><td><strong>0.462</strong></td><td><strong>1.000</strong></td><td>0.314</td><td>0.917</td><td>105.18s</td></tr>
+          <tr class="hl"><td><strong><code>ie_v4_hybrid_qwen3.5_2b</code> (2B Hybrid &mdash; #1 VF1!)</strong></td><td><strong>0.537</strong> [0.463, 0.602]</td><td>0.411</td><td><strong>0.472 (#1)</strong></td><td><strong>1.000</strong></td><td>0.200</td><td><strong>1.000</strong></td><td>79.84s</td></tr>
+          <tr><td><code>ie_v3_qwen3.5_4b</code> (4B Zero-Shot)</td><td>0.500 [0.380, 0.602]</td><td>0.411</td><td>0.462</td><td><strong>1.000</strong></td><td>0.314</td><td>0.917</td><td>105.18s</td></tr>
           <tr class="hl">
-            <td><strong><code>ie_v4_hybrid_qwen3.5_4b</code> (4B Hybrid)</strong></td>
+            <td><strong><code>ie_v4_hybrid_qwen3.5_4b</code> (4B Hybrid &mdash; #1 Known!)</strong></td>
             <td>0.500 [0.407, 0.593]</td>
             <td><strong>0.425 (#1)</strong></td>
             <td>0.456</td>
@@ -394,7 +400,7 @@ flowchart LR
 
     <div class="card plot-card" style="margin-top:14px;">
       <img src="../results/plots/08_pathology_ie_vs_pathology_text_tcga242.png" alt="Unified 8-system TCGA-242 apples-to-apples comparison and Pareto frontier" />
-      <p class="plot-caption"><strong>Figure 2:</strong> Unified 8-system TCGA-242 comparison &amp; Pareto frontier (<code>results/plots/08_pathology_ie_vs_pathology_text_tcga242.png</code>).</p>
+      <p class="plot-caption"><strong>Figure 2:</strong> Unified 10-system TCGA-242 comparison &amp; Pareto frontier (<code>results/plots/08_pathology_ie_vs_pathology_text_tcga242.png</code>). On held-out Synthetic (<code>n=12</code>), <code>ie_v4_hybrid_qwen3.5_4b</code> matched hardened <code>v3</code>&rsquo;s <strong><code>93.06%</code> accuracy</strong> with <strong><code>0.0%</code> unsupported claims</strong> while cutting latency <strong><code>&minus;21.0%</code></strong> (<code>48.24s &rarr; 38.13 s/doc</code>, locking <code>4.33</code> fields/doc deterministically; <code>6 auto_accept</code>).</p>
     </div>
   </section>
 
