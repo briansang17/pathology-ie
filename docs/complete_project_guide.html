@@ -239,7 +239,7 @@
       <div class="toc-group">Part IV — Production &amp; Mastery</div>
       <a href="#llmops-safety"><span class="toc-num">09</span>Local LLMOps, UI &amp; Safety</a>
       <a href="#audit"><span class="toc-num">10</span>Full-Repo Audit Log (Act VI)</a>
-      <a href="#interviews"><span class="toc-num">11</span>Interview Question Bank (18 Qs)</a>
+      <a href="#interviews"><span class="toc-num">11</span>Interview Question Bank (22 Qs)</a>
       <a href="#github"><span class="toc-num">12</span>CI, Packaging &amp; Quickstart</a>
       <div class="toc-group">Companion Guides</div>
       <a href="agentic_workflow_v4_guide.html">&rarr; v4 Hybrid Cascade (NEW)</a>
@@ -261,11 +261,11 @@
           <span class="hero-badge">Apple Silicon M1 (16 GB)</span>
           <span class="hero-badge">Ollama 0.30.7 · Local Only</span>
           <span class="hero-badge">LangGraph 1.3.6 + Pydantic v2</span>
-          <span class="hero-badge">4 Inline SVGs + 4 Mermaid Diagrams</span>
+          <span class="hero-badge">4 Inline SVGs + 5 Mermaid Diagrams</span>
           <span class="hero-badge">79/79 Unit Tests Passing</span>
           <span class="hero-badge">v4 HANCOCK: 100% Bal. Acc</span>
           <span class="hero-badge">100/100 GT Validated</span>
-          <span class="hero-badge">18 Interview Questions</span>
+          <span class="hero-badge">22 Interview Questions</span>
         </div>
       </header>
 
@@ -927,6 +927,95 @@ sequenceDiagram
     B->>U: "Final 3-tier result + exact raw_span highlights"
     U->>T: "Persist full trace + optional human feedback"
         </div>
+
+        <h3>v4 Hybrid Cascade Architecture (Cascade R-CNN Analogy)</h3>
+        <p style="font-size:0.9rem;">
+          Why pay LLM decoding tokens on unambiguous synoptic tokens (<code>G2</code>, <code>R0</code>, <code>L0</code>, <code>Pn0</code>, <code>0/12</code>) when a <strong>&lt;10 ms Stage-1 Deterministic Proposer</strong> can lock them with 100% verbatim-verified precision — while deferring messy prose (<code>tumor_type</code>, <code>tumor_site</code>, <code>tumor_size</code>, <code>pathologic_stage</code>, and any ambiguous/conflicting fields) to a <strong>Stage-2 Selective Subset-Schema LLM</strong>?
+          Think of <strong>v4 Hybrid</strong> (<code>src/pathology_ie/v4/</code>) as a <strong>Cascade R-CNN / Classical-Deep Hybrid</strong>: Stage 1 locks easy, verified high-contrast boxes at <code>IoU = 1.0</code>, Stage 2 runs a smaller dynamic JSON schema on only the <code>12 &minus; k</code> remaining fields, and <strong>Repair-Node Fault Isolation</strong> acts as a per-field circuit breaker so tight repair truncations never abort an entire document.
+        </p>
+        <div class="mermaid">
+flowchart TD
+    IN4["Ingested Report (norm_to_raw + Safety Scan + XML Delimiters)"] --> S1["Stage 1: Deterministic Proposer (&lt;10 ms CPU)<br/>proposer_v4.py: Grade · Margins · LVI · PNI · Multi-Station LN"]
+    S1 --> GATE{"Strict v3 Verification Gate<br/>(Exact Match + Polarity + Topic +<br/>Addendum Priority + Cross-Field LN)"}
+    GATE -->|"Verified (k fields)"| LOCK["Lock k Fields<br/>(0 LLM tokens, 100% grounded)"]
+    GATE -->|"Ambiguous / Unproposed (12 - k)"| S2["Stage 2: Selective Subset-Schema LLM<br/>agent_v4.py (adaptive 4K/8K, num_predict scaled to 12-k,<br/>resilient 2x retry on OutputTruncatedError)"]
+    LOCK --> MERGE["Merge Locked + Stage-2 Initial Payload"]
+    S2 --> MERGE
+    MERGE --> VAL4["v3 Validate + Specimen-Size &amp; Unassessed-Stage Guards"]
+    VAL4 --> REV4["v3 Review (Cross-Field LN First + 4 Suppression Guards)"]
+    REV4 -->|"Flagged &amp; tries &lt; 2"| REP4["Fault-Isolated Repair Node<br/>(2x retry on truncation; if still truncated,<br/>abstain ONLY that field -> 0 doc crashes!)"]
+    REP4 --> VAL4
+    REV4 -->|"Done"| OUT4["3-Tier Output (auto_accept / needs_review / unresolved_abstain)<br/>+ Nested SQLite WAL Trace"]
+        </div>
+
+        <h3>Comparing All 6 Architectures Chosen Across Both Repos (Tradeoff Matrix)</h3>
+        <p style="font-size:0.9rem;">
+          Across <code>pathology_text</code> and <code>pathology_ie</code>, we tested <strong>6 distinct ML/systems paradigms</strong> on the exact same M1 laptop. Understanding <em>why</em> each architecture behaves the way it does is the core engineering lesson of this project:
+        </p>
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Architecture</th>
+                <th>How It Works (CV Analogy)</th>
+                <th>Training Data</th>
+                <th>Core Strength</th>
+                <th>Core Failure Mode</th>
+                <th>Best Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Deterministic Rules</strong><br/><code>pt_rules_v2_tool</code></td>
+                <td>Hand-engineered regex / finite-state rules.<br/><em>(Classical Sobel / template matching)</em></td>
+                <td>None (manual rules)</td>
+                <td><strong><code>0.01s/doc</code> CPU</strong>, <code>100%</code> deterministic, strong in-distribution (<code>0.537</code> TCGA).</td>
+                <td>Brittle to phrasing shifts (TCGA v1 regex hit <code>1.3%</code> on unseen German HANCOCK notes).</td>
+                <td>Fixed-template hospital feeds &amp; ultra-low-latency CPU triage.</td>
+              </tr>
+              <tr>
+                <td><strong>2. LoRA SFT (1B MLX)</strong><br/><code>pt_v3_seed*_greedy</code></td>
+                <td>Low-rank weight fine-tuning on silver TCGA labels.<br/><em>(Fine-tuning MobileNet on one hospital&rsquo;s scanner)</em></td>
+                <td>Silver TCGA labels + M1 GPU training</td>
+                <td>Fast (<code>7.45s/doc</code>), ultra-low hallucination on absent fields (<code>0.086</code>).</td>
+                <td><strong>Prompt/template lock-in</strong> &amp; OOD collapse (<code>0.500&ndash;0.688</code> Bal. Acc on HANCOCK; DPO collapsed <code>0.686&rarr;0.101</code>).</td>
+                <td>High-volume single-institution pipelines with abundant gold labels.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Test-Time Voting</strong><br/><code>pt_v3_seed42_vote5</code></td>
+                <td>Sample <code>k=5</code> stochastic outputs + verifier vote.<br/><em>(Test-Time Augmentation / ensemble voting)</em></td>
+                <td>Same LoRA SFT weights</td>
+                <td>Boosts evidence grounding (<code>61.3% &rarr; 83.3%</code>) without retraining.</td>
+                <td><code>3.4&times;</code> slower (<code>25.7s</code>); majority voting amplifies 1B&rsquo;s over-abstention (<code>0.178</code> known acc).</td>
+                <td>Boosting precision of an already-calibrated model when recall is high.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Narrow Line-Picker</strong><br/><code>pt_gemma_choice</code></td>
+                <td>Regex proposes candidate lines; fine-tuned 1B picks index <code>1..k</code>.<br/><em>(Single-class RoI classifier over fixed proposals)</em></td>
+                <td>Curated choice-pair SFT</td>
+                <td>Perfect <strong><code>1.000</code> Bal. Acc</strong> on HANCOCK <code>histologic_grade</code>.</td>
+                <td><strong>Single-field only</strong>; requires hand-built candidate extractor per field &amp; fine-tuning.</td>
+                <td>Mission-critical extraction of 1&ndash;2 narrow registry fields.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Pure Agentic (v1&ndash;v3)</strong><br/><code>ie_v1</code> / <code>v2</code> / <code>v3</code></td>
+                <td>Zero-shot GBNF JSON + Python verifier + de-anchored repair + adaptive <code>4K/8K</code>.<br/><em>(Two-stage RPN + geometric post-processor + RoI re-query)</em></td>
+                <td><strong>Zero training</strong></td>
+                <td><strong><code>100%</code> verified grounding</strong>, generalizes zero-shot across 12 fields &amp; unseen formats (<code>94.17%</code> synth).</td>
+                <td>Spends LLM decoding tokens even on trivial synoptic tokens (<code>G2</code>, <code>R0</code>, <code>0/12</code>).</td>
+                <td>Multi-field zero-shot extraction across messy narrative reports.</td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>6. Hybrid Cascade (v4)</strong><br/><code>ie_v4_hybrid</code></td>
+                <td><code>&lt;10 ms</code> precision-gated Stage-1 proposer + Stage-2 subset-schema LLM + repair fault isolation.<br/><em>(Cascade R-CNN / Classical-Deep Hybrid)</em></td>
+                <td><strong>Zero training</strong></td>
+                <td><strong>Best of both worlds:</strong> <code>12/12</code> TCGA ok, <strong><code>#1</code> Known Acc (<code>0.425</code>)</strong>, <strong><code>#1</code> VF1 (<code>0.472</code>, 2B)</strong>, <strong><code>1.000</code> HANCOCK Bal. Acc (<code>&minus;25%</code> lat)</strong>, <strong><code>&minus;21%</code> synth lat</strong>.</td>
+                <td>Still heavier than pure <code>0.01s</code> CPU rules (needs 2B&ndash;4B local LLM for Stage 2).</td>
+                <td>Default production choice for <strong>all 12 fields</strong> across changing hospital formats with zero retraining.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <!-- SECTION 05: STACK & LIBRARY RATIONALE -->
@@ -1153,12 +1242,45 @@ flowchart LR
           </table>
         </div>
         <div class="callout info">
-          <strong>NEW — v4 Hybrid Cascade &amp; True Apples-to-Apples HANCOCK (<code>n=16</code>: 8 stated + 8 silent):</strong>
-          On the exact same balanced HANCOCK patient IDs as <code>pathology_text</code> (zero knowledge sharing), <strong><code>ie_v4_hybrid_qwen3.5_4b</code></strong> achieved <strong><code>1.000</code> Stated-Grade Acc (8/8)</strong>, <strong><code>1.000</code> Silent Abstention (8/8)</strong>, and <strong><code>1.000</code> Balanced Accuracy</strong> — matching fine-tuned <code>pt_gemma_choice</code> with <strong>zero training</strong> while running <strong>25% faster</strong> than <code>v3</code> (<code>65.29s</code> vs <code>87.08s</code>). See the full <a href="agentic_workflow_v4_guide.html">v4 Hybrid Cascade &amp; Apples-to-Apples Guide</a>.
+          <strong>Main Takeaways Across All 3 Test Datasets (TCGA-242, HANCOCK, Synthetic):</strong>
+          <ul style="margin:6px 0 0 18px;font-size:0.88rem;">
+            <li><strong>Iso-backbone proof on TCGA-242 (<code>Gemma-3-1B</code>, zero training):</strong> <code>ie_v4_hybrid_gemma3_1b</code> jumped <strong><code>+12.0 pp</code></strong> over <code>v3</code> (<code>0.389 &rarr; 0.509</code> acc, <code>0.460</code> VF1, <code>12/12</code> ok) — beating <em>every</em> <code>pathology_text</code> 1B MLX LoRA SFT model (<code>0.417&ndash;0.463</code> acc, <code>0.173&ndash;0.206</code> VF1) on the exact same 1B backbone!</li>
+            <li><strong>2B &amp; 4B Pareto champions on TCGA-242:</strong> <code>ie_v4_hybrid_qwen3.5_2b</code> tied <code>pt_rules_v2_tool</code> for <strong><code>#1</code> Overall Acc (<code>0.537</code>)</strong> with <strong><code>#1</code> Verified F1 (<code>0.472</code>)</strong>; <code>ie_v4_hybrid_qwen3.5_4b</code> achieved <strong><code>#1</code> Known-Field Acc (<code>0.425</code>)</strong> with <code>12/12</code> parse valid.</li>
+            <li><strong>Zero-knowledge-sharing HANCOCK (<code>n=16</code>: 8 stated + 8 silent):</strong> <code>v4_hybrid</code> beat <code>v3</code> on <strong>both accuracy (<code>+6.2&ndash;6.3 pp</code>) and latency (<code>&minus;10%</code> to <code>&minus;25%</code>)</strong> across <em>every</em> backbone (<code>1B</code> <code>0.938</code>, <code>2B</code> <code>0.938</code>, <code>4B</code> <strong><code>1.000</code> Balanced Acc</strong> matching fine-tuned <code>pt_gemma_choice</code> with zero training).</li>
+            <li><strong>Held-out Synthetic (<code>n=12</code>, 12 fields):</strong> <code>ie_v4_hybrid_qwen3.5_4b</code> matched hardened <code>v3</code>&rsquo;s <strong><code>93.06%</code> accuracy</strong> &amp; <strong><code>0.0%</code> unsupported claims</strong> while cutting latency <strong><code>&minus;21.0%</code></strong> (<code>48.24s &rarr; 38.13 s/doc</code>, <code>4.33</code> locked/doc, <code>6 auto_accept</code>).</li>
+          </ul>
         </div>
-        <div class="card plot-card">
-          <img src="../results/plots/08_pathology_ie_vs_pathology_text_tcga242.png" alt="Apples-to-apples TCGA-242 head-to-head and Pareto frontier comparison" />
-          <p class="plot-caption"><strong>Figure 6:</strong> Apples-to-apples <code>TCGA-242 final</code> benchmark &amp; Pareto frontier (<code>scripts/eval_tcga_comparison.py</code>). Zero-shot <code>ie_v3_qwen3.5_4b</code> leads Known-Field Accuracy (<code>0.411</code>) and Verified F1 (<code>0.462</code>), while <code>pt_rules_v2_tool</code> dominates ultra-low-latency CPU triage (<code>0.01s/doc</code>).</p>
+
+        <h3>True Apples-to-Apples HANCOCK Benchmark (<code>n=16</code>: 8 Stated + 8 Silent, Zero Knowledge Sharing)</h3>
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>System</th><th>Paradigm</th><th>Stated Grade (<code>n=8</code>)</th><th>Silent Abstain (<code>n=8</code>)</th><th>Balanced Acc</th><th>Calls</th><th>Locked</th><th>s/doc</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>pt_gemma_sft</code></td><td>1B MLX LoRA SFT (TCGA)</td><td>0.000</td><td><strong>1.000</strong></td><td>0.500</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td><code>pt_v3_seed42</code></td><td>1B MLX v3 SFT (TCGA)</td><td>0.375</td><td><strong>1.000</strong></td><td>0.688</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td><code>pt_gemma_base</code></td><td>1B Zero-Shot Choice</td><td>0.875</td><td><strong>1.000</strong></td><td>0.938</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td><code>pt_gemma_choice</code></td><td>1B Fine-Tuned Picker (1 field)</td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td><code>ie_v3_gemma3_1b</code></td><td>1B Zero-Shot Agentic</td><td>0.750</td><td><strong>1.000</strong></td><td>0.875</td><td>12.31</td><td>0.00</td><td>51.77s</td></tr>
+              <tr class="highlight"><td><strong><code>ie_v4_hybrid_gemma3_1b</code></strong></td><td><strong>1B Hybrid (iso-backbone)</strong></td><td><strong>0.875</strong></td><td><strong>1.000</strong></td><td><strong>0.938</strong></td><td>11.31</td><td>1.06</td><td><strong>46.46s (&minus;10%)</strong></td></tr>
+              <tr><td><code>ie_v3_qwen3.5_2b</code></td><td>2B Zero-Shot Agentic</td><td>0.750</td><td><strong>1.000</strong></td><td>0.875</td><td>4.94</td><td>0.00</td><td>57.44s</td></tr>
+              <tr class="highlight"><td><strong><code>ie_v4_hybrid_qwen3.5_2b</code></strong></td><td><strong>2B Hybrid (12 fields)</strong></td><td><strong>0.875</strong></td><td><strong>1.000</strong></td><td><strong>0.938</strong></td><td>4.31</td><td>1.06</td><td><strong>45.70s (&minus;20%)</strong></td></tr>
+              <tr><td><code>ie_v3_qwen3.5_4b</code></td><td>4B Zero-Shot Agentic</td><td>0.875</td><td><strong>1.000</strong></td><td>0.938</td><td>3.88</td><td>0.00</td><td>87.08s</td></tr>
+              <tr class="highlight"><td><strong><code>ie_v4_hybrid_qwen3.5_4b</code></strong></td><td><strong>4B Hybrid (all 12 fields)</strong></td><td><strong>1.000 (8/8)</strong></td><td><strong>1.000 (8/8)</strong></td><td><strong>1.000</strong></td><td><strong>3.56</strong></td><td><strong>1.06</strong></td><td><strong>65.29s (&minus;25%)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="card plot-card">
+            <img src="../results/plots/08_pathology_ie_vs_pathology_text_tcga242.png" alt="10-system TCGA-242 apples-to-apples head-to-head and Pareto frontier" />
+            <p class="plot-caption"><strong>Figure 6 (TCGA-242, 10 systems):</strong> <code>ie_v4_hybrid_qwen3.5_2b</code> ties <code>pt_rules_v2_tool</code> for #1 Overall Acc (<code>0.537</code>) with #1 Verified F1 (<code>0.472</code>); <code>ie_v4_hybrid_gemma3_1b</code> beats all 1B MLX SFT models.</p>
+          </div>
+          <div class="card plot-card">
+            <img src="../results/plots/09_hancock_apples_to_apples.png" alt="10-system HANCOCK apples-to-apples stated recall vs silent abstention" />
+            <p class="plot-caption"><strong>Figure 7 (HANCOCK, 10 systems):</strong> <code>v4_hybrid</code> improves both balanced accuracy and latency on every backbone, reaching <strong><code>1.000</code> Balanced Acc</strong> on <code>4b</code> with zero training.</p>
+          </div>
         </div>
       </section>
 
@@ -1222,19 +1344,20 @@ flowchart LR
 
       <!-- SECTION 11: SENIOR/STAFF INTERVIEW QUESTION BANK -->
       <section id="interviews">
-        <h2><span class="sec-tag">11</span>Senior / Staff Interview Question Bank (18 Questions, 6 Tracks)</h2>
+        <h2><span class="sec-tag">11</span>Senior / Staff Interview Question Bank (22 Questions, 7 Tracks)</h2>
         <p>
           Filter by track and expand any card to practice explaining this system from first principles in ML Systems, Applied AI, or Forward-Deployed Engineer interviews.
         </p>
 
         <div class="iq-filter-bar" id="iq-filters">
-          <button class="iq-filter active" data-cat="all">All (18)</button>
+          <button class="iq-filter active" data-cat="all">All (22)</button>
           <button class="iq-filter" data-cat="agentic">Agentic &amp; LangGraph (3)</button>
           <button class="iq-filter" data-cat="systems">LLM Inference &amp; M1 (3)</button>
           <button class="iq-filter" data-cat="cv">CV &harr; LLM Transfer (3)</button>
           <button class="iq-filter" data-cat="verify">Verification &amp; Edge Cases (3)</button>
           <button class="iq-filter" data-cat="eval">Eval &amp; Statistics (3)</button>
           <button class="iq-filter" data-cat="safety">Safety &amp; Hardening (3)</button>
+          <button class="iq-filter" data-cat="v4">v4 Hybrid &amp; Apples-to-Apples (4)</button>
         </div>
 
         <div id="iq-list">
@@ -1403,6 +1526,42 @@ flowchart LR
               <div class="iq-signal"><strong>Interview signal:</strong> Engineering maturity, defensive coding, and root-cause thinking.</div>
               <p><strong>First-principles answer:</strong> Two silent bugs stand out: (1) Pydantic v2 defaults to <code>extra="ignore"</code>, so the entire <code>v2:</code> and <code>v3:</code> blocks in <code>config_v2.yaml</code> / <code>config_v3.yaml</code> were silently dropped on load—meaning editing any v2/v3 knob in YAML did literally nothing while callers used hardcoded defaults! Fixing it structurally required adding <code>ConfigDict(extra="forbid")</code> to every config model plus <code>V2Config</code>/<code>V3Config</code> and unit tests asserting unknown YAML keys raise <code>ValidationError</code>. (2) In <code>chunking.py</code>, a leftover <code>and False</code> guaranteed <code>unresolved_fields</code> was always <code>[]</code>—caught by reading the code and locked down with an end-to-end chunked unresolved-propagation test.</p>
               <div class="iq-probe"><strong>Likely follow-up:</strong> Why didn&rsquo;t the original 53 tests catch them? <em>Answer:</em> Because unit tests passed explicit Python defaults (<code>V3Options()</code>) instead of loading from YAML, and didn&rsquo;t test the chunked failure path. Good tests must exercise config-to-runtime wiring and failure paths, not just happy paths.</div>
+            </div>
+          </details>
+
+          <details class="iq-card" data-cat="v4">
+            <summary><span>Q19. Why does the v4 Hybrid Cascade beat both pure regex rules and pure agentic LLMs — even on an exact iso-backbone 1B model?</span><span class="pill pill-green">v4 Hybrid</span></summary>
+            <div class="iq-body">
+              <div class="iq-signal"><strong>Interview signal:</strong> Hybrid systems design, Cascade R-CNN intuition, and knowing when NOT to use an LLM.</div>
+              <p><strong>First-principles answer:</strong> Pure rules (<code>pt_rules_v2_tool</code>) are blazing fast (<code>0.01s</code>) and ultra-precise on standardized synoptic tokens (<code>G2</code>, <code>R0</code>, <code>L0</code>, <code>Pn0</code>, <code>0/12</code>) but collapse on free-text prose or unseen hospital templates (TCGA v1 regex hit <code>1.3%</code> on HANCOCK). Pure agentic LLMs generalize zero-shot (<code>tumor_size</code> <code>100%</code> on TCGA!) but waste decoding tokens and small-model capacity on easy fields. By gating a <code>&lt;10 ms</code> Stage-1 deterministic proposer through the exact same strict verifier (<code>validate_all_fields_v3</code> + cross-field LN math) and asking Stage-2 LLM for <em>only</em> the remaining <code>12 &minus; k</code> fields, <code>ie_v4_hybrid_gemma3_1b</code> jumped <strong><code>+12.0 pp</code></strong> on TCGA-242 (<code>0.389 &rarr; 0.509</code>, beating every 1B MLX LoRA SFT model!), <code>ie_v4_hybrid_qwen3.5_2b</code> won <strong><code>#1</code> Verified F1 (<code>0.472</code>)</strong>, and <code>4b</code> cut Synthetic latency <strong><code>&minus;21%</code></strong> (<code>48.2s &rarr; 38.1s</code>).</p>
+              <div class="iq-probe"><strong>Likely follow-up:</strong> What prevents a buggy Stage-1 regex from silently corrupting downstream outputs? <em>Answer:</em> Precision-first gating: if Stage-1 sees conflicting grades, indeterminate invasion, <code>pNX</code>, boilerplate, or fails <code>validate_all_fields_v3</code>/cross-field checks, it unlocks the field and defers cleanly to Stage-2 LLM.</div>
+            </div>
+          </details>
+
+          <details class="iq-card" data-cat="v4">
+            <summary><span>Q20. How did you make the TCGA-242 and HANCOCK comparisons truly apples-to-apples with <code>pathology_text</code>?</span><span class="pill pill-green">v4 Hybrid</span></summary>
+            <div class="iq-body">
+              <div class="iq-signal"><strong>Interview signal:</strong> Experimental rigor, confounder elimination, and scientific honesty.</div>
+              <p><strong>First-principles answer:</strong> Comparing raw numbers across repos mixed 4 confounders: dataset noise (clean synthetic vs OCR&rsquo;d TCGA PDFs), field schemas (12 vs 10 vs 1 field), backbone sizes (<code>4B</code> vs <code>1B</code>), and Apple M1 thermal drift. We eliminated all 4: (1) on <code>TCGA-242 final</code> (<code>n=12</code>), we scored all 10 systems on the exact same patient IDs, the exact 9-field intersection, and one neutral canonicalizer, including exact iso-backbone <code>Gemma-3-1B</code>; (2) on <code>HANCOCK</code> (<code>n=16</code>, zero knowledge sharing), we matched <code>pathology_text</code>&rsquo;s exact <code>note_states_grade</code> split (<code>8</code> stated + <code>8</code> silent) so recall and abstention are measured cleanly instead of confounded by HANCOCK&rsquo;s <code>13.1%</code> text-presence ceiling; and (3) we interleaved <code>v3</code> and <code>v4_hybrid</code> per document to remove M1 thermal bias.</p>
+              <div class="iq-probe"><strong>Likely follow-up:</strong> Did you spot any bug in your own comparison scorer? <em>Answer:</em> Yes! Our first compact-line regex had greedy <code>(?P&lt;quote&gt;.*)"?</code> which swallowed the trailing quote on <code>pathology_text</code> predictions, artificially giving them <code>0.000</code> grounding. Sanity-checking suspicious rival <code>0.000</code>s caught and fixed it immediately before reporting results.</div>
+            </div>
+          </details>
+
+          <details class="iq-card" data-cat="v4">
+            <summary><span>Q21. Why did noisy OCR TCGA reports crash whole documents in v3, and how did Repair-Node Fault Isolation fix it?</span><span class="pill pill-green">v4 Hybrid</span></summary>
+            <div class="iq-body">
+              <div class="iq-signal"><strong>Interview signal:</strong> Production resilience, blast-radius containment, and debugging from telemetry.</div>
+              <p><strong>First-principles answer:</strong> Adding <code>OutputTruncatedError</code> in Act VI was essential to stop silent broken JSON, but in v3 we only caught it in Node A (Extract), not Node D (Repair), which uses tighter caps (<code>num_predict=384/224</code>). On noisy OCR reports like <code>tcga3_4.txt</code>, Repair Call #4 truncated after <code>119s</code> and bubbled out of LangGraph, discarding all 11 already-verified fields and scoring <code>0/9</code>. Wrapping <code>_run_repair_node</code> in a unit-level circuit breaker (retry once at <code>2&times; num_predict</code>; if still truncated, log in <code>repair_trace</code> and abstain on <em>only</em> that field) lifted TCGA parse validity from <code>66.7%&rarr;100%</code> (1B) and <code>91.7%&rarr;100%</code> (4B) with zero relaxation of verification strictness.</p>
+              <div class="iq-probe"><strong>Likely follow-up:</strong> Why not just raise <code>num_predict</code> to 4096 globally? <em>Answer:</em> Small models (1B&ndash;2B) can enter degenerate repetition loops; a bounded cap + 1-time <code>2&times;</code> retry + single-field abstain bounds worst-case M1 latency while eliminating whole-document blast radius.</div>
+            </div>
+          </details>
+
+          <details class="iq-card" data-cat="v4">
+            <summary><span>Q22. What clinical-NLP regex bugs did unit tests catch inside Stage-1 <code>proposer_v4.py</code>?</span><span class="pill pill-green">v4 Hybrid</span></summary>
+            <div class="iq-body">
+              <div class="iq-signal"><strong>Interview signal:</strong> Clinical domain precision and test-driven defensive engineering.</div>
+              <p><strong>First-principles answer:</strong> Three real traps caught immediately by <code>tests/test_v4.py</code>: (1) case-insensitive <code>\bPn[01]\b</code> matched AJCC nodal stage <code>pN0</code> as perineural invasion <code>Pn0</code> (fixed with strictly case-sensitive <code>Pn[01]</code>); (2) bare <code>not identified</code> inside <code>_LN_UNASSESSED_RE</code> caused a neighboring <em>&ldquo;Lymphovascular invasion: not identified&rdquo;</em> line to mark lymph nodes unassessed (fixed by requiring <code>nodes?</code> context); and (3) semicolon-separated multi-station lines (<em>&ldquo;Sentinel lymph nodes: 0/2; Axillary lymph nodes: 1/12&rdquo;</em>) were split into two passages by <code>split_report_passages()</code> (fixed by verbatim range slicing across adjacent hits &le;260 chars in <code>normalized_text</code> so the exact multi-station quote still passes exact substring verification).</p>
+              <div class="iq-probe"><strong>Likely follow-up:</strong> How would you extend multi-station nodal summing when stations are separated by 500+ characters across separate Specimen Parts? <em>Answer:</em> Upgrade the schema from <code>evidence: str</code> to <code>evidence: str | list[str]</code> with a deterministic Python nodal-station table aggregator in Node B/C.</div>
             </div>
           </details>
         </div>
