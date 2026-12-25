@@ -201,6 +201,21 @@
       <br />&bull; <strong>Geometric Verification Gate (<code>validate_all_fields_v3</code> + <code>check_cross_field_rules</code>):</strong> Every Stage-1 box MUST pass exact IoU=1.0 substring alignment, polarity, topic relevance, Addendum authority, and lymph-node math. Any ambiguous or conflicting box is <em>dropped</em>, never forced.
       <br />&bull; <strong>Stage 2 (Selective Heavy Backbone — <code>agent_v4.py</code>):</strong> Builds a <strong>smaller dynamic JSON schema</strong> containing <em>only</em> the unlocked fields (typically <code>tumor_type</code>, <code>tumor_site</code>, <code>tumor_size</code>, <code>histologic_subtype</code>, <code>pathologic_stage</code>, plus any ambiguous Stage-1 misses), slashing output tokens and decoding time while keeping 100% zero-shot generalization.
     </div>
+
+    <h3>How Each Version Solved the Previous Version&rsquo;s Bottleneck (v1 &rarr; v2 &rarr; v3 &rarr; v4)</h3>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Version</th><th>Bottleneck It Solved</th><th>Core Mechanism</th><th>Measured Impact</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="agentic_workflow_guide.html"><strong>v1 Core</strong></a></td><td>Single-pass LLM hallucinations &amp; broken JSON</td><td><code>/api/generate</code> GBNF + 4-node LangGraph + de-anchored repair</td><td><code>100%</code> valid JSON &amp; verified evidence; <code>4B</code> agentic beat <code>9B</code> single-pass</td></tr>
+          <tr><td><a href="agentic_workflow_v2_guide.html"><strong>v2 Upgrade</strong></a></td><td>4K context overflows on HANCOCK &amp; boilerplate repair loops</td><td>Global <code>8K</code> + snap (&ge;94) + boilerplate filter + AJCC <code>R/L/V/Pn</code> + 3-tier routing</td><td><code>15/15</code> HANCOCK fit; <code>&minus;26%</code> synthetic LLM calls</td></tr>
+          <tr><td><a href="agentic_workflow_v3_guide.html"><strong>v3 Adaptive</strong></a></td><td>Global 8K M1 Metal KV-cache tax &amp; verbose repair prompts</td><td>Adaptive <code>4K &rarr; 8K &rarr; chunk</code> + compact prompts + fast-first batched repair + local SQLite tracing</td><td><code>94.17%</code> synthetic acc, <code>&minus;58.8%</code> prompt tokens, <code>48.2s</code> hardened live</td></tr>
+          <tr class="hl"><td><strong>v4 Hybrid</strong></td><td>Repair truncation crashes on noisy OCR &amp; paying LLM tokens on easy synoptic fields</td><td><code>&lt;10 ms</code> Stage-1 Deterministic Proposer (v3-gated) + Stage-2 Subset-Schema LLM + Repair Fault Isolation</td><td><strong><code>1.000</code> HANCOCK Bal. Acc (<code>&minus;25%</code> lat)</strong> &middot; <strong><code>12/12</code> TCGA ok, <code>0.425</code> Known Acc (#1)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <!-- 02: INLINE SVG ARCHITECTURE -->

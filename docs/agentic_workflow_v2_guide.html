@@ -98,7 +98,7 @@
       <span class="pill">qwen3.5:4b · num_ctx: 8192</span>
       <span class="pill">−26% Synthetic LLM Calls</span>
       <span class="pill">+2.4 pts Zero-Shot HANCOCK</span>
-      <span class="pill">68 / 68 Pytest Passing (v0.3.0)</span>
+      <span class="pill">79 / 79 Pytest Passing (v1&ndash;v4)</span>
     </div>
   </div>
 </header>
@@ -118,7 +118,7 @@
     </div>
     <div class="callout info">
       <strong>Computer Vision Analogies &amp; v0.3.0 Hardening:</strong>
-      <strong>Snap-to-Exact-Span (&ge;94)</strong> is <em>sub-pixel contour snapping</em> (snapping a near-exact predicted mask back onto the true image edge, then re-checking geometry); <strong>Chunk Precedence Merge</strong> is <em>cross-tile NMS with authority priority</em>; <strong>3-Tier Routing</strong> is <em>active-learning uncertainty triage</em>. In <strong>v0.3.0</strong>, v2 gained strict <code>V2Config</code> Pydantic wiring, v2 <code>safety_flags</code> with prompt-injection escalation to <code>needs_review</code>, XML untrusted-report delimiters, and atomic lymph-node chunk merging. See the <a href="complete_project_guide.html#rosetta">Master Teaching Guide</a> &amp; <a href="complete_project_guide.html#interviews">Interview Bank</a> for deep dives.
+      <strong>Snap-to-Exact-Span (&ge;94)</strong> is <em>sub-pixel contour snapping</em> (snapping a near-exact predicted mask back onto the true image edge, then re-checking geometry); <strong>Chunk Precedence Merge</strong> is <em>cross-tile NMS with authority priority</em>; <strong>3-Tier Routing</strong> is <em>active-learning uncertainty triage</em>. In <strong>v0.3.0</strong>, v2 gained strict <code>V2Config</code> Pydantic wiring, v2 <code>safety_flags</code> with prompt-injection escalation to <code>needs_review</code>, XML untrusted-report delimiters, and atomic lymph-node chunk merging. See the <a href="complete_project_guide.html#rosetta">Master Teaching Guide</a> &amp; <a href="complete_project_guide.html#interviews">Interview Bank</a> for deep dives. <strong>Where v2 Fits in the Story:</strong> v2 achieved <code>15/15</code> HANCOCK fit and cut synthetic calls <code>&minus;26%</code>, but global <code>num_ctx=8192</code> doubled short-doc latency on M1 Metal &rarr; <a href="agentic_workflow_v3_guide.html">Continue to v3 Adaptive Guide</a>.
     </div>
   </section>
 

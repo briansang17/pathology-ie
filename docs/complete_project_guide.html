@@ -225,12 +225,12 @@
       <div class="brand">Pathology IE Teaching Guide</div>
       <span class="ver">v0.3.0 · First-Principles + CV Edition</span>
       <div class="toc-group">Part I — Mental Models</div>
-      <a href="#story"><span class="toc-num">00</span>The Whole Story (Acts I&ndash;VI)</a>
+      <a href="#story"><span class="toc-num">00</span>The Whole Story (Acts I&ndash;VII)</a>
       <a href="#rosetta"><span class="toc-num">01</span>CV &harr; Agentic Rosetta Stone</a>
       <a href="#hardware"><span class="toc-num">02</span>M1 Memory Physics &amp; Guardrails</a>
       <div class="toc-group">Part II — System Internals</div>
       <a href="#internals"><span class="toc-num">03</span>Under the Hood (SVGs + Explorer)</a>
-      <a href="#evolution"><span class="toc-num">04</span>v1 &rarr; v2 &rarr; v3 Architecture</a>
+      <a href="#evolution"><span class="toc-num">04</span>v1 &rarr; v2 &rarr; v3 &rarr; v4 Architecture</a>
       <a href="#stack"><span class="toc-num">05</span>Stack &amp; Library Rationale</a>
       <div class="toc-group">Part III — Empirical Evidence</div>
       <a href="#scaling"><span class="toc-num">06</span>Model Scaling (1B &rarr; 9B)</a>
@@ -242,9 +242,10 @@
       <a href="#interviews"><span class="toc-num">11</span>Interview Question Bank (18 Qs)</a>
       <a href="#github"><span class="toc-num">12</span>CI, Packaging &amp; Quickstart</a>
       <div class="toc-group">Companion Guides</div>
-      <a href="agentic_workflow_guide.html">&rarr; v1 Deep Dive</a>
-      <a href="agentic_workflow_v2_guide.html">&rarr; v2 Upgrade Guide</a>
+      <a href="agentic_workflow_v4_guide.html">&rarr; v4 Hybrid Cascade (NEW)</a>
       <a href="agentic_workflow_v3_guide.html">&rarr; v3 &amp; k=5 Stats</a>
+      <a href="agentic_workflow_v2_guide.html">&rarr; v2 Upgrade Guide</a>
+      <a href="agentic_workflow_guide.html">&rarr; v1 Deep Dive</a>
     </nav>
 
     <main class="content">
@@ -261,7 +262,8 @@
           <span class="hero-badge">Ollama 0.30.7 · Local Only</span>
           <span class="hero-badge">LangGraph 1.3.6 + Pydantic v2</span>
           <span class="hero-badge">4 Inline SVGs + 4 Mermaid Diagrams</span>
-          <span class="hero-badge">68/68 Unit Tests Passing</span>
+          <span class="hero-badge">79/79 Unit Tests Passing</span>
+          <span class="hero-badge">v4 HANCOCK: 100% Bal. Acc</span>
           <span class="hero-badge">100/100 GT Validated</span>
           <span class="hero-badge">18 Interview Questions</span>
         </div>
@@ -297,8 +299,8 @@
         </div>
         <div class="kpi">
           <div class="k-label">Tests &amp; GT Integrity</div>
-          <div class="k-val">68 / 68</div>
-          <div class="k-sub">CPU-only <code>pytest</code> + <code>100/100</code> benchmark GT pass v1/v2/v3</div>
+          <div class="k-val">79 / 79</div>
+          <div class="k-sub">CPU-only <code>pytest</code> (v1&ndash;v4) + <code>100/100</code> benchmark GT validated</div>
         </div>
       </div>
 
@@ -370,6 +372,16 @@
             UI XSS &amp; unwired trace history viewer; free <code>gt=None</code> credit on crashed HANCOCK docs; and missing editable packaging.
             Fixing all 10 grew tests from <strong>53 &rarr; 68/68</strong>, validated <strong>100/100</strong> benchmark GTs across v1/v2/v3,
             and produced a clean live rerun on <code>qwen3.5:4b</code>: <strong>93.06% acc, 0.0% unsupported claims, 48.24 s/doc, 0 truncations</strong>.
+          </p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--accent);background:#f0fdfa;margin-top:12px;">
+          <span class="pill pill-green">Act VII · v4 Hybrid Cascade &amp; True Apples-to-Apples</span>
+          <h3 style="margin-top:8px;">Combining Classical Precision (&lt;10 ms) + Selective Agentic LLM + Repair Fault Isolation</h3>
+          <p style="font-size:0.89rem;margin-bottom:0;">
+            True apples-to-apples benchmarking against <code>pathology_text</code> on <code>TCGA-242 final</code> (<code>n=12</code>, 9 shared fields) and balanced <code>HANCOCK</code> (<code>n=16</code>: 8 stated + 8 silent, zero knowledge sharing) revealed two final breakthroughs:
+            (1) <strong>Repair-Node Fault Isolation</strong> stopped tight repair truncations from crashing whole documents (lifting TCGA parse validity to <code>12/12 = 100%</code>);
+            (2) <strong><code>v4</code> Hybrid Cascade</strong> (<code>src/pathology_ie/v4/</code>) runs a precision-gated <code>&lt;10 ms</code> Stage-1 deterministic proposer (locking unambiguous <code>grade</code>, <code>margins</code>, <code>LVI</code>, <code>PNI</code>, and multi-station <code>lymph_nodes</code>) before a Stage-2 selective subset-schema LLM — achieving <strong><code>#1</code> Known-Field Accuracy on TCGA-242 (<code>0.425</code>)</strong> and a perfect <strong><code>1.000</code> Balanced Accuracy on HANCOCK (<code>8/8</code> stated + <code>8/8</code> silent, <code>&minus;25%</code> latency vs v3)</strong> with <strong>79/79</strong> passing unit tests.
+            Deep dive: <a class="doc-link" href="agentic_workflow_v4_guide.html">v4 Hybrid Cascade Guide &rarr;</a>
           </p>
         </div>
       </section>
@@ -804,53 +816,52 @@
 
       <!-- SECTION 04: ARCHITECTURE EVOLUTION -->
       <section id="evolution">
-        <h2><span class="sec-tag">04</span>Architecture Evolution (v1 &rarr; v2 &rarr; v3)</h2>
+        <h2><span class="sec-tag">04</span>Architecture Evolution (v1 &rarr; v2 &rarr; v3 &rarr; v4 Hybrid)</h2>
         <p>
-          All three versions stay strictly isolated (<code>src/pathology_ie/</code>, <code>v2/</code>, <code>v3/</code>)
+          All four versions stay strictly isolated (<code>src/pathology_ie/</code>, <code>v2/</code>, <code>v3/</code>, <code>v4/</code>)
           so ablations remain apples-to-apples and every config is validated via Pydantic <code>V2Config</code> / <code>V3Config</code>.
         </p>
 
         <div class="card">
           <table>
             <thead>
-              <tr><th>Layer</th><th>v1 (Core Engine)</th><th>v2 (Isolated Upgrade)</th><th>v3 (Accuracy + Compute Optimized)</th></tr>
+              <tr><th>Layer</th><th>v1 (Core Engine)</th><th>v2 (Isolated Upgrade)</th><th>v3 (Adaptive &amp; Compact)</th><th>v4 (Hybrid Cascade)</th></tr>
             </thead>
             <tbody>
+              <tr>
+                <td><strong>Pre-LLM Stage</strong></td>
+                <td>None (LLM extracts all 12)</td>
+                <td>None (LLM extracts all 12)</td>
+                <td>None (LLM extracts all 12)</td>
+                <td><strong>Stage-1 Proposer (&lt;10 ms)</strong> locks verified <code>grade/margin/LVI/PNI/LN</code></td>
+              </tr>
               <tr>
                 <td><strong>Context Window</strong></td>
                 <td>Fixed <code>num_ctx: 4096</code></td>
                 <td>Global <code>num_ctx: 8192</code></td>
-                <td><strong>Adaptive</strong> <code>4096 &rarr; 8192 &rarr; chunk</code> + <code>num_predict</code> (<code>OutputTruncatedError</code>)</td>
-              </tr>
-              <tr>
-                <td><strong>Prompts &amp; Safety</strong></td>
-                <td>Full 450-tok rules + XML data wrapper</td>
-                <td>XML wrapper + <code>scan_input_safety</code> escalation</td>
-                <td><strong>Compact extraction</strong> + <strong>micro repair rules</strong> (&sim;60% smaller) + XML + <code>node.safety_scan</code></td>
+                <td><strong>Adaptive</strong> <code>4K &rarr; 8K &rarr; chunk</code></td>
+                <td>Adaptive <code>4K &rarr; 8K &rarr; chunk</code> + <strong>subset-schema</strong> <code>num_predict</code> scaling</td>
               </tr>
               <tr>
                 <td><strong>Deterministic Saves</strong></td>
                 <td>Word-boundary last-match + topic/polarity/unit/grade/stage</td>
                 <td>+ <code>snap-to-exact-span</code> (&ge;94) &amp; AJCC <code>R/L/V/Pn</code></td>
-                <td>+ <code>pN0/pN1-3</code>, compact TNM, close-margin guard, grade canon, <strong>addendum-safe</strong> grounding</td>
+                <td>+ <code>pN0/pN1-3</code>, compact TNM, close-margin, grade canon, addendum-safe grounding</td>
+                <td>+ <strong>Multi-station LN sum</strong>, word-numbers, <strong>specimen-size &amp; stage-template guards</strong></td>
               </tr>
               <tr>
-                <td><strong>Missed-Finding Guards</strong></td>
-                <td>YAML keyword regexes (incl. plural <code>edges?</code>)</td>
-                <td>+ Boilerplate filter (from <code>config.v2</code>)</td>
-                <td>+ <strong>Subtype-in-<code>tumor_type</code></strong>, <strong>unassessed-nodes</strong>, and <strong>clinical-only stage</strong> guards</td>
+                <td><strong>Repair &amp; Fault Tolerance</strong></td>
+                <td>Att 1: full report &middot; Att 2: passages</td>
+                <td>Boilerplate-filtered repair</td>
+                <td>Att 1: batched passages + addenda (&le;3/call) &middot; Att 2: full report</td>
+                <td><strong>Repair-Node Fault Isolation</strong> (2&times; retry, else single-field abstain &rarr; <code>0</code> doc crashes)</td>
               </tr>
               <tr>
-                <td><strong>Repair Routing</strong></td>
-                <td>Att 1: full report &middot; Att 2: keyword passages</td>
-                <td>Same as v1 (boilerplate filtered)</td>
-                <td>Att 1: <strong>batched passages + standalone addenda</strong> (&le;3/call)<br/>Att 2: isolated full report (hard errors only)</td>
-              </tr>
-              <tr>
-                <td><strong>Routing &amp; Tracing</strong></td>
-                <td>Verified / unresolved + repair trace</td>
-                <td>3-tier: <code>auto_accept</code> / <code>needs_review</code> / <code>unresolved_abstain</code></td>
-                <td>3 tiers + <strong>nested SQLite WAL LLMOps spans</strong></td>
+                <td><strong>Key Result</strong></td>
+                <td><code>100%</code> verified evidence (<code>0.896</code> synth)</td>
+                <td><code>&minus;26%</code> calls, <code>15/15</code> HANCOCK fit</td>
+                <td><code>94.17%</code> synth, <code>&minus;58.8%</code> tokens, <code>48.2s</code> live</td>
+                <td><strong><code>1.000</code> HANCOCK Bal. Acc (<code>&minus;25%</code> lat)</strong> &middot; <strong><code>#1</code> TCGA Known Acc (<code>0.425</code>)</strong></td>
               </tr>
             </tbody>
           </table>
@@ -1404,7 +1415,7 @@ flowchart LR
               <li><span class="pill pill-green">PASS</span> <strong>Zero hardcoded local paths:</strong> External datasets use <code>--hancock-dir</code> / <code>HANCOCK_DATA_DIR</code> (enforced by CI grep guard).</li>
               <li><span class="pill pill-green">PASS</span> <strong>Editable packaging:</strong> <code>pyproject.toml</code> (<code>v0.3.0</code>, <code>requires = ["setuptools&gt;=68.0", "wheel"]</code>) installs via <code>pip install --no-deps -e .</code>.</li>
               <li><span class="pill pill-green">PASS</span> <strong>Benchmark GT integrity:</strong> <code>100/100</code> reports in <code>data/benchmark/reports_100.json</code> pass <code>v1</code>, <code>v2</code>, and <code>v3</code> validators with <code>0</code> failures.</li>
-              <li><span class="pill pill-green">PASS</span> <strong>GitHub Actions CI (<code>.github/workflows/ci.yml</code>):</strong> Installs deps + editable package, runs <code>pytest -v</code> (<strong>68/68</strong>), <code>py_compile</code>, and path guard.</li>
+              <li><span class="pill pill-green">PASS</span> <strong>GitHub Actions CI (<code>.github/workflows/ci.yml</code>):</strong> Installs deps + editable package, runs <code>pytest -v</code> (<strong>79/79</strong>), <code>py_compile</code>, and path guard.</li>
             </ul>
           </div>
           <div class="card">
@@ -1416,11 +1427,12 @@ flowchart LR
               <a class="doc-link" href="agentic_workflow_guide.html">v1 Visual Guide</a>
               <a class="doc-link" href="agentic_workflow_v2_guide.html">v2 Upgrade Guide</a>
               <a class="doc-link" href="agentic_workflow_v3_guide.html">v3 &amp; k=5 Guide</a>
+              <a class="doc-link" href="agentic_workflow_v4_guide.html">v4 Hybrid Cascade Guide</a>
             </div>
             <h3 style="margin-top:16px;">Quickstart</h3>
             <pre><code>python3.11 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt &amp;&amp; pip install --no-deps -e .
-.venv/bin/pytest -v                         # 68/68 CPU-only tests
+.venv/bin/pytest -v                         # 79/79 CPU-only tests
 ollama serve &amp; &amp;&amp; ollama pull qwen3.5:4b
 .venv/bin/python scripts/run_smoke.py --model qwen3.5:4b
 .venv/bin/python scripts/run_v3_eval.py --models qwen3.5:4b --per-style 3
@@ -1430,9 +1442,9 @@ ollama serve &amp; &amp;&amp; ollama pull qwen3.5:4b
       </section>
 
       <footer>
-        <strong>Local Agentic Pathology Information Extraction (v0.3.0, Hardened)</strong> &mdash; First-Principles Teaching Guide &amp; Interview Handbook.
-        Verified against <code>results/v3_synthetic_summary.json</code>, <code>results/v1_v2_v3_comparison.csv</code>, <code>results/metrics_summary_test.csv</code>,
-        <code>results/kfold_stat_tests.json</code>, <code>outputs/smoke_results.json</code>, and <code>68/68</code> passing unit tests.
+        <strong>Local Agentic Pathology Information Extraction (v0.3.0 &rarr; v4 Hybrid)</strong> &mdash; First-Principles Teaching Guide &amp; Interview Handbook.
+        Verified against <code>results/v3_synthetic_summary.json</code>, <code>results/v1_v2_v3_comparison.csv</code>, <code>results/tcga242_apples_to_apples.json</code>,
+        <code>results/hancock_apples_to_apples.json</code>, <code>results/kfold_stat_tests.json</code>, and <code>79/79</code> passing unit tests.
         Synthetic research data only &middot; No clinical validity &middot; MIT License.
       </footer>
     </main>

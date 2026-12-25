@@ -126,7 +126,7 @@
         <span class="badge">qwen3.5:4b (temp=0.0, seed=42, think=False)</span>
         <span class="badge">k=5 Stratified Folds</span>
         <span class="badge">McNemar · Friedman · Wilcoxon · Bootstrap 95% CI</span>
-        <span class="badge">68/68 Unit Tests Passing (v0.3.0)</span>
+        <span class="badge">79/79 Unit Tests Passing (v1–v4)</span>
       </div>
     </header>
 
@@ -163,7 +163,7 @@
       Think of v3's <strong>Adaptive Context Router</strong> (<code>4K &rarr; 8K &rarr; chunk</code>) as <em>dynamic input resolution</em> (<code>512&sup2; &rarr; 1024&sup2; &rarr; sliding-window tiling</code>), <strong>Fast-First Batched Repair</strong> as a <em>Stage-2 RoI head cropping only flagged regions</em>, and the <strong>Close-Margin Guard</strong> as <em>hard-negative mining near the decision boundary</em>.
       In <strong>v0.3.0</strong>, v3 was hardened with strict <code>V3Config</code> wiring, <code>OutputTruncatedError</code> (catching <code>done_reason == &quot;length&quot;</code>), standalone <code>ADDENDUM:</code>/<code>CORRIGENDUM:</code>/<code>SUPPLEMENTAL</code> header detection, and addendum-safe grounding.
       On the post-hardening live rerun (<code>qwen3.5:4b</code>, <code>n=12</code> stratified synthetic), v3 achieved <strong>93.06% accuracy</strong>, <strong>0.00% unsupported claims</strong>, <strong>48.24 s/doc</strong>, <strong>2.50 avg calls</strong>, <strong>1,749.2 prompt tokens</strong>, and <strong>0 truncations</strong> (<code>results/v3_synthetic_summary.json</code> &amp; <code>results/v1_v2_v3_comparison.csv</code>).
-      For the full CV &harr; LLM Rosetta Stone and 18 interview questions, see the <a href="complete_project_guide.html#rosetta">Master Teaching Guide</a> &amp; <a href="complete_project_guide.html#interviews">Interview Bank</a>.
+      <strong>Where v3 Fits in the Story:</strong> v3 eliminated v2&rsquo;s 8K Metal KV tax via adaptive <code>4K &rarr; 8K &rarr; chunk</code> routing and compact prompts (<code>&minus;58.8%</code> tokens, <code>94.17%</code> synthetic acc), then Act VII paired it with a <code>&lt;10 ms</code> Stage-1 deterministic proposer + repair-node fault isolation to create <a href="agentic_workflow_v4_guide.html">v4 Hybrid Cascade &rarr;</a>
     </div>
 
     <h2>1. What Changed From v1 → v2 → v3</h2>

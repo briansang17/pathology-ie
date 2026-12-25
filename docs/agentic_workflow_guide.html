@@ -313,7 +313,7 @@
       <span class="pill">Local Ollama Only (Zero Cloud)</span>
       <span class="pill">4-Node LangGraph StateGraph</span>
       <span class="pill">10 Guardrail Layers</span>
-      <span class="pill">68 / 68 Pytest Passing (v0.3.0)</span>
+      <span class="pill">79 / 79 Pytest Passing (v1&ndash;v4)</span>
     </div>
   </div>
 </header>
@@ -342,7 +342,7 @@
     <section id="mental-model">
       <h2>1. Mental Model: Single-Pass LLM vs. Agentic Workflow</h2>
       <div class="callout info">
-        <strong>Computer Vision Analogy &amp; v0.3.0 Hardening Note:</strong> Think of this v1 4-node graph like a <strong>two-stage object detector with deterministic geometric verification</strong>: Node A (<code>Extract</code>) is the Region Proposal Network emitting candidate boxes (values + quotes); Node B (<code>Validate</code>) is IoU / mask verification; Node C (<code>Review</code>) is cross-box NMS &amp; physics consistency; Node D (<code>Repair</code>) is a cropped RoI re-query on flagged detections only. In <strong>v0.3.0</strong>, v1 was hardened with XML data delimiters (<code>wrap_untrusted_report()</code>), out-of-domain <code>_check_topic_relevance()</code>, <code>clear(?! cell)</code> polarity protection, word-boundary last-match span localization, strict <code>extra=&quot;forbid&quot;</code> YAML validation, and atomic lymph-node chunk merging. For the full CV &harr; LLM Rosetta Stone and 18 senior interview questions, see the <a href="complete_project_guide.html#rosetta">Master Teaching Guide</a> and <a href="complete_project_guide.html#interviews">Interview Bank</a>.
+        <strong>Computer Vision Analogy &amp; v0.3.0 Hardening Note:</strong> Think of this v1 4-node graph like a <strong>two-stage object detector with deterministic geometric verification</strong>: Node A (<code>Extract</code>) is the Region Proposal Network emitting candidate boxes (values + quotes); Node B (<code>Validate</code>) is IoU / mask verification; Node C (<code>Review</code>) is cross-box NMS &amp; physics consistency; Node D (<code>Repair</code>) is a cropped RoI re-query on flagged detections only. In <strong>v0.3.0</strong>, v1 was hardened with XML data delimiters (<code>wrap_untrusted_report()</code>), out-of-domain <code>_check_topic_relevance()</code>, <code>clear(?! cell)</code> polarity protection, word-boundary last-match span localization, strict <code>extra=&quot;forbid&quot;</code> YAML validation, and atomic lymph-node chunk merging. For the full CV &harr; LLM Rosetta Stone and 18 senior interview questions, see the <a href="complete_project_guide.html#rosetta">Master Teaching Guide</a> and <a href="complete_project_guide.html#interviews">Interview Bank</a>. <strong>Where v1 Fits in the Story:</strong> v1 proved deterministic verification + de-anchored repair reaches <code>100%</code> verified evidence, but fixed <code>4K</code> context overflowed on <code>6/12</code> HANCOCK notes &rarr; <a href="agentic_workflow_v2_guide.html">Continue to v2 Upgrade Guide</a>.
       </div>
       <p>Since you already understand how an LLM works (prompt in &rarr; next-token prediction out), think of an <strong>agentic workflow</strong> as wrapping the LLM inside a <strong>verify-and-repair control loop</strong> written in ordinary, deterministic Python.</p>
 
@@ -797,7 +797,7 @@ exact_raw = doc.raw_text[raw_start:raw_end]   # exact highlight on original raw_
           <tr><td><code>scripts/run_evaluation.py</code> &amp; <code>generate_plots.py</code></td><td>Slice 2 benchmark runner + 6 matplotlib/seaborn plots.</td></tr>
           <tr><td><code>scripts/eval_hancock.py</code></td><td>Read-only zero-shot HANCOCK adapter (supports <code>--config</code> &amp; <code>--chunked</code>, aggregate-only).</td></tr>
           <tr><td><code>app.py</code></td><td>Slice 3 Streamlit UI wired directly to Slice 1 (upload, highlight, trace, download).</td></tr>
-          <tr><td><code>tests/</code></td><td><strong>68 passing unit tests</strong> (v1 + v2 + v3 + full-repo hardening, incl. <code>test_chunking.py</code> &amp; <code>test_hardening.py</code>).</td></tr>
+          <tr><td><code>tests/</code></td><td><strong>79 passing unit tests</strong> (v1 + v2 + v3 + v4 hybrid + apples-to-apples comparison).</td></tr>
         </tbody>
       </table>
     </section>

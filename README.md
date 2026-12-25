@@ -74,11 +74,18 @@ Evaluated sequentially on Apple Silicon M1 (16 GB unified memory) with pinned `t
 
 *(No HANCOCK report text is included anywhere in this repository.)*
 
+### 3. v4 Hybrid Cascade & Apples-to-Apples Benchmarks vs. `pathology_text` (`qwen3.5:4b`)
+
+`src/pathology_ie/v4/` combines a `<10 ms` precision-gated Stage-1 deterministic proposer (`proposer_v4.py`) with a Stage-2 selective subset-schema agentic LLM (`agent_v4.py`) and repair-node fault isolation (`79/79` unit tests passing):
+
+- **HANCOCK Zero-Shot Apples-to-Apples (`n = 16`: `8` stated + `8` silent, zero knowledge sharing, interleaved):** `ie_v4_hybrid_qwen3.5_4b` achieved **`1.000` Stated-Grade Acc (`8/8`)**, **`1.000` Silent Abstention (`8/8`)**, and **`1.000` Balanced Accuracy** — matching fine-tuned single-field `pt_gemma_choice` (`1.000`) with zero training while running **`−25.0%` faster** than `ie_v3` (`65.29s` vs `87.08s`).
+- **TCGA-242 Final Apples-to-Apples (`n = 12`, 9 shared fields, read-only):** `ie_v4_hybrid_qwen3.5_4b` achieved **`12/12` (`100%`) parse valid**, **`0.425` Known-Field Accuracy (#1 of all 8 systems**, beating `pt_rules_v2_tool` `0.384` and MLX SFT `0.178–0.247`), **`0.456` Verified F1**, and **`100%` evidence grounding**.
+
 ### Plots
 
 - ![k=5 Head-to-Head v1 vs v2 vs v3](results/plots/07_v1_v2_v3_kfold_comparison.png)
-- ![Overall Accuracy by Model and Configuration](results/plots/01_overall_accuracy_by_model_config.png)
-- ![Accuracy vs Latency](results/plots/06_accuracy_vs_latency.png)
+- ![TCGA-242 Apples-to-Apples vs pathology_text](results/plots/08_pathology_ie_vs_pathology_text_tcga242.png)
+- ![HANCOCK Apples-to-Apples Zero Knowledge Sharing](results/plots/09_hancock_apples_to_apples.png)
 
 ---
 
@@ -110,12 +117,13 @@ Right-sized defenses from IBM's *Guide to Architect Secure AI Agents* (stdlib-on
 - [ANNOTATION_GUIDE.md](ANNOTATION_GUIDE.md) — 12-field schema rules, precedence rules, and ambiguity rules.
 - [ARCHITECTURE.md](ARCHITECTURE.md) — System design, offset-mapping invariant, LangGraph state machine, and deterministic rules.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Setup, PHI/path hygiene rules, and PR verification checks.
-- [docs/complete_project_guide.html](docs/complete_project_guide.html) — Complete end-to-end master HTML guide (v1–v3, model scaling, k=5 stats, `pathology_text` SLM comparison, local LLMOps tracing, and UI).
-- [docs/agentic_workflow_guide.html](docs/agentic_workflow_guide.html) — Interactive v1 beginner guide.
-- [docs/agentic_workflow_v2_guide.html](docs/agentic_workflow_v2_guide.html) — Interactive v2 upgrade guide.
+- [docs/complete_project_guide.html](docs/complete_project_guide.html) — Complete end-to-end master HTML teaching guide (v1–v4, CV analogies, inline SVGs, benchmarks vs. `pathology_text`, and 18-Q interview bank).
+- [docs/agentic_workflow_v4_guide.html](docs/agentic_workflow_v4_guide.html) — Comprehensive v4 Hybrid Cascade & apples-to-apples TCGA-242/HANCOCK guide.
 - [docs/agentic_workflow_v3_guide.html](docs/agentic_workflow_v3_guide.html) — Interactive v3 & `k=5` statistical deep-dive guide.
+- [docs/agentic_workflow_v2_guide.html](docs/agentic_workflow_v2_guide.html) — Interactive v2 upgrade guide.
+- [docs/agentic_workflow_guide.html](docs/agentic_workflow_guide.html) — Interactive v1 core visual guide.
 - [configs/](configs/) — `config.yaml` (v1), `config_8k.yaml`, `config_v2.yaml`, `config_v3.yaml`.
-- [src/pathology_ie/](src/pathology_ie/) — Core v1 engine, `tracing.py` (local LLMOps), isolated `v2/`, and isolated `v3/`.
+- [src/pathology_ie/](src/pathology_ie/) — Core v1 engine, `tracing.py` (local LLMOps), `comparison.py`, isolated `v2/`, `v3/`, and `v4/` Hybrid Cascade.
 - [data/synthetic_samples/](data/synthetic_samples/) — 5 sample synthetic TXT/JSON reports.
 - [data/benchmark/reports_100.json](data/benchmark/reports_100.json) — 100 validated synthetic reports (40 `dev` / 60 `test`) across 4 styles × 6 vendor formats.
 - [scripts/](scripts/) — `run_smoke.py`, `run_evaluation.py`, `generate_plots.py`, `run_v2_eval.py`, `run_v3_eval.py`, `run_kfold_stat_benchmark.py`, `eval_hancock.py` (optional external).
