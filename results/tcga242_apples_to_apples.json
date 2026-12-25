@@ -1,0 +1,925 @@
+{
+  "benchmark": "TCGA-242 final (apples-to-apples, 9 shared fields)",
+  "n_docs": 12,
+  "seed": 42,
+  "shared_fields": [
+    "tumor_type",
+    "histologic_grade",
+    "tumor_size",
+    "margin_status",
+    "lymphovascular_invasion",
+    "perineural_invasion",
+    "positive_lymph_nodes",
+    "examined_lymph_nodes",
+    "pathologic_stage"
+  ],
+  "interleaved_models": [
+    "gemma3:1b",
+    "qwen3.5:2b",
+    "qwen3.5:4b"
+  ],
+  "summaries": [
+    {
+      "system": "pt_rules_v2_tool",
+      "n_docs": 12,
+      "n_fields_scored": 108,
+      "overall_accuracy": 0.537,
+      "overall_accuracy_ci95": [
+        0.4815,
+        0.6019
+      ],
+      "known_value_accuracy": 0.3836,
+      "numeric_known_accuracy": 0.1786,
+      "categorical_known_accuracy": 0.5111,
+      "status_balanced_accuracy": 0.6587,
+      "status_macro_f1": 0.6676,
+      "verified_precision": 0.5106,
+      "verified_recall": 0.3288,
+      "verified_f1": 0.4,
+      "evidence_grounding_rate": 0.9149,
+      "hallucination_rate_on_absent": 0.1429,
+      "missing_abstention_accuracy": 0.8571,
+      "negation_accuracy": 0.5263,
+      "parse_valid_rate": 1.0,
+      "latency_s_per_doc": 0.01,
+      "per_field": {
+        "tumor_type": {
+          "overall_acc": 0.1667,
+          "known_acc": 0.1667,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "histologic_grade": {
+          "overall_acc": 0.9167,
+          "known_acc": 0.9091,
+          "gold_known": 11,
+          "grounding_rate": 0.6
+        },
+        "tumor_size": {
+          "overall_acc": 0.4167,
+          "known_acc": 0.3333,
+          "gold_known": 6,
+          "grounding_rate": 1.0
+        },
+        "margin_status": {
+          "overall_acc": 0.4167,
+          "known_acc": 0.4167,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "lymphovascular_invasion": {
+          "overall_acc": 0.75,
+          "known_acc": 0.7143,
+          "gold_known": 7,
+          "grounding_rate": 1.0
+        },
+        "perineural_invasion": {
+          "overall_acc": 1.0,
+          "known_acc": 1.0,
+          "gold_known": 1,
+          "grounding_rate": 1.0
+        },
+        "positive_lymph_nodes": {
+          "overall_acc": 0.1667,
+          "known_acc": 0.0909,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "examined_lymph_nodes": {
+          "overall_acc": 0.25,
+          "known_acc": 0.1818,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "pathologic_stage": {
+          "overall_acc": 0.75,
+          "known_acc": 0.0,
+          "gold_known": 2,
+          "grounding_rate": 1.0
+        }
+      }
+    },
+    {
+      "system": "pt_v3_seed42_greedy",
+      "n_docs": 12,
+      "n_fields_scored": 108,
+      "overall_accuracy": 0.463,
+      "overall_accuracy_ci95": [
+        0.3889,
+        0.537
+      ],
+      "known_value_accuracy": 0.2466,
+      "numeric_known_accuracy": 0.1071,
+      "categorical_known_accuracy": 0.3333,
+      "status_balanced_accuracy": 0.5345,
+      "status_macro_f1": 0.5179,
+      "verified_precision": 0.2903,
+      "verified_recall": 0.1233,
+      "verified_f1": 0.1731,
+      "evidence_grounding_rate": 0.6129,
+      "hallucination_rate_on_absent": 0.0857,
+      "missing_abstention_accuracy": 0.9143,
+      "negation_accuracy": 0.2632,
+      "parse_valid_rate": 1.0,
+      "latency_s_per_doc": 7.45,
+      "per_field": {
+        "tumor_type": {
+          "overall_acc": 0.1667,
+          "known_acc": 0.1667,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "histologic_grade": {
+          "overall_acc": 0.8333,
+          "known_acc": 0.8182,
+          "gold_known": 11,
+          "grounding_rate": 0.4444
+        },
+        "tumor_size": {
+          "overall_acc": 0.5833,
+          "known_acc": 0.3333,
+          "gold_known": 6,
+          "grounding_rate": 0.25
+        },
+        "margin_status": {
+          "overall_acc": 0.3333,
+          "known_acc": 0.3333,
+          "gold_known": 12,
+          "grounding_rate": 0.5
+        },
+        "lymphovascular_invasion": {
+          "overall_acc": 0.3333,
+          "known_acc": 0.0,
+          "gold_known": 7,
+          "grounding_rate": 1.0
+        },
+        "perineural_invasion": {
+          "overall_acc": 0.9167,
+          "known_acc": 0.0,
+          "gold_known": 1,
+          "grounding_rate": null
+        },
+        "positive_lymph_nodes": {
+          "overall_acc": 0.1667,
+          "known_acc": 0.0909,
+          "gold_known": 11,
+          "grounding_rate": 0.0
+        },
+        "examined_lymph_nodes": {
+          "overall_acc": 0.0833,
+          "known_acc": 0.0,
+          "gold_known": 11,
+          "grounding_rate": 0.0
+        },
+        "pathologic_stage": {
+          "overall_acc": 0.75,
+          "known_acc": 0.0,
+          "gold_known": 2,
+          "grounding_rate": 1.0
+        }
+      }
+    },
+    {
+      "system": "pt_v3_seed2026_greedy",
+      "n_docs": 12,
+      "n_fields_scored": 108,
+      "overall_accuracy": 0.463,
+      "overall_accuracy_ci95": [
+        0.3889,
+        0.5185
+      ],
+      "known_value_accuracy": 0.2466,
+      "numeric_known_accuracy": 0.1429,
+      "categorical_known_accuracy": 0.3111,
+      "status_balanced_accuracy": 0.5468,
+      "status_macro_f1": 0.5297,
+      "verified_precision": 0.3235,
+      "verified_recall": 0.1507,
+      "verified_f1": 0.2056,
+      "evidence_grounding_rate": 0.7353,
+      "hallucination_rate_on_absent": 0.0857,
+      "missing_abstention_accuracy": 0.9143,
+      "negation_accuracy": 0.2632,
+      "parse_valid_rate": 1.0,
+      "latency_s_per_doc": 7.45,
+      "per_field": {
+        "tumor_type": {
+          "overall_acc": 0.1667,
+          "known_acc": 0.1667,
+          "gold_known": 12,
+          "grounding_rate": 0.9091
+        },
+        "histologic_grade": {
+          "overall_acc": 0.75,
+          "known_acc": 0.7273,
+          "gold_known": 11,
+          "grounding_rate": 0.4
+        },
+        "tumor_size": {
+          "overall_acc": 0.6667,
+          "known_acc": 0.5,
+          "gold_known": 6,
+          "grounding_rate": 0.5
+        },
+        "margin_status": {
+          "overall_acc": 0.3333,
+          "known_acc": 0.3333,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "lymphovascular_invasion": {
+          "overall_acc": 0.3333,
+          "known_acc": 0.0,
+          "gold_known": 7,
+          "grounding_rate": 1.0
+        },
+        "perineural_invasion": {
+          "overall_acc": 0.9167,
+          "known_acc": 0.0,
+          "gold_known": 1,
+          "grounding_rate": null
+        },
+        "positive_lymph_nodes": {
+          "overall_acc": 0.1667,
+          "known_acc": 0.0909,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "examined_lymph_nodes": {
+          "overall_acc": 0.0833,
+          "known_acc": 0.0,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "pathologic_stage": {
+          "overall_acc": 0.75,
+          "known_acc": 0.0,
+          "gold_known": 2,
+          "grounding_rate": 1.0
+        }
+      }
+    },
+    {
+      "system": "pt_v3_seed42_vote5",
+      "n_docs": 12,
+      "n_fields_scored": 108,
+      "overall_accuracy": 0.4167,
+      "overall_accuracy_ci95": [
+        0.3519,
+        0.4815
+      ],
+      "known_value_accuracy": 0.1781,
+      "numeric_known_accuracy": 0.0,
+      "categorical_known_accuracy": 0.2889,
+      "status_balanced_accuracy": 0.4685,
+      "status_macro_f1": 0.4284,
+      "verified_precision": 0.375,
+      "verified_recall": 0.1233,
+      "verified_f1": 0.1856,
+      "evidence_grounding_rate": 0.8333,
+      "hallucination_rate_on_absent": 0.0857,
+      "missing_abstention_accuracy": 0.9143,
+      "negation_accuracy": 0.1579,
+      "parse_valid_rate": 1.0,
+      "latency_s_per_doc": 25.69,
+      "per_field": {
+        "tumor_type": {
+          "overall_acc": 0.1667,
+          "known_acc": 0.1667,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "histologic_grade": {
+          "overall_acc": 0.75,
+          "known_acc": 0.7273,
+          "gold_known": 11,
+          "grounding_rate": 0.5
+        },
+        "tumor_size": {
+          "overall_acc": 0.4167,
+          "known_acc": 0.0,
+          "gold_known": 6,
+          "grounding_rate": 1.0
+        },
+        "margin_status": {
+          "overall_acc": 0.25,
+          "known_acc": 0.25,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "lymphovascular_invasion": {
+          "overall_acc": 0.3333,
+          "known_acc": 0.0,
+          "gold_known": 7,
+          "grounding_rate": 1.0
+        },
+        "perineural_invasion": {
+          "overall_acc": 0.9167,
+          "known_acc": 0.0,
+          "gold_known": 1,
+          "grounding_rate": null
+        },
+        "positive_lymph_nodes": {
+          "overall_acc": 0.0833,
+          "known_acc": 0.0,
+          "gold_known": 11,
+          "grounding_rate": null
+        },
+        "examined_lymph_nodes": {
+          "overall_acc": 0.0833,
+          "known_acc": 0.0,
+          "gold_known": 11,
+          "grounding_rate": null
+        },
+        "pathologic_stage": {
+          "overall_acc": 0.75,
+          "known_acc": 0.0,
+          "gold_known": 2,
+          "grounding_rate": 1.0
+        }
+      }
+    },
+    {
+      "system": "ie_v3_gemma3_1b",
+      "n_docs": 12,
+      "n_fields_scored": 108,
+      "overall_accuracy": 0.3889,
+      "overall_accuracy_ci95": [
+        0.3426,
+        0.4352
+      ],
+      "known_value_accuracy": 0.1918,
+      "numeric_known_accuracy": 0.0357,
+      "categorical_known_accuracy": 0.2889,
+      "status_balanced_accuracy": 0.4532,
+      "status_macro_f1": 0.4319,
+      "verified_precision": 0.4333,
+      "verified_recall": 0.1781,
+      "verified_f1": 0.2524,
+      "evidence_grounding_rate": 0.9667,
+      "hallucination_rate_on_absent": 0.2,
+      "missing_abstention_accuracy": 0.8,
+      "negation_accuracy": 0.2632,
+      "parse_valid_rate": 0.6667,
+      "latency_s_per_doc": 42.88,
+      "per_field": {
+        "tumor_type": {
+          "overall_acc": 0.0833,
+          "known_acc": 0.0833,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "histologic_grade": {
+          "overall_acc": 0.5833,
+          "known_acc": 0.5455,
+          "gold_known": 11,
+          "grounding_rate": 0.8333
+        },
+        "tumor_size": {
+          "overall_acc": 0.4167,
+          "known_acc": 0.1667,
+          "gold_known": 6,
+          "grounding_rate": 1.0
+        },
+        "margin_status": {
+          "overall_acc": 0.1667,
+          "known_acc": 0.1667,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "lymphovascular_invasion": {
+          "overall_acc": 0.5833,
+          "known_acc": 0.4286,
+          "gold_known": 7,
+          "grounding_rate": 1.0
+        },
+        "perineural_invasion": {
+          "overall_acc": 1.0,
+          "known_acc": 1.0,
+          "gold_known": 1,
+          "grounding_rate": 1.0
+        },
+        "positive_lymph_nodes": {
+          "overall_acc": 0.0833,
+          "known_acc": 0.0,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "examined_lymph_nodes": {
+          "overall_acc": 0.0833,
+          "known_acc": 0.0,
+          "gold_known": 11,
+          "grounding_rate": null
+        },
+        "pathologic_stage": {
+          "overall_acc": 0.5,
+          "known_acc": 0.0,
+          "gold_known": 2,
+          "grounding_rate": 1.0
+        }
+      },
+      "avg_llm_calls": 6.67
+    },
+    {
+      "system": "ie_v3_qwen3.5_2b",
+      "n_docs": 12,
+      "n_fields_scored": 108,
+      "overall_accuracy": 0.4722,
+      "overall_accuracy_ci95": [
+        0.3981,
+        0.5556
+      ],
+      "known_value_accuracy": 0.2877,
+      "numeric_known_accuracy": 0.25,
+      "categorical_known_accuracy": 0.3111,
+      "status_balanced_accuracy": 0.533,
+      "status_macro_f1": 0.5295,
+      "verified_precision": 0.5833,
+      "verified_recall": 0.2877,
+      "verified_f1": 0.3853,
+      "evidence_grounding_rate": 1.0,
+      "hallucination_rate_on_absent": 0.1429,
+      "missing_abstention_accuracy": 0.8571,
+      "negation_accuracy": 0.3158,
+      "parse_valid_rate": 1.0,
+      "latency_s_per_doc": 71.65,
+      "per_field": {
+        "tumor_type": {
+          "overall_acc": 0.0833,
+          "known_acc": 0.0833,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "histologic_grade": {
+          "overall_acc": 0.5,
+          "known_acc": 0.4545,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "tumor_size": {
+          "overall_acc": 0.75,
+          "known_acc": 0.8333,
+          "gold_known": 6,
+          "grounding_rate": 1.0
+        },
+        "margin_status": {
+          "overall_acc": 0.3333,
+          "known_acc": 0.3333,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "lymphovascular_invasion": {
+          "overall_acc": 0.75,
+          "known_acc": 0.5714,
+          "gold_known": 7,
+          "grounding_rate": 1.0
+        },
+        "perineural_invasion": {
+          "overall_acc": 0.9167,
+          "known_acc": 0.0,
+          "gold_known": 1,
+          "grounding_rate": 1.0
+        },
+        "positive_lymph_nodes": {
+          "overall_acc": 0.0833,
+          "known_acc": 0.0,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "examined_lymph_nodes": {
+          "overall_acc": 0.25,
+          "known_acc": 0.1818,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "pathologic_stage": {
+          "overall_acc": 0.5833,
+          "known_acc": 0.0,
+          "gold_known": 2,
+          "grounding_rate": 1.0
+        }
+      },
+      "avg_llm_calls": 7.25
+    },
+    {
+      "system": "ie_v3_qwen3.5_4b",
+      "n_docs": 12,
+      "n_fields_scored": 108,
+      "overall_accuracy": 0.5,
+      "overall_accuracy_ci95": [
+        0.3796,
+        0.6019
+      ],
+      "known_value_accuracy": 0.411,
+      "numeric_known_accuracy": 0.3571,
+      "categorical_known_accuracy": 0.4444,
+      "status_balanced_accuracy": 0.5684,
+      "status_macro_f1": 0.5835,
+      "verified_precision": 0.5263,
+      "verified_recall": 0.411,
+      "verified_f1": 0.4615,
+      "evidence_grounding_rate": 1.0,
+      "hallucination_rate_on_absent": 0.3143,
+      "missing_abstention_accuracy": 0.6857,
+      "negation_accuracy": 0.3158,
+      "parse_valid_rate": 0.9167,
+      "latency_s_per_doc": 105.18,
+      "per_field": {
+        "tumor_type": {
+          "overall_acc": 0.1667,
+          "known_acc": 0.1667,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "histologic_grade": {
+          "overall_acc": 0.8333,
+          "known_acc": 0.8182,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "tumor_size": {
+          "overall_acc": 0.6667,
+          "known_acc": 1.0,
+          "gold_known": 6,
+          "grounding_rate": 1.0
+        },
+        "margin_status": {
+          "overall_acc": 0.4167,
+          "known_acc": 0.4167,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "lymphovascular_invasion": {
+          "overall_acc": 0.6667,
+          "known_acc": 0.5714,
+          "gold_known": 7,
+          "grounding_rate": 1.0
+        },
+        "perineural_invasion": {
+          "overall_acc": 0.9167,
+          "known_acc": 0.0,
+          "gold_known": 1,
+          "grounding_rate": null
+        },
+        "positive_lymph_nodes": {
+          "overall_acc": 0.1667,
+          "known_acc": 0.0909,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "examined_lymph_nodes": {
+          "overall_acc": 0.3333,
+          "known_acc": 0.2727,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "pathologic_stage": {
+          "overall_acc": 0.3333,
+          "known_acc": 0.0,
+          "gold_known": 2,
+          "grounding_rate": 1.0
+        }
+      },
+      "avg_llm_calls": 4.17
+    },
+    {
+      "system": "ie_v4_hybrid_qwen3.5_4b",
+      "n_docs": 12,
+      "n_fields_scored": 108,
+      "overall_accuracy": 0.5,
+      "overall_accuracy_ci95": [
+        0.4074,
+        0.5926
+      ],
+      "known_value_accuracy": 0.4247,
+      "numeric_known_accuracy": 0.25,
+      "categorical_known_accuracy": 0.5333,
+      "status_balanced_accuracy": 0.6352,
+      "status_macro_f1": 0.6592,
+      "verified_precision": 0.4921,
+      "verified_recall": 0.4247,
+      "verified_f1": 0.4559,
+      "evidence_grounding_rate": 1.0,
+      "hallucination_rate_on_absent": 0.3429,
+      "missing_abstention_accuracy": 0.6571,
+      "negation_accuracy": 0.5263,
+      "parse_valid_rate": 1.0,
+      "latency_s_per_doc": 166.41,
+      "per_field": {
+        "tumor_type": {
+          "overall_acc": 0.0833,
+          "known_acc": 0.0833,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "histologic_grade": {
+          "overall_acc": 0.9167,
+          "known_acc": 0.9091,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "tumor_size": {
+          "overall_acc": 0.5,
+          "known_acc": 0.8333,
+          "gold_known": 6,
+          "grounding_rate": 1.0
+        },
+        "margin_status": {
+          "overall_acc": 0.5833,
+          "known_acc": 0.5833,
+          "gold_known": 12,
+          "grounding_rate": 1.0
+        },
+        "lymphovascular_invasion": {
+          "overall_acc": 0.75,
+          "known_acc": 0.7143,
+          "gold_known": 7,
+          "grounding_rate": 1.0
+        },
+        "perineural_invasion": {
+          "overall_acc": 1.0,
+          "known_acc": 1.0,
+          "gold_known": 1,
+          "grounding_rate": 1.0
+        },
+        "positive_lymph_nodes": {
+          "overall_acc": 0.0833,
+          "known_acc": 0.0,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "examined_lymph_nodes": {
+          "overall_acc": 0.25,
+          "known_acc": 0.1818,
+          "gold_known": 11,
+          "grounding_rate": 1.0
+        },
+        "pathologic_stage": {
+          "overall_acc": 0.3333,
+          "known_acc": 0.0,
+          "gold_known": 2,
+          "grounding_rate": 1.0
+        }
+      },
+      "avg_llm_calls": 4.67,
+      "avg_stage1_locked": 2.25
+    }
+  ],
+  "paired_tests": [
+    {
+      "system_a": "ie_v3_gemma3_1b",
+      "system_b": "pt_rules_v2_tool",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": -0.1481,
+      "acc_delta_ci95": [
+        -0.2315,
+        -0.0648
+      ],
+      "wilcoxon_doc_stat": 0.0,
+      "wilcoxon_doc_p": 0.007812,
+      "mcnemar_a_only": 3,
+      "mcnemar_b_only": 19,
+      "mcnemar_p": 0.000855
+    },
+    {
+      "system_a": "ie_v3_gemma3_1b",
+      "system_b": "pt_v3_seed42_greedy",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": -0.0741,
+      "acc_delta_ci95": [
+        -0.1574,
+        0.0093
+      ],
+      "wilcoxon_doc_stat": 13.0,
+      "wilcoxon_doc_p": 0.177734,
+      "mcnemar_a_only": 6,
+      "mcnemar_b_only": 14,
+      "mcnemar_p": 0.115318
+    },
+    {
+      "system_a": "ie_v3_gemma3_1b",
+      "system_b": "pt_v3_seed2026_greedy",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": -0.0741,
+      "acc_delta_ci95": [
+        -0.1389,
+        -0.0
+      ],
+      "wilcoxon_doc_stat": 13.0,
+      "wilcoxon_doc_p": 0.069336,
+      "mcnemar_a_only": 7,
+      "mcnemar_b_only": 15,
+      "mcnemar_p": 0.133801
+    },
+    {
+      "system_a": "ie_v3_gemma3_1b",
+      "system_b": "pt_v3_seed42_vote5",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": -0.0278,
+      "acc_delta_ci95": [
+        -0.1019,
+        0.0463
+      ],
+      "wilcoxon_doc_stat": 20.0,
+      "wilcoxon_doc_p": 0.453125,
+      "mcnemar_a_only": 8,
+      "mcnemar_b_only": 11,
+      "mcnemar_p": 0.647606
+    },
+    {
+      "system_a": "ie_v3_qwen3.5_2b",
+      "system_b": "pt_rules_v2_tool",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": -0.0648,
+      "acc_delta_ci95": [
+        -0.1296,
+        0.0093
+      ],
+      "wilcoxon_doc_stat": 5.5,
+      "wilcoxon_doc_p": 0.171875,
+      "mcnemar_a_only": 7,
+      "mcnemar_b_only": 14,
+      "mcnemar_p": 0.189247
+    },
+    {
+      "system_a": "ie_v3_qwen3.5_2b",
+      "system_b": "pt_v3_seed42_greedy",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": 0.0093,
+      "acc_delta_ci95": [
+        -0.1111,
+        0.1389
+      ],
+      "wilcoxon_doc_stat": 27.0,
+      "wilcoxon_doc_p": 0.960938,
+      "mcnemar_a_only": 14,
+      "mcnemar_b_only": 13,
+      "mcnemar_p": 1.0
+    },
+    {
+      "system_a": "ie_v3_qwen3.5_2b",
+      "system_b": "pt_v3_seed2026_greedy",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": 0.0093,
+      "acc_delta_ci95": [
+        -0.0833,
+        0.1019
+      ],
+      "wilcoxon_doc_stat": 23.5,
+      "wilcoxon_doc_p": 0.703125,
+      "mcnemar_a_only": 12,
+      "mcnemar_b_only": 11,
+      "mcnemar_p": 1.0
+    },
+    {
+      "system_a": "ie_v3_qwen3.5_2b",
+      "system_b": "pt_v3_seed42_vote5",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": 0.0556,
+      "acc_delta_ci95": [
+        -0.0463,
+        0.1667
+      ],
+      "wilcoxon_doc_stat": 19.0,
+      "wilcoxon_doc_p": 0.738281,
+      "mcnemar_a_only": 15,
+      "mcnemar_b_only": 9,
+      "mcnemar_p": 0.307456
+    },
+    {
+      "system_a": "ie_v3_qwen3.5_4b",
+      "system_b": "pt_rules_v2_tool",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": -0.037,
+      "acc_delta_ci95": [
+        -0.1111,
+        0.0463
+      ],
+      "wilcoxon_doc_stat": 10.5,
+      "wilcoxon_doc_p": 0.335938,
+      "mcnemar_a_only": 9,
+      "mcnemar_b_only": 13,
+      "mcnemar_p": 0.523467
+    },
+    {
+      "system_a": "ie_v3_qwen3.5_4b",
+      "system_b": "pt_v3_seed42_greedy",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": 0.037,
+      "acc_delta_ci95": [
+        -0.0926,
+        0.1667
+      ],
+      "wilcoxon_doc_stat": 18.5,
+      "wilcoxon_doc_p": 0.671875,
+      "mcnemar_a_only": 18,
+      "mcnemar_b_only": 14,
+      "mcnemar_p": 0.596615
+    },
+    {
+      "system_a": "ie_v3_qwen3.5_4b",
+      "system_b": "pt_v3_seed2026_greedy",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": 0.037,
+      "acc_delta_ci95": [
+        -0.0648,
+        0.1481
+      ],
+      "wilcoxon_doc_stat": 22.5,
+      "wilcoxon_doc_p": 0.632812,
+      "mcnemar_a_only": 16,
+      "mcnemar_b_only": 12,
+      "mcnemar_p": 0.571588
+    },
+    {
+      "system_a": "ie_v3_qwen3.5_4b",
+      "system_b": "pt_v3_seed42_vote5",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": 0.0833,
+      "acc_delta_ci95": [
+        -0.037,
+        0.2037
+      ],
+      "wilcoxon_doc_stat": 22.5,
+      "wilcoxon_doc_p": 0.373047,
+      "mcnemar_a_only": 20,
+      "mcnemar_b_only": 11,
+      "mcnemar_p": 0.149613
+    },
+    {
+      "system_a": "ie_v3_qwen3.5_4b",
+      "system_b": "ie_v3_gemma3_1b",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": 0.1111,
+      "acc_delta_ci95": [
+        -0.0,
+        0.2315
+      ],
+      "wilcoxon_doc_stat": 14.5,
+      "wilcoxon_doc_p": 0.107422,
+      "mcnemar_a_only": 20,
+      "mcnemar_b_only": 8,
+      "mcnemar_p": 0.035698
+    },
+    {
+      "system_a": "ie_v4_hybrid_qwen3.5_4b",
+      "system_b": "pt_rules_v2_tool",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": -0.037,
+      "acc_delta_ci95": [
+        -0.1019,
+        0.0278
+      ],
+      "wilcoxon_doc_stat": 9.5,
+      "wilcoxon_doc_p": 0.304688,
+      "mcnemar_a_only": 5,
+      "mcnemar_b_only": 9,
+      "mcnemar_p": 0.42395
+    },
+    {
+      "system_a": "ie_v4_hybrid_qwen3.5_4b",
+      "system_b": "pt_v3_seed42_greedy",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": 0.037,
+      "acc_delta_ci95": [
+        -0.1019,
+        0.1667
+      ],
+      "wilcoxon_doc_stat": 19.0,
+      "wilcoxon_doc_p": 0.722656,
+      "mcnemar_a_only": 17,
+      "mcnemar_b_only": 13,
+      "mcnemar_p": 0.584665
+    },
+    {
+      "system_a": "ie_v4_hybrid_qwen3.5_4b",
+      "system_b": "pt_v3_seed2026_greedy",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": 0.037,
+      "acc_delta_ci95": [
+        -0.0741,
+        0.1574
+      ],
+      "wilcoxon_doc_stat": 19.0,
+      "wilcoxon_doc_p": 0.722656,
+      "mcnemar_a_only": 16,
+      "mcnemar_b_only": 12,
+      "mcnemar_p": 0.571588
+    },
+    {
+      "system_a": "ie_v4_hybrid_qwen3.5_4b",
+      "system_b": "pt_v3_seed42_vote5",
+      "n_docs": 12,
+      "acc_delta_a_minus_b": 0.0833,
+      "acc_delta_ci95": [
+        -0.0463,
+        0.213
+      ],
+      "wilcoxon_doc_stat": 21.5,
+      "wilcoxon_doc_p": 0.332031,
+      "mcnemar_a_only": 19,
+      "mcnemar_b_only": 10,
+      "mcnemar_p": 0.136046
+    }
+  ]
+}

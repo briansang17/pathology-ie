@@ -477,3 +477,167 @@ def test_v3_single_pass_missed_finding_respects_cross_field_ln_rules() -> None:
     assert res.fields["lymph_node_status"]["value"] == "negative"
     assert "lymph_node_status" not in res.confirmed_null_fields
     assert res.total_llm_calls == 3
+
+
+def test_v3_resilient_retry_on_output_truncated_error() -> None:
+    from pathology_ie.ollama_client import OutputTruncatedError
+
+    doc = ingest_text(
+        "FINAL DIAGNOSIS:\nInvasive ductal carcinoma, Grade 2, margins negative.\n",
+        doc_id="trunc_retry",
+    )
+
+    class _TruncOnceClient(_MockV3Client):
+        def __init__(self) -> None:
+            super().__init__([])
+            self.seen_predicts: list[int | None] = []
+
+        def chat_v3(
+            self,
+            *,
+            model_key_or_tag: str,
+            messages: Sequence[Mapping[str, str]],
+            response_schema: dict[str, Any] | None = None,
+            expected_output_tokens: int | None = None,
+            num_ctx_override: int | None = None,
+            num_predict: int | None = None,
+        ) -> LLMCallResult:
+            self.seen_predicts.append(num_predict)
+            if len(self.seen_predicts) == 1:
+                raise OutputTruncatedError("truncated at 768", eval_count=768, num_predict=768, num_ctx=4096)
+            payload = _base_empty()
+            payload["tumor_type"] = {"value": "invasive ductal carcinoma", "evidence": "Invasive ductal carcinoma"}
+            payload["histologic_grade"] = {"value": "G2", "evidence": "Grade 2"}
+            payload["margin_status"] = {"value": "negative", "evidence": "margins negative"}
+            return LLMCallResult(
+                content=json.dumps(payload),
+                model_tag=model_key_or_tag,
+                model_digest="sha256:mockv3",
+                ollama_version="0.30.7-mock",
+                think_disabled=True,
+                prompt_eval_count=100,
+                eval_count=120,
+                done_reason="stop",
+                latency_ms=5.0,
+                estimated_prompt_tokens=100,
+            )
+
+    client = _TruncOnceClient()
+    res = run_v3_document(doc, "qwen3.5:4b", CFG_V3, client)
+    assert res.status == "ok"
+    assert len(client.seen_predicts) >= 2
+    assert (client.seen_predicts[1] or 0) > (client.seen_predicts[0] or 0)
+    assert res.fields["histologic_grade"]["value"] == "G2"
+
+
+def test_v3_multistation_and_word_number_lymph_nodes() -> None:
+    doc_multi = ingest_text(
+        "FINAL DIAGNOSIS:\nSentinel lymph nodes: 0/2; Axillary lymph nodes: 1/12.\n",
+        doc_id="ln_multi",
+    )
+    fields = _base_empty()
+    fields["positive_lymph_nodes"] = {
+        "value": 1,
+        "evidence": "Sentinel lymph nodes: 0/2; Axillary lymph nodes: 1/12.",
+    }
+    fields["examined_lymph_nodes"] = {
+        "value": 14,
+        "evidence": "Sentinel lymph nodes: 0/2; Axillary lymph nodes: 1/12.",
+    }
+    vr = validate_all_fields_v3(fields, doc_multi, CFG_V3)
+    assert vr["positive_lymph_nodes"].verified is True
+    assert vr["examined_lymph_nodes"].verified is True
+
+    doc_word = ingest_text(
+        "FINAL DIAGNOSIS:\nZero of fourteen lymph nodes positive for carcinoma.\n",
+        doc_id="ln_word",
+    )
+    fields_w = _base_empty()
+    fields_w["positive_lymph_nodes"] = {
+        "value": 0,
+        "evidence": "Zero of fourteen lymph nodes positive for carcinoma.",
+    }
+    fields_w["examined_lymph_nodes"] = {
+        "value": 14,
+        "evidence": "Zero of fourteen lymph nodes positive for carcinoma.",
+    }
+    vr_w = validate_all_fields_v3(fields_w, doc_word, CFG_V3)
+    assert vr_w["positive_lymph_nodes"].verified is True
+    assert vr_w["examined_lymph_nodes"].verified is True
+
+
+def test_v3_specimen_size_and_stage_template_guards() -> None:
+    doc = ingest_text(
+        "GROSS DESCRIPTION:\nThe mastectomy specimen measures 18.0 x 12.0 x 4.5 cm.\n"
+        "FINAL DIAGNOSIS:\nCarcinoma does not involve the surgical margins. Pathologic stage: pTX pNX.\n",
+        doc_id="spec_stage_guard",
+    )
+    fields = _base_empty()
+    fields["tumor_size"] = {
+        "value": 180.0,
+        "unit": "mm",
+        "evidence": "The mastectomy specimen measures 18.0 x 12.0 x 4.5 cm.",
+    }
+    fields["margin_status"] = {
+        "value": "negative",
+        "evidence": "Carcinoma does not involve the surgical margins.",
+    }
+    fields["pathologic_stage"] = {
+        "value": "pTX pNX",
+        "evidence": "Pathologic stage: pTX pNX.",
+    }
+    vr = validate_all_fields_v3(fields, doc, CFG_V3)
+    assert vr["tumor_size"].verified is False
+    assert any(i.code == "specimen_size_not_tumor_size" for i in vr["tumor_size"].issues)
+    assert vr["margin_status"].verified is True
+    assert vr["pathologic_stage"].verified is False
+    assert any(i.code == "stage_unassessed_or_template" for i in vr["pathologic_stage"].issues)
+
+
+def test_v3_repair_node_isolates_truncation_without_failing_document() -> None:
+    from pathology_ie.ollama_client import OutputTruncatedError
+
+    doc = ingest_text(
+        "FINAL DIAGNOSIS:\nInvasive ductal carcinoma, Grade 2. Margins: negative.\n",
+        doc_id="repair_trunc_iso",
+    )
+
+    class _RepairAlwaysTruncatesClient(_MockV3Client):
+        def chat_v3(
+            self,
+            *,
+            model_key_or_tag: str,
+            messages: Sequence[Mapping[str, str]],
+            response_schema: dict[str, Any] | None = None,
+            expected_output_tokens: int | None = None,
+            num_ctx_override: int | None = None,
+            num_predict: int | None = None,
+        ) -> LLMCallResult:
+            props = list((response_schema or {}).get("properties", {}).keys())
+            if len(props) == 12:
+                payload = _base_empty()
+                payload["tumor_type"] = {"value": "invasive ductal carcinoma", "evidence": "Invasive ductal carcinoma"}
+                payload["histologic_grade"] = {"value": "G2", "evidence": "Grade 2"}
+                # Force a repair on margin_status with a bad quote
+                payload["margin_status"] = {"value": "negative", "evidence": "Hallucinated margin quote"}
+                return LLMCallResult(
+                    content=json.dumps(payload),
+                    model_tag=model_key_or_tag,
+                    model_digest="sha256:mockv3",
+                    ollama_version="0.30.7-mock",
+                    think_disabled=True,
+                    prompt_eval_count=100,
+                    eval_count=80,
+                    done_reason="stop",
+                    latency_ms=5.0,
+                    estimated_prompt_tokens=100,
+                )
+            raise OutputTruncatedError("repair truncated", eval_count=224, num_predict=224, num_ctx=4096)
+
+    res = run_v3_document(doc, "qwen3.5:4b", CFG_V3, _RepairAlwaysTruncatesClient([]))
+    # Document MUST stay ok and preserve verified fields instead of crashing to 0/12!
+    assert res.status == "ok"
+    assert res.fields["histologic_grade"]["value"] == "G2"
+    assert res.fields["tumor_type"]["value"] == "invasive ductal carcinoma"
+    # Failed repair field safely abstains
+    assert res.fields["margin_status"]["value"] is None

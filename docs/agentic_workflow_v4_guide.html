@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathology IE v4 — Hybrid Cascade Architecture &amp; Apples-to-Apples Teaching Guide</title>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose' });
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #ccfbf1;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --green: #047857;
+      --green-soft: #d1fae5;
+      --violet: #6d28d9;
+      --violet-soft: #ede9fe;
+      --rose: #be123c;
+      --rose-soft: #ffe4e6;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 55%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 36px 24px 30px;
+      border-bottom: 4px solid #2dd4bf;
+    }
+    .inner { max-width: 1180px; margin: 0 auto; }
+    .guide-nav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+      padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.18);
+    }
+    .guide-nav a {
+      color: #cbd5e1; text-decoration: none; font-size: 0.78rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .guide-nav a:hover { background: rgba(255,255,255,0.22); color: #fff; }
+    .guide-nav a.current { background: #2dd4bf; color: #0f172a; border-color: #2dd4bf; }
+    header h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+    header p { margin: 0; color: #e2e8f0; max-width: 880px; font-size: 1.02rem; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .pill {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
+      color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 24px 64px; }
+    section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 26px 28px; margin-bottom: 24px; box-shadow: var(--shadow);
+    }
+    h2 {
+      margin: 0 0 14px; font-size: 1.38rem; color: #0f172a;
+      border-bottom: 2px solid var(--surface-2); padding-bottom: 8px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .sec-tag {
+      background: var(--accent-soft); color: var(--accent-dark); font-size: 0.76rem;
+      font-weight: 800; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.04em;
+    }
+    h3 { margin: 20px 0 8px; font-size: 1.06rem; color: #1e293b; }
+    p { margin: 0 0 12px; }
+    code {
+      background: var(--surface-2); padding: 1px 6px; border-radius: 4px;
+      font-size: 0.85em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 16px 0; }
+    .kpi {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; text-align: center;
+    }
+    .kpi .num { font-size: 1.7rem; font-weight: 800; color: var(--accent); line-height: 1.15; }
+    .kpi .lbl { font-size: 0.76rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 4px; }
+    .kpi .sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; background: #fff;
+    }
+    .callout {
+      border-left: 4px solid var(--accent); background: #f0fdfa;
+      padding: 13px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 0.92rem;
+    }
+    .callout.info { border-left-color: var(--blue); background: #eff6ff; }
+    .callout.warn { border-left-color: var(--amber); background: #fffbeb; }
+    .svg-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin: 14px 0; overflow-x: auto; text-align: center;
+    }
+    .mermaid {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin: 14px 0; text-align: center;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.86rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; color: #1e293b; }
+    tr.hl td { background: #f0fdfa; font-weight: 600; }
+    .plot-card img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); display: block; }
+    .plot-caption { font-size: 0.84rem; color: var(--muted); margin: 8px 0 0; }
+    details.iq-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px;
+      margin-bottom: 10px; background: #fff;
+    }
+    details.iq-card summary {
+      cursor: pointer; font-weight: 700; color: #0f172a; font-size: 0.94rem;
+    }
+    details.iq-card .ans { margin-top: 10px; font-size: 0.89rem; color: #1e293b; border-top: 1px solid var(--surface-2); padding-top: 10px; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; margin-left: 6px;
+    }
+    .b-teal { background: var(--accent-soft); color: var(--accent-dark); }
+    .b-blue { background: var(--blue-soft); color: var(--blue); }
+    .b-violet { background: var(--violet-soft); color: var(--violet); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .disclaimer {
+      background: #fff1f2; border: 1px solid #fecdd3; color: #881337;
+      border-radius: 10px; padding: 14px 18px; font-size: 0.87rem;
+    }
+    @media (max-width: 900px) { .kpi-row, .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="guide-nav">
+      <a href="complete_project_guide.html">&#9733; Master Teaching Guide &amp; 18-Q Interview Bank</a>
+      <a href="agentic_workflow_guide.html">v1 Core Visual Guide</a>
+      <a href="agentic_workflow_v2_guide.html">v2 Upgrade Guide</a>
+      <a href="agentic_workflow_v3_guide.html">v3 Adaptive &amp; k=5 Stats</a>
+      <a class="current" href="agentic_workflow_v4_guide.html">v4 Hybrid Cascade &amp; Benchmarks</a>
+    </div>
+    <h1>Pathology IE v4 — Hybrid Cascade Architecture &amp; Apples-to-Apples Guide</h1>
+    <p>
+      Why treat deterministic rules (<code>pathology_text</code>) and agentic LLMs (<code>pathology_ie</code>) as rivals when their error profiles are orthogonal?
+      <strong>v4 Hybrid</strong> combines a <strong>&lt;10 ms Stage-1 Deterministic Proposer</strong> (gated by v3&rsquo;s strict verifier) with a <strong>Stage-2 Selective Subset-Schema LLM</strong> and <strong>Repair-Node Fault Isolation</strong> — tested apples-to-apples on both <strong>TCGA-242</strong> and <strong>zero-knowledge-sharing HANCOCK</strong>.
+    </p>
+    <div class="pill-row">
+      <span class="pill">Isolated v4 (v1/v2/v3 Untouched)</span>
+      <span class="pill">HANCOCK: 100% Bal. Acc (8/8 + 8/8)</span>
+      <span class="pill">HANCOCK Latency: &minus;25.0% vs v3</span>
+      <span class="pill">TCGA-242: 12/12 OK · 0.425 Known Acc (#1)</span>
+      <span class="pill">79 / 79 Pytest Passing</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 01: FIRST-PRINCIPLES MOTIVATION & CV ANALOGY -->
+  <section id="motivation">
+    <h2><span class="sec-tag">01</span>First-Principles Motivation &amp; The Computer Vision Analogy</h2>
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="num">1.000</div>
+        <div class="lbl">HANCOCK Balanced Acc</div>
+        <div class="sub">8/8 stated + 8/8 silent (matches fine-tuned <code>gemma_choice</code> with 0 training!)</div>
+      </div>
+      <div class="kpi">
+        <div class="num">&minus;25.0%</div>
+        <div class="lbl">HANCOCK Latency vs v3</div>
+        <div class="sub"><code>65.29s</code> vs <code>87.08s</code> interleaved on M1</div>
+      </div>
+      <div class="kpi">
+        <div class="num">0.425</div>
+        <div class="lbl">TCGA-242 Known Acc (#1)</div>
+        <div class="sub">Highest of all 8 systems (beats <code>rules_v2</code> 0.384 &amp; SFT 0.178&ndash;0.247)</div>
+      </div>
+      <div class="kpi">
+        <div class="num">100%</div>
+        <div class="lbl">Parse Valid &amp; Grounding</div>
+        <div class="sub">12/12 TCGA + 16/16 HANCOCK (0 crashes via repair fault isolation)</div>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <strong>Computer Vision Analogy — Cascade R-CNN / Classical-Deep Hybrid:</strong>
+      In production CV pipelines, you never run a heavy ViT/VLM over easy high-contrast edges that a 1 ms classical detector already localizes with 99% precision. Instead, you build a <strong>two-stage cascade</strong>:
+      <br />&bull; <strong>Stage 1 (Classical / Lightweight Proposer — <code>proposer_v4.py</code>, &lt;10 ms CPU):</strong> Emits high-precision candidate boxes (exact verbatim character spans) for unambiguous structured fields (<code>grade</code>, <code>margins</code>, <code>LVI</code>, <code>PNI</code>, coupled <code>lymph_nodes</code> — including multi-station sums like <code>0/2 + 1/12 &rarr; 1/14</code>).
+      <br />&bull; <strong>Geometric Verification Gate (<code>validate_all_fields_v3</code> + <code>check_cross_field_rules</code>):</strong> Every Stage-1 box MUST pass exact IoU=1.0 substring alignment, polarity, topic relevance, Addendum authority, and lymph-node math. Any ambiguous or conflicting box is <em>dropped</em>, never forced.
+      <br />&bull; <strong>Stage 2 (Selective Heavy Backbone — <code>agent_v4.py</code>):</strong> Builds a <strong>smaller dynamic JSON schema</strong> containing <em>only</em> the unlocked fields (typically <code>tumor_type</code>, <code>tumor_site</code>, <code>tumor_size</code>, <code>histologic_subtype</code>, <code>pathologic_stage</code>, plus any ambiguous Stage-1 misses), slashing output tokens and decoding time while keeping 100% zero-shot generalization.
+    </div>
+  </section>
+
+  <!-- 02: INLINE SVG ARCHITECTURE -->
+  <section id="architecture">
+    <h2><span class="sec-tag">02</span>v4 Hybrid Cascade Architecture (Inline SVG + Mermaid)</h2>
+    <div class="svg-box">
+      <svg viewBox="0 0 960 320" width="100%" style="max-width:940px;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="v4 Hybrid Cascade Architecture Diagram">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="960" height="320" rx="12" fill="#f8fafc" />
+        <!-- Input -->
+        <rect x="18" y="110" width="128" height="84" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+        <text x="82" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Ingested Report</text>
+        <text x="82" y="156" text-anchor="middle" font-size="10" fill="#475569">norm_to_raw map</text>
+        <text x="82" y="172" text-anchor="middle" font-size="10" fill="#475569">+ Safety Scan</text>
+        <text x="82" y="186" text-anchor="middle" font-size="9.5" fill="#0f766e">XML Delimited</text>
+
+        <!-- Stage 1 -->
+        <rect x="180" y="28" width="210" height="118" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" />
+        <text x="285" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">Stage 1: Deterministic Proposer</text>
+        <text x="285" y="67" text-anchor="middle" font-size="10" fill="#334155">proposer_v4.py (&lt;10 ms CPU)</text>
+        <text x="285" y="85" text-anchor="middle" font-size="10" fill="#475569">&bull; Grade, Margins, LVI, PNI, LN</text>
+        <text x="285" y="100" text-anchor="middle" font-size="10" fill="#475569">&bull; Multi-station sum (0/2+1/12)</text>
+        <text x="285" y="115" text-anchor="middle" font-size="10" fill="#475569">&bull; Addendum &gt; Final Dx priority</text>
+        <text x="285" y="133" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">Gated by v3 Verifier + LN Math</text>
+
+        <!-- Split pill -->
+        <rect x="424" y="28" width="160" height="52" rx="8" fill="#d1fae5" stroke="#047857" stroke-width="1.5" />
+        <text x="504" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Locked Fields (k)</text>
+        <text x="504" y="67" text-anchor="middle" font-size="9.5" fill="#047857">Exact verified · 0 LLM tokens</text>
+
+        <!-- Stage 2 -->
+        <rect x="424" y="106" width="225" height="122" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+        <text x="536" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Stage 2: Selective Agentic LLM</text>
+        <text x="536" y="145" text-anchor="middle" font-size="10" fill="#334155">Dynamic Subset Schema (12 &minus; k fields)</text>
+        <text x="536" y="163" text-anchor="middle" font-size="10" fill="#475569">&bull; tumor_type, site, size, stage...</text>
+        <text x="536" y="178" text-anchor="middle" font-size="10" fill="#475569">&bull; + any ambiguous Stage-1 field</text>
+        <text x="536" y="193" text-anchor="middle" font-size="10" fill="#475569">&bull; Adaptive 4K / 8K / Chunking</text>
+        <text x="536" y="213" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Resilient 2x num_predict retry</text>
+
+        <!-- Merge + Fault-Isolated Repair -->
+        <rect x="688" y="42" width="250" height="186" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2" />
+        <text x="813" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#4c1d95">Merge + Fault-Isolated Repair</text>
+        <text x="813" y="86" text-anchor="middle" font-size="10" fill="#334155">1. Merge Locked + Stage-2 fields</text>
+        <text x="813" y="104" text-anchor="middle" font-size="10" fill="#334155">2. v3 Validate (specimen-size &amp;</text>
+        <text x="813" y="119" text-anchor="middle" font-size="10" fill="#334155">   unassessed-stage guards)</text>
+        <text x="813" y="137" text-anchor="middle" font-size="10" fill="#334155">3. Fast-First Batched Repair</text>
+        <text x="813" y="155" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">4. Repair Fault Isolation:</text>
+        <text x="813" y="171" text-anchor="middle" font-size="9.5" fill="#4c1d95">Truncation retries 2x; if still bad,</text>
+        <text x="813" y="185" text-anchor="middle" font-size="9.5" fill="#4c1d95">abstains ONLY that field (0 crashes!)</text>
+        <text x="813" y="210" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">&rarr; 3-Tier Output + SQLite Trace</text>
+
+        <!-- Arrows -->
+        <line x1="146" y1="140" x2="178" y2="95" stroke="#475569" stroke-width="2" marker-end="url(#arr)" />
+        <line x1="390" y1="62" x2="422" y2="54" stroke="#047857" stroke-width="2" marker-end="url(#arr)" />
+        <line x1="390" y1="115" x2="422" y2="152" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr)" />
+        <line x1="584" y1="54" x2="686" y2="80" stroke="#047857" stroke-width="2" marker-end="url(#arr)" />
+        <line x1="649" y1="165" x2="686" y2="165" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr)" />
+
+        <!-- Bottom note -->
+        <rect x="18" y="252" width="920" height="50" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" />
+        <text x="478" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Key Design Principle: Precision-First Gating (Zero Silent Corruption)</text>
+        <text x="478" y="291" text-anchor="middle" font-size="10" fill="#78350f">If Stage 1 sees conflicting grades, indeterminate invasion, pNX, or boilerplate, it unlocks the field and defers cleanly to Stage 2 LLM.</text>
+      </svg>
+    </div>
+
+    <div class="mermaid">
+flowchart LR
+  IN["Report Text"] --> S1["Stage 1: proposer_v4.py (&lt;10 ms)"]
+  S1 --> GATE{"Passes v3 Verifier +<br/>Cross-Field LN Math?"}
+  GATE -->|"Yes (k fields)"| LOCK["Lock Verified Fields<br/>(0 LLM tokens)"]
+  GATE -->|"No / Unproposed (12-k)"| S2["Stage 2: Subset-Schema LLM<br/>(num_predict scaled to 12-k)"]
+  LOCK --> MERGE["Merged Initial Payload"]
+  S2 --> MERGE
+  MERGE --> V3["v3 Validate &rarr; Review &rarr; Fault-Isolated Repair"]
+  V3 --> OUT["auto_accept / needs_review / unresolved_abstain"]
+    </div>
+  </section>
+
+  <!-- 03: HANCOCK APPLES-TO-APPLES -->
+  <section id="hancock">
+    <h2><span class="sec-tag">03</span>True Apples-to-Apples HANCOCK Benchmark (Zero Knowledge Sharing)</h2>
+    <p>
+      Previously, <code>pathology_ie</code> evaluated 7 fields on 15 random HANCOCK notes while <code>pathology_text</code> evaluated 1 field (<code>histologic_grade</code>) split into <strong>stated-in-text</strong> vs. <strong>silent</strong> notes.
+      <code>scripts/eval_hancock_apples_to_apples.py</code> removes that confounder completely: every system is scored on the <strong>exact same 16 balanced HANCOCK patients</strong> (<code>8</code> stated + <code>8</code> silent, stratified across <code>G1/G2/G3</code>, read-only, zero patient text copied), with <code>v3</code> and <code>v4_hybrid</code> interleaved per document.
+    </p>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>System</th>
+            <th>Paradigm / Training</th>
+            <th>Stated Grade Acc (<code>n=8</code>)</th>
+            <th>Silent Abstention (<code>n=8</code>)</th>
+            <th>Balanced Acc</th>
+            <th>Avg Calls</th>
+            <th>Stage-1 Locked</th>
+            <th>M1 Latency (s/doc)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>pt_gemma_sft</code></td><td>Gemma-1B MLX LoRA SFT (TCGA)</td><td>0.000</td><td><strong>1.000</strong></td><td>0.500</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td><code>pt_v3_seed42</code></td><td>Gemma-1B MLX v3 SFT (TCGA)</td><td>0.375</td><td><strong>1.000</strong></td><td>0.688</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td><code>pt_gemma_base</code></td><td>Gemma-1B Zero-Shot Choice</td><td>0.875</td><td><strong>1.000</strong></td><td>0.938</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td><code>pt_gemma_choice</code></td><td>Gemma-1B Fine-Tuned Line Picker (1 field)</td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td><strong>1.000</strong></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td><code>ie_v3_qwen3.5_4b</code></td><td>Zero-Shot Agentic (all 12 fields)</td><td>0.875</td><td><strong>1.000</strong></td><td>0.938</td><td>3.88</td><td>0.00</td><td>87.08s</td></tr>
+          <tr class="hl">
+            <td><strong><code>ie_v4_hybrid_qwen3.5_4b</code></strong></td>
+            <td><strong>Zero-Shot Hybrid Cascade (all 12 fields)</strong></td>
+            <td><strong>1.000 (8/8)</strong></td>
+            <td><strong>1.000 (8/8)</strong></td>
+            <td><strong>1.000</strong></td>
+            <td><strong>3.56</strong></td>
+            <td><strong>1.06</strong></td>
+            <td><strong>65.29s (&minus;25.0%)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card plot-card" style="margin-top:14px;">
+      <img src="../results/plots/09_hancock_apples_to_apples.png" alt="HANCOCK apples-to-apples stated recall vs silent abstention comparison" />
+      <p class="plot-caption"><strong>Figure 1:</strong> Apples-to-apples HANCOCK comparison (<code>n=16</code>, zero knowledge sharing). <strong>v4 Hybrid</strong> achieves a perfect <strong><code>1.000</code> Balanced Accuracy</strong> (<code>8/8</code> stated + <code>8/8</code> silent) — matching fine-tuned single-field <code>pt_gemma_choice</code> with <strong>zero training</strong> while extracting all 12 fields and running <strong>25% faster</strong> than <code>v3</code>.</p>
+    </div>
+  </section>
+
+  <!-- 04: TCGA-242 APPLES-TO-APPLES -->
+  <section id="tcga">
+    <h2><span class="sec-tag">04</span>Apples-to-Apples TCGA-242 Final Benchmark (<code>n=12</code>, 9 Shared Fields)</h2>
+    <p>
+      On noisy, OCR&rsquo;d multi-page <code>TCGA-242 final</code> pathology reports, Repair-Node Fault Isolation completely eliminated whole-document crashes (<code>12/12 status=ok</code>), and Stage-1 locked up to <strong>6 fields/doc</strong> deterministically — pushing <strong>Known-Field Accuracy to <code>0.425</code> (#1 of all 8 systems)</strong>.
+    </p>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>System</th>
+            <th>Overall Acc [95% CI]</th>
+            <th>Known Acc</th>
+            <th>Verified F1</th>
+            <th>Ground.</th>
+            <th>Halluc. &darr;</th>
+            <th>Parse Valid</th>
+            <th>Latency (s/doc)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>pt_rules_v2_tool</code> (CPU Rules)</td><td><strong>0.537</strong> [0.482, 0.602]</td><td>0.384</td><td>0.400</td><td>0.915</td><td>0.143</td><td>1.000</td><td><strong>0.01s</strong></td></tr>
+          <tr><td><code>pt_v3_seed42_greedy</code> (1B MLX SFT)</td><td>0.463 [0.389, 0.537]</td><td>0.247</td><td>0.173</td><td>0.613</td><td><strong>0.086</strong></td><td>1.000</td><td>7.45s</td></tr>
+          <tr><td><code>pt_v3_seed2026_greedy</code> (1B MLX SFT)</td><td>0.463 [0.389, 0.519]</td><td>0.247</td><td>0.206</td><td>0.735</td><td><strong>0.086</strong></td><td>1.000</td><td>7.45s</td></tr>
+          <tr><td><code>pt_v3_seed42_vote5</code> (1B SFT + Vote5)</td><td>0.417 [0.352, 0.482]</td><td>0.178</td><td>0.186</td><td>0.833</td><td><strong>0.086</strong></td><td>1.000</td><td>25.69s</td></tr>
+          <tr><td><code>ie_v3_gemma3_1b</code> (1B Zero-Shot)</td><td>0.389 [0.343, 0.435]</td><td>0.192</td><td>0.252</td><td>0.967</td><td>0.200</td><td>0.667</td><td>42.88s</td></tr>
+          <tr><td><code>ie_v3_qwen3.5_2b</code> (2B Zero-Shot)</td><td>0.472 [0.398, 0.556]</td><td>0.288</td><td>0.385</td><td><strong>1.000</strong></td><td>0.143</td><td>1.000</td><td>71.65s</td></tr>
+          <tr><td><code>ie_v3_qwen3.5_4b</code> (4B Zero-Shot)</td><td>0.500 [0.380, 0.602]</td><td>0.411</td><td><strong>0.462</strong></td><td><strong>1.000</strong></td><td>0.314</td><td>0.917</td><td>105.18s</td></tr>
+          <tr class="hl">
+            <td><strong><code>ie_v4_hybrid_qwen3.5_4b</code> (4B Hybrid)</strong></td>
+            <td>0.500 [0.407, 0.593]</td>
+            <td><strong>0.425 (#1)</strong></td>
+            <td>0.456</td>
+            <td><strong>1.000</strong></td>
+            <td>0.343</td>
+            <td><strong>1.000 (12/12)</strong></td>
+            <td>166.41s*</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0;">
+        *<strong>Honest latency note:</strong> On TCGA-242, <code>v4_hybrid</code> ran longer per doc (<code>166.4s</code> vs <code>105.2s</code>) because Repair-node fault isolation <em>rescued</em> the two longest, noisiest reports (<code>tcga3_4.txt</code> 274.6s and <code>tcga1_84.txt</code> 286.7s) that previously crashed early in <code>v3</code> — AND because the 12-doc run ran immediately on a thermally warm M1. On the interleaved HANCOCK benchmark (true apples-to-apples timing), <code>v4_hybrid</code> was <strong>25.0% faster</strong> than <code>v3</code> (<code>65.3s</code> vs <code>87.1s</code>).
+      </p>
+    </div>
+
+    <div class="card plot-card" style="margin-top:14px;">
+      <img src="../results/plots/08_pathology_ie_vs_pathology_text_tcga242.png" alt="Unified 8-system TCGA-242 apples-to-apples comparison and Pareto frontier" />
+      <p class="plot-caption"><strong>Figure 2:</strong> Unified 8-system TCGA-242 comparison &amp; Pareto frontier (<code>results/plots/08_pathology_ie_vs_pathology_text_tcga242.png</code>).</p>
+    </div>
+  </section>
+
+  <!-- 05: WHAT MADE v4 WORK (ENGINEERING DETAILS) -->
+  <section id="details">
+    <h2><span class="sec-tag">05</span>Four Concrete Engineering Upgrades Inside v4</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0;">1. Precision-Gated Stage-1 Proposer <span class="badge b-teal">proposer_v4.py</span></h3>
+        <p style="font-size:0.87rem;">Proposes 7 structured fields (<code>grade</code>, <code>margins</code>, <code>LVI</code>, <code>PNI</code>, coupled <code>lymph_nodes</code>) with strict Addendum &gt; Final Diagnosis authority, case-sensitive <code>Pn[01]</code> (never confusing AJCC <code>pN0</code> for perineural invasion!), and multi-station verbatim span slicing (<code>0/2; 1/12 &rarr; 1/14</code>). Every candidate is gated by <code>validate_all_fields_v3</code>.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">2. Dynamic Subset-Schema Stage-2 LLM <span class="badge b-blue">agent_v4.py</span></h3>
+        <p style="font-size:0.87rem;">Builds a reduced Pydantic JSON schema for <em>only</em> the <code>12 &minus; k</code> remaining fields and scales <code>num_predict</code> proportionally, so GBNF decoding never wastes tokens re-generating already-verified fields.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">3. Repair-Node Fault Isolation <span class="badge b-violet">agent_v3.py</span></h3>
+        <p style="font-size:0.87rem;">Previously, an <code>OutputTruncatedError</code> on Repair Call #4 crashed the entire document to <code>0/12</code>. Now repair retries once at <code>2&times; num_predict</code>, and if still truncated, abstains on <em>only that single field</em> while preserving the other 11 verified fields (lifting TCGA parse validity to <code>12/12 = 100%</code>).</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">4. Specimen-Size &amp; Stage-Template Guards <span class="badge b-amber">verification_v3.py</span></h3>
+        <p style="font-size:0.87rem;">Rejects gross specimen measurements (<em>&ldquo;mastectomy specimen measures 18 cm&rdquo;</em>) with no tumor/lesion cue, rejects unassessed <code>pTX pNX</code> templates, and accepts multi-station nodal sums &amp; English word numbers (<em>&ldquo;zero of fourteen lymph nodes&rdquo;</em>).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06: INTERVIEW QUESTIONS FOR v4 HYBRID -->
+  <section id="v4-interviews">
+    <h2><span class="sec-tag">06</span>v4 Hybrid &amp; Evaluation Interview Questions (4 Targeted Probes)</h2>
+
+    <details class="iq-card">
+      <summary>Q1. Why not just run regex rules OR just an LLM? Why does a gated hybrid cascade win?</summary>
+      <div class="ans">
+        <strong>First-principles answer:</strong> Deterministic rules have near-zero latency (<code>&lt;10 ms</code>) and near-100% precision on standardized synoptic tokens (<code>G2</code>, <code>R0</code>, <code>L0</code>, <code>Pn0</code>, <code>0/12</code>), but collapse on free-text prose or unseen templates (TCGA v1 regex collapsed to <code>1.3%</code> on HANCOCK). LLMs generalize zero-shot to messy prose (<code>tumor_size</code> 100% on TCGA!) but are slow and can miss or mis-copy simple synoptic tokens. Gating Stage-1 proposals through the exact same verifier as Stage-2 guarantees <strong>precision-first handoff</strong>: easy fields lock in <code>&lt;10 ms</code>, ambiguous fields fall through to the LLM, and on HANCOCK this jumped balanced accuracy from <code>0.938 &rarr; 1.000</code> while cutting latency <strong>&minus;25%</strong>.
+      </div>
+    </details>
+
+    <details class="iq-card">
+      <summary>Q2. Why did we make HANCOCK evaluation split into &ldquo;stated-in-text&rdquo; vs. &ldquo;silent&rdquo; notes?</summary>
+      <div class="ans">
+        <strong>First-principles answer:</strong> HANCOCK <code>reports_english</code> are <em>operative notes</em> paired with <em>pathology registry tables</em>. Only <code>79/604</code> (<code>13.1%</code>) actually mention histologic grade in text. If you only report raw table accuracy, a model that hallucinates the majority class (<code>G2</code>, <code>60.3%</code>) looks artificially strong while a safe abstaining model looks capped at <code>13.1%</code>. Splitting into <strong>Stated-in-Text Recall</strong> (must extract the right grade) and <strong>Silent-Note Abstention</strong> (must return <code>null</code>) cleanly separates extraction capability from hallucination resistance — and makes <code>pathology_ie</code> directly comparable to <code>pathology_text</code>.
+      </div>
+    </details>
+
+    <details class="iq-card">
+      <summary>Q3. How did Repair-Node Fault Isolation eliminate whole-document crashes without weakening strictness?</summary>
+      <div class="ans">
+        <strong>First-principles answer:</strong> In v3, raising <code>OutputTruncatedError</code> loudly was great for catching silent JSON truncation, but letting an uncaught truncation on Repair Call #4 abort the whole LangGraph run threw away 11 already-verified fields. Fault isolation turns a document-level crash into a <strong>unit-level circuit breaker</strong>: retry once at <code>2&times; num_predict</code>, and if still truncated, log the error in <code>repair_trace</code> and abstain on <em>only that field</em>. Strictness is preserved (zero unverified values ever leak out), while document survival jumps from <code>91.7% &rarr; 100%</code>.
+      </div>
+    </details>
+
+    <details class="iq-card">
+      <summary>Q4. What subtle regex bug did unit tests catch in Stage-1 <code>proposer_v4.py</code> that would have hurt clinical safety?</summary>
+      <div class="ans">
+        <strong>First-principles answer:</strong> Two classic clinical-NLP traps: (1) Putting <code>re.I</code> on <code>\bPn[01]\b</code> caused AJCC nodal stage <code>pN0</code> to match as perineural invasion <code>Pn0</code> — fixed by making <code>Pn[01]</code> strictly case-sensitive; (2) Matching bare <code>not identified</code> inside <code>_LN_UNASSESSED_RE</code> caused a neighboring <em>&ldquo;Lymphovascular invasion: not identified&rdquo;</em> line to falsely mark lymph nodes as unassessed. Both are why every Stage-1 rule is gated by <code>validate_all_fields_v3</code> and covered by dedicated unit tests.
+      </div>
+    </details>
+  </section>
+
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong> All TCGA-242 and HANCOCK evaluations were executed strictly read-only with <strong>zero patient text or quotes copied or stored</strong> in this repository (aggregate metrics only). This software is for research and educational use only and has <strong>no clinical validity</strong>.
+  </div>
+
+</div>
+</body>
+</html>

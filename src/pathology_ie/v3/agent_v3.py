@@ -36,7 +36,13 @@ from ..agent import (
 from ..chunking import chunk_document_by_sections, merge_chunk_results
 from ..config import AppConfig
 from ..ingestion import IngestedDocument, ingest_text
-from ..ollama_client import LLMCallResult, LLMClientProtocol, RuntimeMetadata, estimate_prompt_tokens
+from ..ollama_client import (
+    LLMCallResult,
+    LLMClientProtocol,
+    OutputTruncatedError,
+    RuntimeMetadata,
+    estimate_prompt_tokens,
+)
 from ..review import check_cross_field_rules
 from ..safety import redact_pii, scan_input_safety
 from ..tracing import LocalTraceRecorder, SQLiteTraceStore, hash_prompt
@@ -327,15 +333,28 @@ def build_v3_graph(
 
         messages = build_extraction_messages_v3(doc.normalized_text)
         schema = get_ollama_json_schema(PathologyExtraction)
-        call_res = _invoke_client(
-            client,
-            model_tag=model_tag,
-            messages=messages,
-            response_schema=schema,
-            expected_output_tokens=config.ollama.inference.expected_output_tokens_extraction,
-            num_ctx_override=num_ctx_used,
-            num_predict=v3_opts.num_predict_extraction,
-        )
+        try:
+            call_res = _invoke_client(
+                client,
+                model_tag=model_tag,
+                messages=messages,
+                response_schema=schema,
+                expected_output_tokens=config.ollama.inference.expected_output_tokens_extraction,
+                num_ctx_override=num_ctx_used,
+                num_predict=v3_opts.num_predict_extraction,
+            )
+        except OutputTruncatedError:
+            # Resilient 1-time retry with expanded num_predict cap for noisy/long OCR reports
+            expanded_predict = min(max(v3_opts.num_predict_extraction * 2, 1024), 1536)
+            call_res = _invoke_client(
+                client,
+                model_tag=model_tag,
+                messages=messages,
+                response_schema=schema,
+                expected_output_tokens=expanded_predict,
+                num_ctx_override=num_ctx_used,
+                num_predict=expanded_predict,
+            )
         if tracer is not None:
             tracer.record_llm_span(
                 "ollama.generate.extract",
@@ -657,15 +676,59 @@ def build_v3_graph(
                 if len(unit.fields) > 1
                 else v3_opts.num_predict_repair_single
             )
-            call_res = _invoke_client(
-                client,
-                model_tag=model_tag,
-                messages=messages,
-                response_schema=subset_schema,
-                expected_output_tokens=config.ollama.inference.expected_output_tokens_repair,
-                num_ctx_override=num_ctx_used,
-                num_predict=predict_cap,
-            )
+            trunc_error_msg: str | None = None
+            try:
+                call_res = _invoke_client(
+                    client,
+                    model_tag=model_tag,
+                    messages=messages,
+                    response_schema=subset_schema,
+                    expected_output_tokens=config.ollama.inference.expected_output_tokens_repair,
+                    num_ctx_override=num_ctx_used,
+                    num_predict=predict_cap,
+                )
+            except OutputTruncatedError as exc:
+                # Resilient 1-time repair retry with 2x num_predict; if still truncated, isolate
+                # failure to ONLY this repair unit rather than destroying the entire document!
+                expanded_repair_cap = min(max(predict_cap * 2, 512), 1024)
+                try:
+                    call_res = _invoke_client(
+                        client,
+                        model_tag=model_tag,
+                        messages=messages,
+                        response_schema=subset_schema,
+                        expected_output_tokens=expanded_repair_cap,
+                        num_ctx_override=num_ctx_used,
+                        num_predict=expanded_repair_cap,
+                    )
+                except OutputTruncatedError as exc2:
+                    trunc_error_msg = str(exc2) or str(exc)
+                    call_res = None
+
+            if call_res is None:
+                parsed_update = {f: empty_field_dict(f) for f in unit.fields}
+                for f in unit.fields:
+                    current_fields[f] = empty_field_dict(f)
+                trace.append(
+                    RepairTraceEntry(
+                        attempt=attempt_num,
+                        fields=list(unit.fields),
+                        is_coupled=unit.is_coupled,
+                        strategy=strategy,
+                        failed_rules=list(unit.failed_rules),
+                        passages_used=passages_used,
+                        prompt_messages=messages,
+                        raw_response="",
+                        parsed_update=parsed_update,
+                        parse_error=f"repair_output_truncated: {trunc_error_msg}",
+                        latency_ms=0.0,
+                        prompt_eval_count=0,
+                        eval_count=0,
+                    )
+                )
+                new_indices.append(len(trace) - 1)
+                continue
+
             if tracer is not None:
                 tracer.record_llm_span(
                     f"ollama.generate.repair.att{attempt_num}",

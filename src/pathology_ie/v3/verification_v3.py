@@ -51,13 +51,117 @@ EXPLICIT_G_NUM_RE = re.compile(
 TNM_ATOM_RE = re.compile(r"(?:[yr]?p)?(t[0-4x][a-d]?|n[0-3x][a-c]?|m[01x][a-c]?)", re.I)
 STAGE_ROMAN_RE = re.compile(r"\bstage\s*(0|i{1,3}[a-c]?|iv[a-c]?)\b", re.I)
 
+# Upgrade 2: Multi-station & English word-number lymph node verification
+_WORD_TO_INT: dict[str, int] = {
+    "zero": 0, "no": 0, "none": 0,
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+    "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+    "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
+    "thirty": 30, "forty": 40, "fifty": 50,
+}
+_MULTI_STATION_RATIO_RE = re.compile(r"\b(\d{1,3})\s*(?:/|of)\s*(\d{1,3})\b", re.I)
+_WORD_OF_NUM_RE = re.compile(
+    r"\b(" + "|".join(_WORD_TO_INT.keys()) + r")\s+(?:of\s+)?(\d{1,3}|" + "|".join(_WORD_TO_INT.keys()) + r")\s+"
+    r"(?:(?:regional|axillary|pelvic|sentinel|cervical|pericolic|mesenteric|paratracheal|hilar)\s+)*lymph\s+nodes?\b",
+    re.I,
+)
+_NEG_NODES_OF_N_RE = re.compile(
+    r"\b(?:no\s+(?:metastatic|tumor|carcinoma|evidence)|negative\s+for\s+metastat\w+|benign)\b.{0,50}?\b(\d{1,3}|"
+    + "|".join(_WORD_TO_INT.keys())
+    + r")\s+(?:(?:regional|axillary|pelvic|sentinel|cervical)\s+)*lymph\s+nodes?\b",
+    re.I,
+)
+
+# Upgrade 3: Gross specimen dimension vs. tumor size guard
+_SPECIMEN_ONLY_RE = re.compile(
+    r"\b(?:specimen|mastectomy|lumpectomy|lobectomy|pneumonectomy|colectomy|nephrectomy|"
+    r"hysterectomy|prostatectomy|resection|excision|biopsy|segment|uterus|kidney|colon|lung|"
+    r"breast|thyroid|ovary|tissue\s+fragment)\b",
+    re.I,
+)
+_TUMOR_SIZE_CUE_RE = re.compile(
+    r"\b(?:tumor|tumour|mass|lesion|nodule|carcinoma|neoplasm|invasive|in\s+situ|focus|foci|"
+    r"cancer|melanoma|sarcoma|glioma|greatest\s+dimension|size\s+of\s+tumor|tumor\s+size)\b",
+    re.I,
+)
+
+# Upgrade 4: Extended surgical-pathology negative phrasing & unassessed/template stage guard
+_SURGICAL_NEG_RE = re.compile(
+    r"\b(?:free\s+of|uninvolved|does\s+not\s+involve|without\s+involvement|"
+    r"no\s+(?:evidence\s+of|tumor\s+at|carcinoma\s+at|residual)|not\s+identified|negative\s+for)\b",
+    re.I,
+)
+_SURGICAL_POS_RE = re.compile(
+    r"\b(?:involved\s+by|positive\s+for|present\s+at|carcinoma\s+at\s+(?:the\s+)?(?:inked|resection|surgical)|"
+    r"R[12]|L1|V1|Pn1)\b",
+    re.I,
+)
+_UNASSESSED_STAGE_RE = re.compile(
+    r"\b(?:not\s+applicable|cannot\s+be\s+(?:assessed|determined)|pTX\s*pNX|stage\s*:\s*$)\b",
+    re.I,
+)
+
+
+def _word_or_int(tok: str) -> int | None:
+    t = tok.strip().lower()
+    if t.isdigit():
+        return int(t)
+    return _WORD_TO_INT.get(t)
+
+
+def _check_multistation_or_word_nodes(field_name: str, value: Any, evidence: str) -> bool:
+    """Verify lymph node counts from multi-station sums (0/2 + 1/12 -> 1, 14) or word numbers."""
+    if not isinstance(value, int) or not evidence:
+        return False
+    # 1. Multi-station ratio sums (e.g. "0/2 sentinel; 1/12 axillary" -> pos=1, exam=14)
+    ratios = [(int(m.group(1)), int(m.group(2))) for m in _MULTI_STATION_RATIO_RE.finditer(evidence)]
+    if len(ratios) >= 2:
+        if field_name == "positive_lymph_nodes" and value == sum(a for a, _ in ratios):
+            return True
+        if field_name == "examined_lymph_nodes" and value == sum(b for _, b in ratios):
+            return True
+    # 2. English word-number ratios ("zero of fourteen lymph nodes")
+    for m in _WORD_OF_NUM_RE.finditer(evidence):
+        a = _word_or_int(m.group(1))
+        b = _word_or_int(m.group(2))
+        if a is not None and b is not None and a <= b:
+            if field_name == "positive_lymph_nodes" and value == a:
+                return True
+            if field_name == "examined_lymph_nodes" and value == b:
+                return True
+    # 3. Negative narrative ("no metastatic carcinoma in fourteen lymph nodes")
+    for m in _NEG_NODES_OF_N_RE.finditer(evidence):
+        b = _word_or_int(m.group(1))
+        if b is not None and b > 0:
+            if field_name == "positive_lymph_nodes" and value == 0:
+                return True
+            if field_name == "examined_lymph_nodes" and value == b:
+                return True
+    return False
+
+
+def _is_specimen_only_size_evidence(evidence: str) -> bool:
+    """Return True if tumor_size evidence describes gross specimen size with no tumor/lesion cue."""
+    if not evidence:
+        return False
+    return bool(_SPECIMEN_ONLY_RE.search(evidence)) and not bool(_TUMOR_SIZE_CUE_RE.search(evidence))
+
 
 def _check_nodal_tnm_polarity(value: str | None, evidence: str) -> bool:
-    """Return True if evidence contains unambiguous AJCC pN0 / pN1-3 matching lymph_node_status."""
+    """Return True if evidence contains unambiguous AJCC pN0/pN1-3 or explicit A/B nodal ratio."""
     if not value or not evidence:
         return False
     if UNASSESSED_NODES_RE.search(evidence) or PNX_CODE_RE.search(evidence):
         return False
+    ratios = [(int(m.group(1)), int(m.group(2))) for m in _MULTI_STATION_RATIO_RE.finditer(evidence)]
+    valid_ratios = [(a, b) for a, b in ratios if b > 0 and a <= b]
+    if valid_ratios:
+        pos_sum = sum(a for a, _ in valid_ratios)
+        if value == "positive" and pos_sum > 0:
+            return True
+        if value == "negative" and pos_sum == 0:
+            return True
     if value == "negative":
         return bool(PN0_CODE_RE.search(evidence)) and not bool(PN_POS_CODE_RE.search(evidence))
     if value == "positive":
@@ -143,6 +247,77 @@ def _apply_v3_single_checks(
         and res.issues
         and all(i.code == "stage_mismatch" for i in res.issues)
         and _check_compact_tnm_stage_match(res.value, res.evidence or "")
+    ):
+        res.issues = []
+        res.verified = True
+        return res
+
+    # 3b. Unassessed / template-only stage guard (prevents absent-gold hallucinations)
+    if (
+        field_name == "pathologic_stage"
+        and res.value is not None
+        and res.evidence
+        and _UNASSESSED_STAGE_RE.search(res.evidence)
+    ):
+        res.verified = False
+        res.issues = [
+            ValidationIssue(
+                field="pathologic_stage",
+                code="stage_unassessed_or_template",
+                message="Evidence indicates pathologic stage is unassessed/not applicable; return null.",
+                source="support",
+            )
+        ]
+        return res
+
+    # 3c. Gross specimen-dimension guard for tumor_size
+    if (
+        field_name == "tumor_size"
+        and res.value is not None
+        and res.evidence
+        and _is_specimen_only_size_evidence(res.evidence)
+    ):
+        res.verified = False
+        res.issues = [
+            ValidationIssue(
+                field="tumor_size",
+                code="specimen_size_not_tumor_size",
+                message=(
+                    "Evidence appears to describe gross specimen dimensions rather than the tumor/mass/lesion size; "
+                    "extract the tumor dimension or return null if unstated."
+                ),
+                source="support",
+            )
+        ]
+        return res
+
+    # 3d. Multi-station sums & English word-number verification for lymph node counts
+    if (
+        field_name in {"positive_lymph_nodes", "examined_lymph_nodes"}
+        and res.match_status == "exact"
+        and not res.verified
+        and res.issues
+        and all(
+            i.code in {"number_unit_mismatch", "count_mismatch", "node_ratio_mismatch", "value_not_in_evidence"}
+            for i in res.issues
+        )
+        and _check_multistation_or_word_nodes(field_name, res.value, res.evidence or "")
+    ):
+        res.issues = []
+        res.verified = True
+        return res
+
+    # 3e. Extended surgical-pathology negative phrasing for margins/LVI/PNI
+    if (
+        field_name in {"margin_status", "lymphovascular_invasion", "perineural_invasion"}
+        and res.match_status == "exact"
+        and not res.verified
+        and res.value in {"negative", "absent"}
+        and res.evidence
+        and res.issues
+        and all(i.code == "negation_mismatch" for i in res.issues)
+        and _SURGICAL_NEG_RE.search(res.evidence)
+        and not _SURGICAL_POS_RE.search(res.evidence)
     ):
         res.issues = []
         res.verified = True

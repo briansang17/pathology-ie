@@ -1116,6 +1116,36 @@ flowchart LR
             </ul>
           </div>
         </div>
+
+        <h3>Direct Apples-to-Apples Benchmark on <code>TCGA-242 final</code> (<code>n=12</code>, 9 Shared Fields, Interleaved)</h3>
+        <p style="font-size:0.9rem;color:var(--muted);">
+          To eliminate dataset, schema, and thermal confounders, <code>scripts/eval_tcga_comparison.py</code> evaluates both repos on the <strong>exact same 12 stratified <code>TCGA-242 final</code> OCR reports</strong>, the <strong>exact 9 shared fields</strong>, and one neutral canonicalizer (including exact iso-backbone <code>gemma3:1b</code> zero-shot vs. MLX LoRA SFT).
+        </p>
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>System</th><th>Paradigm</th><th>Overall Acc [95% CI]</th><th>Known Acc</th><th>Verified F1</th><th>Ground.</th><th>Halluc. &darr;</th><th>s/doc</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>pt_rules_v2_tool</code></td><td>TCGA Rules (CPU)</td><td><strong>0.537</strong> [0.482, 0.602]</td><td>0.384</td><td>0.400</td><td>0.915</td><td>0.143</td><td><strong>0.01s</strong></td></tr>
+              <tr><td><code>pt_v3_seed42_greedy</code></td><td>Gemma-1B MLX SFT</td><td>0.463 [0.389, 0.537]</td><td>0.247</td><td>0.173</td><td>0.613</td><td><strong>0.086</strong></td><td>7.45s</td></tr>
+              <tr><td><code>pt_v3_seed2026_greedy</code></td><td>Gemma-1B MLX SFT</td><td>0.463 [0.389, 0.519]</td><td>0.247</td><td>0.206</td><td>0.735</td><td><strong>0.086</strong></td><td>7.45s</td></tr>
+              <tr><td><code>pt_v3_seed42_vote5</code></td><td>Gemma-1B SFT + Vote5</td><td>0.417 [0.352, 0.482]</td><td>0.178</td><td>0.186</td><td>0.833</td><td><strong>0.086</strong></td><td>25.69s</td></tr>
+              <tr><td><code>ie_v3_gemma3_1b</code></td><td>1B Zero-Shot Agentic</td><td>0.389 [0.343, 0.435]</td><td>0.192</td><td>0.252</td><td>0.967</td><td>0.200</td><td>42.88s</td></tr>
+              <tr><td><code>ie_v3_qwen3.5_2b</code></td><td>2B Zero-Shot Agentic</td><td>0.472 [0.398, 0.556]</td><td>0.288</td><td>0.385</td><td><strong>1.000</strong></td><td>0.143</td><td>71.65s</td></tr>
+              <tr class="highlight"><td><strong><code>ie_v3_qwen3.5_4b</code></strong></td><td><strong>4B Zero-Shot Agentic</strong></td><td>0.500 [0.380, 0.602]</td><td>0.411</td><td><strong>0.462</strong></td><td><strong>1.000</strong></td><td>0.314</td><td>105.18s</td></tr>
+              <tr class="highlight"><td><strong><code>ie_v4_hybrid_qwen3.5_4b</code></strong></td><td><strong>4B Hybrid Cascade (v4)</strong></td><td>0.500 [0.407, 0.593]</td><td><strong>0.425 (#1)</strong></td><td>0.456</td><td><strong>1.000</strong></td><td>0.343</td><td>166.41s (12/12 ok)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout info">
+          <strong>NEW — v4 Hybrid Cascade &amp; True Apples-to-Apples HANCOCK (<code>n=16</code>: 8 stated + 8 silent):</strong>
+          On the exact same balanced HANCOCK patient IDs as <code>pathology_text</code> (zero knowledge sharing), <strong><code>ie_v4_hybrid_qwen3.5_4b</code></strong> achieved <strong><code>1.000</code> Stated-Grade Acc (8/8)</strong>, <strong><code>1.000</code> Silent Abstention (8/8)</strong>, and <strong><code>1.000</code> Balanced Accuracy</strong> — matching fine-tuned <code>pt_gemma_choice</code> with <strong>zero training</strong> while running <strong>25% faster</strong> than <code>v3</code> (<code>65.29s</code> vs <code>87.08s</code>). See the full <a href="agentic_workflow_v4_guide.html">v4 Hybrid Cascade &amp; Apples-to-Apples Guide</a>.
+        </div>
+        <div class="card plot-card">
+          <img src="../results/plots/08_pathology_ie_vs_pathology_text_tcga242.png" alt="Apples-to-apples TCGA-242 head-to-head and Pareto frontier comparison" />
+          <p class="plot-caption"><strong>Figure 6:</strong> Apples-to-apples <code>TCGA-242 final</code> benchmark &amp; Pareto frontier (<code>scripts/eval_tcga_comparison.py</code>). Zero-shot <code>ie_v3_qwen3.5_4b</code> leads Known-Field Accuracy (<code>0.411</code>) and Verified F1 (<code>0.462</code>), while <code>pt_rules_v2_tool</code> dominates ultra-low-latency CPU triage (<code>0.01s/doc</code>).</p>
+        </div>
       </section>
 
       <!-- SECTION 09: LOCAL LLMOPS, UI & SAFETY -->

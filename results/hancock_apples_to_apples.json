@@ -1,0 +1,87 @@
+{
+  "benchmark": "HANCOCK zero-shot apples-to-apples (histologic_grade, stated vs silent, zero knowledge sharing)",
+  "n_docs": 16,
+  "n_stated": 8,
+  "n_silent": 8,
+  "seed": 42,
+  "summaries": [
+    {
+      "system": "pt_gemma_base",
+      "n_docs": 16,
+      "n_stated": 8,
+      "n_silent": 8,
+      "stated_grade_acc": 0.875,
+      "silent_abstention_acc": 1.0,
+      "balanced_accuracy": 0.9375,
+      "overall_accuracy": 0.9375,
+      "latency_s_per_doc": null,
+      "avg_llm_calls": null,
+      "avg_stage1_locked": null
+    },
+    {
+      "system": "pt_gemma_sft",
+      "n_docs": 16,
+      "n_stated": 8,
+      "n_silent": 8,
+      "stated_grade_acc": 0.0,
+      "silent_abstention_acc": 1.0,
+      "balanced_accuracy": 0.5,
+      "overall_accuracy": 0.5,
+      "latency_s_per_doc": null,
+      "avg_llm_calls": null,
+      "avg_stage1_locked": null
+    },
+    {
+      "system": "pt_gemma_choice",
+      "n_docs": 16,
+      "n_stated": 8,
+      "n_silent": 8,
+      "stated_grade_acc": 1.0,
+      "silent_abstention_acc": 1.0,
+      "balanced_accuracy": 1.0,
+      "overall_accuracy": 1.0,
+      "latency_s_per_doc": null,
+      "avg_llm_calls": null,
+      "avg_stage1_locked": null
+    },
+    {
+      "system": "pt_v3_seed42",
+      "n_docs": 16,
+      "n_stated": 8,
+      "n_silent": 8,
+      "stated_grade_acc": 0.375,
+      "silent_abstention_acc": 1.0,
+      "balanced_accuracy": 0.6875,
+      "overall_accuracy": 0.6875,
+      "latency_s_per_doc": null,
+      "avg_llm_calls": null,
+      "avg_stage1_locked": null
+    },
+    {
+      "system": "ie_v3_qwen3.5_4b",
+      "n_docs": 16,
+      "n_stated": 8,
+      "n_silent": 8,
+      "stated_grade_acc": 0.875,
+      "silent_abstention_acc": 1.0,
+      "balanced_accuracy": 0.9375,
+      "overall_accuracy": 0.9375,
+      "latency_s_per_doc": 87.08,
+      "avg_llm_calls": 3.88,
+      "avg_stage1_locked": null
+    },
+    {
+      "system": "ie_v4_hybrid_qwen3.5_4b",
+      "n_docs": 16,
+      "n_stated": 8,
+      "n_silent": 8,
+      "stated_grade_acc": 1.0,
+      "silent_abstention_acc": 1.0,
+      "balanced_accuracy": 1.0,
+      "overall_accuracy": 1.0,
+      "latency_s_per_doc": 65.29,
+      "avg_llm_calls": 3.56,
+      "avg_stage1_locked": 1.06
+    }
+  ]
+}
