@@ -3,11 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Local Agentic Pathology IE — First-Principles Teaching Guide &amp; Interview Handbook (v0.3.0)</title>
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose' });
-  </script>
+  <title>Local Agentic Pathology IE — First-Principles Teaching Guide &amp; Interview Handbook (v0.3.0 &rarr; v4 Hybrid)</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -263,7 +259,7 @@
           <span class="hero-badge">Apple Silicon M1 (16 GB)</span>
           <span class="hero-badge">Ollama 0.30.7 · Local Only</span>
           <span class="hero-badge">LangGraph 1.3.6 + Pydantic v2</span>
-          <span class="hero-badge">18 Inline SVGs + 7 Mermaid Diagrams</span>
+          <span class="hero-badge">24 Native Vector SVG Flowcharts &amp; Diagrams (100% Offline)</span>
           <span class="hero-badge">79/79 Unit Tests Passing</span>
           <span class="hero-badge">v4 HANCOCK: 100% Bal. Acc</span>
           <span class="hero-badge">100/100 GT Validated</span>
@@ -296,8 +292,8 @@
         </div>
         <div class="kpi">
           <div class="k-label">HANCOCK Zero-Shot</div>
-          <div class="k-val">17.14%</div>
-          <div class="k-sub">2.25&times; v1 (<code>p = 0.00195</code>, 10&uarr; / 0&darr;) &middot; 15/15 fit</div>
+          <div class="k-val">1.000</div>
+          <div class="k-sub"><strong>v4 Hybrid Bal. Acc</strong> (8/8 + 8/8, &minus;25% lat) &middot; <code>17.14%</code> k=5 7-field</div>
         </div>
         <div class="kpi">
           <div class="k-label">Tests &amp; GT Integrity</div>
@@ -338,11 +334,50 @@
         </div>
 
         <h3>Big-Picture Overview (Goal &rarr; Engine &rarr; Verified Output)</h3>
-        <div class="mermaid">
-flowchart LR
-    RAW["Unstructured Pathology Report<br/>(Synoptic / Narrative / OCR PDF / German Note)"] --> PRE["1. Local Ingestion &amp; Safety<br/>Lossless norm_to_raw offsets<br/>+ Prompt-Injection Scan + XML Tags"]
-    PRE --> ENG["2. Hybrid Cascade Engine (16 GB M1)<br/>Stage 1: &lt;10 ms Deterministic Proposer<br/>Stage 2: Selective Local LLM (GBNF JSON)<br/>Node B/C: Python Proof-Checker<br/>Node D: De-Anchored Fault-Isolated Repair"]
-    ENG --> OUT["3. Auditable Clinical Output<br/>12 Typed JSON Fields (100% Grounded)<br/>+ Exact UI Character Highlights<br/>+ 3-Tier Human Review Queue<br/>+ Local SQLite Trace Store"]
+        <div class="svg-wrap">
+          <svg viewBox="0 0 960 156" width="100%" style="max-width:940px;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Big Picture Goal to Engine to Verified Output Flowchart">
+            <defs>
+              <marker id="arr-bp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="960" height="156" rx="12" fill="#f8fafc"/>
+            <rect x="14" y="24" width="196" height="108" rx="10" fill="#fff" stroke="#64748b" stroke-width="2"/>
+            <text x="112" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Unstructured Report</text>
+            <text x="112" y="68" text-anchor="middle" font-size="10" fill="#475569">Synoptic / Narrative</text>
+            <text x="112" y="84" text-anchor="middle" font-size="10" fill="#475569">OCR TCGA-242 PDFs</text>
+            <text x="112" y="100" text-anchor="middle" font-size="10" fill="#475569">German HANCOCK Notes</text>
+            <text x="112" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">Free Text Input</text>
+
+            <line x1="210" y1="78" x2="236" y2="78" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-bp)"/>
+
+            <rect x="242" y="24" width="206" height="108" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="345" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">1. Ingestion &amp; Safety</text>
+            <text x="345" y="67" text-anchor="middle" font-size="10" fill="#334155">Lossless norm_to_raw</text>
+            <text x="345" y="83" text-anchor="middle" font-size="10" fill="#334155">character offset map</text>
+            <text x="345" y="99" text-anchor="middle" font-size="10" fill="#1d4ed8">+ Prompt-Injection Scan</text>
+            <text x="345" y="115" text-anchor="middle" font-size="10" fill="#1d4ed8">+ XML Data Delimiters</text>
+
+            <line x1="448" y1="78" x2="474" y2="78" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-bp)"/>
+
+            <rect x="480" y="16" width="234" height="124" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+            <text x="597" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">2. Hybrid Cascade (16 GB M1)</text>
+            <text x="597" y="57" text-anchor="middle" font-size="10" fill="#0f766e">Stage 1: &lt;10 ms Proposer</text>
+            <text x="597" y="73" text-anchor="middle" font-size="10" fill="#334155">Stage 2: Local LLM (GBNF JSON)</text>
+            <text x="597" y="89" text-anchor="middle" font-size="10" fill="#334155">Node B/C: Python Proof-Checker</text>
+            <text x="597" y="105" text-anchor="middle" font-size="10" fill="#6d28d9">Node D: De-Anchored Repair</text>
+            <text x="597" y="123" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">0 Cloud · 0 Model Training</text>
+
+            <line x1="714" y1="78" x2="740" y2="78" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-bp)"/>
+
+            <rect x="746" y="16" width="200" height="124" rx="10" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+            <text x="846" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">3. Auditable Output</text>
+            <text x="846" y="58" text-anchor="middle" font-size="10" fill="#065f46">12 Typed JSON Fields</text>
+            <text x="846" y="74" text-anchor="middle" font-size="10" fill="#047857">100% Verbatim Grounded</text>
+            <text x="846" y="90" text-anchor="middle" font-size="10" fill="#334155">+ Exact UI Highlights</text>
+            <text x="846" y="106" text-anchor="middle" font-size="10" fill="#334155">+ 3-Tier Human Queue</text>
+            <text x="846" y="122" text-anchor="middle" font-size="10" fill="#334155">+ Local SQLite Traces</text>
+          </svg>
         </div>
         <div class="callout" style="font-size:0.84rem;background:#f8fafc;border-left-color:#64748b;">
           <strong>Key Definitions Upfront (Read Before Diving In):</strong>
@@ -997,34 +1032,104 @@ flowchart LR
         </div>
 
         <h3>v3 Fast-First Adaptive LangGraph Flowchart</h3>
-        <div class="mermaid">
-flowchart TD
-    IN["Ingested Document (5 MB / 150K char cap, raw_text + offset map)"] --> SAFE["node.safety_scan (injection + hidden Unicode + PII detect)"]
-    SAFE --> CTX{"Adaptive Context Router (config.v3)"}
-    CTX -->|"up to 4096 tok"| C4["num_ctx = 4096 (fast M1 Metal KV)"]
-    CTX -->|"4097 to 8192 tok"| C8["num_ctx = 8192 (no truncation)"]
-    CTX -->|"over 8192 tok"| CH["Word-Aware Section Chunking (4096/chunk, atomic LN merge)"]
+        <div class="svg-wrap">
+          <svg viewBox="0 0 960 410" width="100%" style="max-width:940px;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="v3 Fast-First Adaptive LangGraph Flowchart">
+            <defs>
+              <marker id="arr-v3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="960" height="410" rx="12" fill="#f8fafc"/>
+            <!-- Row 1: Ingest -> Safety -> Adaptive Router -->
+            <rect x="18" y="18" width="196" height="54" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.8"/>
+            <text x="116" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Ingested Document</text>
+            <text x="116" y="57" text-anchor="middle" font-size="9.5" fill="#475569">5 MB / 150K cap · offset map</text>
 
-    C4 --> E["Node A: Compact Extraction (XML data tags, GBNF, think=False, num_predict=768)"]
-    C8 --> E
-    CH --> E
+            <line x1="214" y1="45" x2="246" y2="45" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-v3)"/>
 
-    E -->|"done_reason=length at cap"| TRUNC["OutputTruncatedError (loud fail)"]
-    E --> V["Node B: v3 Validation (Word-Boundary, Topic, Snap>=94, Grade Canon, R/L/V/Pn/pN, Addendum-Safe Grounding)"]
-    V --> R["Node C: v3 Review (Cross-Field LN First + 4 Suppression Guards)"]
+            <rect x="252" y="18" width="218" height="54" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.8"/>
+            <text x="361" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">node.safety_scan</text>
+            <text x="361" y="57" text-anchor="middle" font-size="9.5" fill="#881337">Injection + Unicode + PII detect</text>
 
-    R -->|"No pending repairs"| OUT["3-Tier Output (auto_accept / needs_review / unresolved_abstain; high-sev safety escalates)"]
-    R -->|"Attempt 1"| D1["Node D1: Batched Keyword Passages + Standalone Addenda (max 3 fields, num_predict=384)"]
-    R -->|"Attempt 2 (hard errors only)"| D2["Node D2: Isolated Full-Report Repair (1 field, num_predict=224)"]
-    D1 --> V
-    D2 --> V
+            <line x1="470" y1="45" x2="508" y2="45" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-v3)"/>
 
-    SAFE -. "span" .-> TR[("SQLiteTraceStore (WAL + FK, outputs/traces.db)")]
-    E -. "span" .-> TR
-    V -. "span" .-> TR
-    R -. "span" .-> TR
-    D1 -. "span" .-> TR
-    D2 -. "span" .-> TR
+            <polygon points="622,12 732,45 622,78 512,45" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+            <text x="622" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Adaptive Context</text>
+            <text x="622" y="56" text-anchor="middle" font-size="9.2" fill="#92400e">Router (config.v3)</text>
+
+            <!-- SQLite Trace Store on right -->
+            <rect x="768" y="18" width="176" height="374" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.6" stroke-dasharray="5,3"/>
+            <text x="856" y="44" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">SQLiteTraceStore</text>
+            <text x="856" y="61" text-anchor="middle" font-size="9.5" fill="#475569">outputs/traces.db</text>
+            <text x="856" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">WAL + Foreign Keys</text>
+            <text x="856" y="130" text-anchor="middle" font-size="9.5" fill="#334155">Nested Spans:</text>
+            <text x="856" y="150" text-anchor="middle" font-size="9" fill="#475569">&bull; node.safety_scan</text>
+            <text x="856" y="168" text-anchor="middle" font-size="9" fill="#475569">&bull; node.extract</text>
+            <text x="856" y="186" text-anchor="middle" font-size="9" fill="#475569">&bull; ollama.generate.*</text>
+            <text x="856" y="204" text-anchor="middle" font-size="9" fill="#475569">&bull; node.validate</text>
+            <text x="856" y="222" text-anchor="middle" font-size="9" fill="#475569">&bull; node.review</text>
+            <text x="856" y="240" text-anchor="middle" font-size="9" fill="#475569">&bull; node.repair</text>
+            <text x="856" y="274" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">SHA-256 prompt_hash</text>
+            <text x="856" y="290" text-anchor="middle" font-size="9" fill="#475569">+ tokens + digest</text>
+            <text x="856" y="306" text-anchor="middle" font-size="9" fill="#475569">+ PII-redacted errors</text>
+
+            <!-- Row 2: 3 Adaptive Tiers -->
+            <rect x="46" y="104" width="194" height="44" rx="7" fill="#d1fae5" stroke="#047857" stroke-width="1.5"/>
+            <text x="143" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">&le; 4096 tok: num_ctx = 4096</text>
+            <text x="143" y="138" text-anchor="middle" font-size="9" fill="#047857">Fast M1 Metal KV cache</text>
+
+            <rect x="266" y="104" width="204" height="44" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="368" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">4097&ndash;8192: num_ctx = 8192</text>
+            <text x="368" y="138" text-anchor="middle" font-size="9" fill="#1d4ed8">No context truncation</text>
+
+            <rect x="496" y="104" width="234" height="44" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+            <text x="613" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#4c1d95">&gt; 8192 tok: Section Chunking</text>
+            <text x="613" y="138" text-anchor="middle" font-size="9" fill="#5b21b6">4096/chunk + atomic LN merge</text>
+
+            <path d="M 555 60 L 143 102" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-v3)"/>
+            <path d="M 600 72 L 368 102" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-v3)"/>
+            <path d="M 622 78 L 613 102" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-v3)"/>
+
+            <!-- Row 3: Node A Extract -->
+            <rect x="90" y="172" width="590" height="46" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="385" y="192" text-anchor="middle" font-size="11.5" font-weight="800" fill="#115e59">Node A (LLM): Compact Extraction (GBNF JSON, XML tags, think=False)</text>
+            <text x="385" y="208" text-anchor="middle" font-size="9.5" fill="#0f766e">num_predict=768 (auto-retries 2x up to 1536 on OutputTruncatedError)</text>
+            <line x1="143" y1="148" x2="180" y2="170" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-v3)"/>
+            <line x1="368" y1="148" x2="368" y2="170" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-v3)"/>
+            <line x1="613" y1="148" x2="580" y2="170" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-v3)"/>
+            <line x1="680" y1="195" x2="764" y2="195" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-v3)"/>
+
+            <!-- Row 4: Node B Validate -> Node C Review -->
+            <rect x="40" y="242" width="320" height="52" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="200" y="263" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">Node B (Python): v3 Deterministic Validate</text>
+            <text x="200" y="280" text-anchor="middle" font-size="9.2" fill="#1e40af">Exact + Topic + Snap&ge;94 + R/L/V/Pn/pN + Ground</text>
+
+            <line x1="385" y1="218" x2="250" y2="240" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-v3)"/>
+            <line x1="360" y1="268" x2="394" y2="268" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-v3)"/>
+
+            <rect x="400" y="242" width="330" height="52" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+            <text x="565" y="263" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Node C (Python): v3 Review</text>
+            <text x="565" y="280" text-anchor="middle" font-size="9.2" fill="#78350f">Cross-Field LN Math First + 4 Suppression Guards</text>
+            <line x1="730" y1="268" x2="764" y2="268" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-v3)"/>
+
+            <!-- Row 5: Repair Loop + 3-Tier Output -->
+            <rect x="40" y="324" width="335" height="66" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+            <text x="207" y="344" text-anchor="middle" font-size="11" font-weight="800" fill="#4c1d95">Node D1 / D2 (LLM): De-Anchored Repair</text>
+            <text x="207" y="361" text-anchor="middle" font-size="9.2" fill="#5b21b6">Att 1: Batched passages + addenda (&le;3/call, 384 tok)</text>
+            <text x="207" y="377" text-anchor="middle" font-size="9.2" fill="#5b21b6">Att 2: Isolated full report (hard errors, 224 tok)</text>
+
+            <rect x="422" y="324" width="308" height="66" rx="10" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+            <text x="576" y="346" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">3-Tier Output (END)</text>
+            <text x="576" y="364" text-anchor="middle" font-size="9.5" fill="#047857">auto_accept / needs_review / unresolved_abstain</text>
+            <text x="576" y="380" text-anchor="middle" font-size="9" fill="#065f46">High-severity safety hits escalate automatically</text>
+
+            <!-- Review -> Repair & Review -> Output & Repair -> Validate -->
+            <path d="M 480 294 L 310 322" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#arr-v3)"/>
+            <text x="380" y="314" text-anchor="middle" font-size="8.8" font-weight="700" fill="#6d28d9">flagged &amp; tries &lt; 2</text>
+            <line x1="576" y1="294" x2="576" y2="322" stroke="#047857" stroke-width="1.8" marker-end="url(#arr-v3)"/>
+            <text x="634" y="313" text-anchor="middle" font-size="8.8" font-weight="700" fill="#047857">done / 2 tries</text>
+            <path d="M 40 356 L 18 356 L 18 268 L 36 268" fill="none" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#arr-v3)"/>
+          </svg>
         </div>
         <div class="callout" style="font-size:0.83rem;background:#f8fafc;border-left-color:#0f766e;">
           <strong>Diagram Definitions (v3 Adaptive LangGraph):</strong>
@@ -1036,33 +1141,74 @@ flowchart TD
         </div>
 
         <h3>Worked Sequence Diagram (Close-Margin + Missed-Finding Repair)</h3>
-        <div class="mermaid">
-sequenceDiagram
-    participant U as "Caller / Streamlit UI"
-    participant S as "node.safety_scan"
-    participant A as "Node A: Extract"
-    participant B as "Node B: Validate (v3)"
-    participant C as "Node C: Review (v3)"
-    participant D as "Node D: Repair (v3)"
-    participant T as "SQLiteTraceStore"
+        <div class="svg-wrap">
+          <svg viewBox="0 0 960 368" width="100%" style="max-width:940px;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Worked Sequence Diagram for Close-Margin and Missed-Finding Repair">
+            <defs>
+              <marker id="arr-seq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="960" height="368" rx="12" fill="#f8fafc"/>
+            <!-- Lifelines -->
+            <g font-size="10" font-weight="700" text-anchor="middle">
+              <rect x="16" y="14" width="108" height="30" rx="6" fill="#0f172a"/><text x="70" y="33" fill="#fff">UI / Caller</text>
+              <line x1="70" y1="44" x2="70" y2="352" stroke="#cbd5e1" stroke-dasharray="4,3"/>
 
-    U->>S: "Submit report (XML-wrapped)"
-    S->>T: "Log safety_scan flags"
-    S->>A: "Adaptive route (num_ctx=4096)"
-    A->>T: "Record node.extract + ollama.generate.extract (prompt_hash)"
-    A->>B: "margin='negative' (close margin!), LVI=null"
-    B->>B: "Flag close_margin_labeled_negative"
-    B->>C: "Pass validation results"
-    C->>C: "Check LN rules first; flag LVI missed_finding_keyword"
-    C->>D: "Attempt 1 batch: [margin_status, lymphovascular_invasion] (passages + addenda)"
-    D->>T: "Record ollama.generate.repair.att1"
-    D->>B: "margin='negative' (still wrong), LVI='present' (fixed!)"
-    B->>C: "LVI verified; margin still fails hard rule"
-    C->>D: "Attempt 2 isolated: [margin_status] (full report, de-anchored)"
-    D->>T: "Record ollama.generate.repair.att2"
-    D->>B: "margin='close' (verified!)"
-    B->>U: "Final 3-tier result + exact raw_span highlights"
-    U->>T: "Persist full trace + optional human feedback"
+              <rect x="148" y="14" width="110" height="30" rx="6" fill="#be123c"/><text x="203" y="33" fill="#fff">safety_scan</text>
+              <line x1="203" y1="44" x2="203" y2="352" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+
+              <rect x="282" y="14" width="114" height="30" rx="6" fill="#0f766e"/><text x="339" y="33" fill="#fff">Node A Extract</text>
+              <line x1="339" y1="44" x2="339" y2="352" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+
+              <rect x="420" y="14" width="118" height="30" rx="6" fill="#1d4ed8"/><text x="479" y="33" fill="#fff">Node B Validate</text>
+              <line x1="479" y1="44" x2="479" y2="352" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+
+              <rect x="562" y="14" width="116" height="30" rx="6" fill="#b45309"/><text x="620" y="33" fill="#fff">Node C Review</text>
+              <line x1="620" y1="44" x2="620" y2="352" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+
+              <rect x="702" y="14" width="114" height="30" rx="6" fill="#6d28d9"/><text x="759" y="33" fill="#fff">Node D Repair</text>
+              <line x1="759" y1="44" x2="759" y2="352" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+
+              <rect x="838" y="14" width="108" height="30" rx="6" fill="#334155"/><text x="892" y="33" fill="#fff">SQLite Trace</text>
+              <line x1="892" y1="44" x2="892" y2="352" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+            </g>
+
+            <!-- Steps -->
+            <g font-size="9.2" fill="#0f172a">
+              <line x1="70" y1="68" x2="199" y2="68" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-seq)"/>
+              <text x="135" y="63" text-anchor="middle">1. Submit report (XML)</text>
+
+              <line x1="203" y1="94" x2="335" y2="94" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-seq)"/>
+              <text x="269" y="89" text-anchor="middle">2. Clean &rarr; num_ctx=4096</text>
+
+              <line x1="339" y1="122" x2="475" y2="122" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr-seq)"/>
+              <text x="407" y="117" text-anchor="middle">3. margin="negative", LVI=null</text>
+
+              <rect x="434" y="132" width="222" height="22" rx="4" fill="#ffe4e6" stroke="#be123c"/>
+              <text x="545" y="146" text-anchor="middle" font-weight="700" fill="#9f1239">4. Flag close_margin_labeled_negative</text>
+
+              <line x1="479" y1="170" x2="616" y2="170" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arr-seq)"/>
+              <text x="548" y="165" text-anchor="middle">5. LN math OK; flag LVI missed</text>
+
+              <line x1="620" y1="198" x2="755" y2="198" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#arr-seq)"/>
+              <text x="688" y="193" text-anchor="middle" font-weight="700" fill="#4c1d95">6. Att 1 batch [margin, LVI]</text>
+
+              <line x1="759" y1="224" x2="483" y2="224" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#arr-seq)"/>
+              <text x="621" y="219" text-anchor="middle">7. LVI="present" &#10003;; margin still wrong</text>
+
+              <line x1="620" y1="252" x2="755" y2="252" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#arr-seq)"/>
+              <text x="688" y="247" text-anchor="middle" font-weight="700" fill="#4c1d95">8. Att 2 isolated [margin] (full)</text>
+
+              <line x1="759" y1="278" x2="483" y2="278" stroke="#047857" stroke-width="1.6" marker-end="url(#arr-seq)"/>
+              <text x="621" y="273" text-anchor="middle" font-weight="700" fill="#065f46">9. margin="close" (verified &#10003;)</text>
+
+              <line x1="479" y1="308" x2="74" y2="308" stroke="#047857" stroke-width="1.8" marker-end="url(#arr-seq)"/>
+              <text x="276" y="303" text-anchor="middle" font-weight="700" fill="#065f46">10. Final 3-tier JSON + exact raw_span highlights</text>
+
+              <line x1="70" y1="336" x2="888" y2="336" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr-seq)"/>
+              <text x="479" y="331" text-anchor="middle" fill="#475569">11. Persist nested spans + prompt_hash + optional HITL feedback</text>
+            </g>
+          </svg>
         </div>
 
         <h3>v4 Hybrid Cascade Architecture (Cascade R-CNN Analogy)</h3>
@@ -1070,20 +1216,6 @@ sequenceDiagram
           Why pay LLM decoding tokens on unambiguous synoptic tokens (<code>G2</code>, <code>R0</code>, <code>L0</code>, <code>Pn0</code>, <code>0/12</code>) when a <strong>&lt;10 ms Stage-1 Deterministic Proposer</strong> can lock them with 100% verbatim-verified precision — while deferring messy prose (<code>tumor_type</code>, <code>tumor_site</code>, <code>tumor_size</code>, <code>pathologic_stage</code>, and any ambiguous/conflicting fields) to a <strong>Stage-2 Selective Subset-Schema LLM</strong>?
           Think of <strong>v4 Hybrid</strong> (<code>src/pathology_ie/v4/</code>) as a <strong>Cascade R-CNN / Classical-Deep Hybrid</strong>: Stage 1 locks easy, verified high-contrast boxes at <code>IoU = 1.0</code>, Stage 2 runs a smaller dynamic JSON schema on only the <code>12 &minus; k</code> remaining fields, and <strong>Repair-Node Fault Isolation</strong> acts as a per-field circuit breaker so tight repair truncations never abort an entire document.
         </p>
-        <div class="mermaid">
-flowchart TD
-    IN4["Ingested Report (norm_to_raw + Safety Scan + XML Delimiters)"] --> S1["Stage 1: Deterministic Proposer (&lt;10 ms CPU)<br/>proposer_v4.py: Grade · Margins · LVI · PNI · Multi-Station LN"]
-    S1 --> GATE{"Strict v3 Verification Gate<br/>(Exact Match + Polarity + Topic +<br/>Addendum Priority + Cross-Field LN)"}
-    GATE -->|"Verified (k fields)"| LOCK["Lock k Fields<br/>(0 LLM tokens, 100% grounded)"]
-    GATE -->|"Ambiguous / Unproposed (12 - k)"| S2["Stage 2: Selective Subset-Schema LLM<br/>agent_v4.py (adaptive 4K/8K, num_predict scaled to 12-k,<br/>resilient 2x retry on OutputTruncatedError)"]
-    LOCK --> MERGE["Merge Locked + Stage-2 Initial Payload"]
-    S2 --> MERGE
-    MERGE --> VAL4["v3 Validate + Specimen-Size &amp; Unassessed-Stage Guards"]
-    VAL4 --> REV4["v3 Review (Cross-Field LN First + 4 Suppression Guards)"]
-    REV4 -->|"Flagged &amp; tries &lt; 2"| REP4["Fault-Isolated Repair Node<br/>(2x retry on truncation; if still truncated,<br/>abstain ONLY that field -> 0 doc crashes!)"]
-    REP4 --> VAL4
-    REV4 -->|"Done"| OUT4["3-Tier Output (auto_accept / needs_review / unresolved_abstain)<br/>+ Nested SQLite WAL Trace"]
-        </div>
         <div class="callout" style="font-size:0.83rem;background:#f8fafc;border-left-color:#1d4ed8;">
           <strong>Diagram Definitions (v4 Hybrid Cascade):</strong>
           <strong>Stage-1 Deterministic Proposer</strong> = <code>&lt;10 ms</code> CPU clinical regex extractor proposing unambiguous structured fields (<code>grade</code>, <code>margins</code>, <code>LVI</code>, <code>PNI</code>, multi-station <code>lymph_nodes</code>) &middot;
@@ -1166,11 +1298,37 @@ flowchart TD
         </div>
 
         <h3>3-Tier Human-in-the-Loop (HITL) Review Queue (v2 &rarr; v4)</h3>
-        <div class="mermaid">
-flowchart LR
-  OUT["v2 / v3 / v4 Pipeline Output"] --> Q1["auto_accept<br/>(exact quote, 0 flags, math OK, 0 high-sev safety)<br/>Ready for downstream export"]
-  OUT --> Q2["needs_review<br/>(snapped_from_fuzzy / canonicalized_grade /<br/>grounded_from_report / indeterminate / high-sev safety)<br/>Fast 10-second human check"]
-  OUT --> Q3["unresolved_abstain<br/>(failed 2 repair attempts -> forced null)<br/>Requires manual abstraction"]
+        <div class="svg-wrap">
+          <svg viewBox="0 0 960 198" width="100%" style="max-width:940px;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3-Tier Human-in-the-Loop Review Queue Flowchart">
+            <defs>
+              <marker id="arr-hitl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="960" height="198" rx="12" fill="#f8fafc"/>
+            <rect x="18" y="66" width="218" height="66" rx="10" fill="#0f172a"/>
+            <text x="127" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">v2 / v3 / v4 Output</text>
+            <text x="127" y="114" text-anchor="middle" font-size="10" fill="#5eead4">Deterministic Tier Router</text>
+
+            <path d="M 236 84 C 295 84, 295 36, 356 36" fill="none" stroke="#047857" stroke-width="2.2" marker-end="url(#arr-hitl)"/>
+            <line x1="236" y1="99" x2="356" y2="99" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-hitl)"/>
+            <path d="M 236 114 C 295 114, 295 162, 356 162" fill="none" stroke="#be123c" stroke-width="2.2" marker-end="url(#arr-hitl)"/>
+
+            <rect x="364" y="12" width="576" height="48" rx="8" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/>
+            <text x="382" y="33" font-size="11.5" font-weight="800" fill="#065f46">Tier 1: auto_accept</text>
+            <text x="530" y="33" font-size="10" fill="#047857">Exact quote &middot; 0 flags &middot; LN math OK &middot; 0 high-sev safety hits</text>
+            <text x="382" y="50" font-size="9.5" fill="#065f46">&rarr; Ready for automated downstream registry export</text>
+
+            <rect x="364" y="75" width="576" height="48" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+            <text x="382" y="96" font-size="11.5" font-weight="800" fill="#92400e">Tier 2: needs_review</text>
+            <text x="530" y="96" font-size="10" fill="#78350f">Snapped (&ge;94) / canon grade / grounded / indeterminate / safety flag</text>
+            <text x="382" y="113" font-size="9.5" fill="#92400e">&rarr; Fast 10-second human glance in Streamlit UI with highlighted raw_span</text>
+
+            <rect x="364" y="138" width="576" height="48" rx="8" fill="#ffe4e6" stroke="#be123c" stroke-width="1.8"/>
+            <text x="382" y="159" font-size="11.5" font-weight="800" fill="#9f1239">Tier 3: unresolved_abstain</text>
+            <text x="565" y="159" font-size="10" fill="#881337">Still failed verification after 2 repair attempts &rarr; forced null</text>
+            <text x="382" y="176" font-size="9.5" fill="#9f1239">&rarr; Safe abstention (never emits unverified value); routed for manual abstraction</text>
+          </svg>
         </div>
         <div class="callout" style="font-size:0.83rem;background:#f8fafc;border-left-color:#6d28d9;">
           <strong>Diagram Definitions (3-Tier HITL Queue):</strong>
@@ -1442,24 +1600,54 @@ flowchart LR
           </table>
         </div>
 
-        <div class="mermaid">
-flowchart LR
-    subgraph PT["pathology_text (Model-Centric)"]
-        direction LR
-        PT_IN["TCGA OCR PDF"] --> PT_PREP["Cue Trim / Prompt"]
-        PT_PREP --> PT_RUN["LoRA SFT (1B-1.5B) OR 4-Call TTS Vote OR Rules v2"]
-        PT_RUN --> PT_OUT["Voted / Regex Output (1.6-1.8 GB or 0.01s CPU)"]
-    end
+        <div class="svg-wrap">
+          <svg viewBox="0 0 960 224" width="100%" style="max-width:940px;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline Contrast pathology_text vs pathology_ie">
+            <defs>
+              <marker id="arr-cmp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="960" height="224" rx="12" fill="#f8fafc"/>
+            <!-- Top lane: pathology_text -->
+            <rect x="14" y="12" width="932" height="90" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+            <text x="28" y="31" font-size="11" font-weight="800" fill="#1e3a8a">pathology_text (Model-Centric Research)</text>
+            <rect x="28" y="42" width="146" height="44" rx="7" fill="#fff" stroke="#1d4ed8"/>
+            <text x="101" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">TCGA OCR PDF</text>
+            <line x1="174" y1="64" x2="206" y2="64" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-cmp)"/>
+            <rect x="212" y="42" width="166" height="44" rx="7" fill="#fff" stroke="#1d4ed8"/>
+            <text x="295" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Cue Trim / Prompt</text>
+            <line x1="378" y1="64" x2="410" y2="64" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-cmp)"/>
+            <rect x="416" y="42" width="256" height="44" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="544" y="60" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e3a8a">LoRA SFT (1B&ndash;1.5B MLX) OR</text>
+            <text x="544" y="75" text-anchor="middle" font-size="9.5" fill="#1e40af">Vote5 TTS OR Rules v2 (0.01s)</text>
+            <line x1="672" y1="64" x2="704" y2="64" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-cmp)"/>
+            <rect x="710" y="42" width="220" height="44" rx="7" fill="#fff" stroke="#1d4ed8"/>
+            <text x="820" y="60" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Compact / Regex Output</text>
+            <text x="820" y="75" text-anchor="middle" font-size="9" fill="#475569">1.6&ndash;1.8 GB RAM or 0.01s CPU</text>
 
-    subgraph PIE["pathology_ie v3 (Systems-Centric Agentic)"]
-        direction LR
-        PIE_IN["TXT / JSON Report"] --> PIE_SAFE["Safety Scan + Offset Map"]
-        PIE_SAFE --> PIE_LLM["Adaptive 4K/8K GBNF (qwen3.5:4b, 0 Train)"]
-        PIE_LLM --> PIE_CHK["Python Validate + Cross-Field Review"]
-        PIE_CHK -->|"Fail"| PIE_REP["De-Anchored Repair (Att 1 Batched / Att 2 Full)"]
-        PIE_REP --> PIE_CHK
-        PIE_CHK -->|"Pass / Abstain"| PIE_OUT["3-Tier UI Highlights + SQLite Trace"]
-    end
+            <!-- Bottom lane: pathology_ie -->
+            <rect x="14" y="116" width="932" height="96" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+            <text x="28" y="135" font-size="11" font-weight="800" fill="#115e59">pathology_ie v3 / v4 Hybrid (Systems-Centric Agentic)</text>
+            <rect x="28" y="146" width="132" height="48" rx="7" fill="#fff" stroke="#0f766e"/>
+            <text x="94" y="166" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Safety + Offset</text>
+            <text x="94" y="181" text-anchor="middle" font-size="9" fill="#475569">XML + norm_to_raw</text>
+            <line x1="160" y1="170" x2="188" y2="170" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-cmp)"/>
+            <rect x="194" y="146" width="212" height="48" rx="7" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+            <text x="300" y="166" text-anchor="middle" font-size="9.8" font-weight="700" fill="#115e59">Stage-1 (&lt;10 ms) + Stage-2 LLM</text>
+            <text x="300" y="181" text-anchor="middle" font-size="9" fill="#0f766e">Adaptive 4K/8K GBNF (0 Training)</text>
+            <line x1="406" y1="170" x2="434" y2="170" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-cmp)"/>
+            <rect x="440" y="146" width="166" height="48" rx="7" fill="#fff" stroke="#0f766e"/>
+            <text x="523" y="166" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Python Validate</text>
+            <text x="523" y="181" text-anchor="middle" font-size="9" fill="#475569">+ Cross-Field Review</text>
+            <line x1="606" y1="170" x2="634" y2="170" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#arr-cmp)"/>
+            <rect x="640" y="146" width="128" height="48" rx="7" fill="#ede9fe" stroke="#6d28d9"/>
+            <text x="704" y="166" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4c1d95">Fault-Isolated</text>
+            <text x="704" y="181" text-anchor="middle" font-size="9" fill="#5b21b6">De-Anchored Repair</text>
+            <line x1="768" y1="170" x2="796" y2="170" stroke="#047857" stroke-width="1.8" marker-end="url(#arr-cmp)"/>
+            <rect x="802" y="146" width="130" height="48" rx="7" fill="#d1fae5" stroke="#047857" stroke-width="1.5"/>
+            <text x="867" y="166" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">3-Tier UI Output</text>
+            <text x="867" y="181" text-anchor="middle" font-size="9" fill="#047857">+ SQLite Traces</text>
+          </svg>
         </div>
 
         <div class="grid-2">
@@ -1550,17 +1738,65 @@ flowchart LR
       <!-- SECTION 09: LOCAL LLMOPS, UI & SAFETY -->
       <section id="llmops-safety">
         <h2><span class="sec-tag">09</span>Local LLMOps Tracing, Streamlit UI &amp; IBM-Aligned Safety</h2>
-        <div class="mermaid">
-flowchart LR
-    P["pipeline.v3 (trace_id)"] --> SF["node.safety_scan"]
-    P --> E["node.extract"]
-    E --> EL["ollama.generate.extract (tokens, digest, prompt_hash)"]
-    P --> V1["node.validate (verified_count)"]
-    P --> R1["node.review (pending, suppressed)"]
-    P --> D1["node.repair (Attempt 1/2)"]
-    D1 --> DL["ollama.generate.repair.att1 (strategy, fields)"]
-    P -. "record_trace() + PII redact" .-> DB[("outputs/traces.db (WAL + FK)")]
-    DB --> UI["Tab 2: Historical Trace Selector (get_trace) + Waterfall + Feedback"]
+        <div class="svg-wrap">
+          <svg viewBox="0 0 960 226" width="100%" style="max-width:940px;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Local SQLite LLMOps Nested Trace Architecture">
+            <defs>
+              <marker id="arr-tr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="960" height="226" rx="12" fill="#f8fafc"/>
+            <!-- Root span -->
+            <rect x="18" y="80" width="166" height="66" rx="10" fill="#0f766e"/>
+            <text x="101" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">pipeline.v3 / v4</text>
+            <text x="101" y="126" text-anchor="middle" font-size="9.5" fill="#ccfbf1">root trace_id</text>
+
+            <!-- Child node spans -->
+            <rect x="234" y="14" width="176" height="32" rx="6" fill="#fff1f2" stroke="#be123c"/>
+            <text x="322" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">node.safety_scan</text>
+
+            <rect x="234" y="56" width="176" height="32" rx="6" fill="#f0fdfa" stroke="#0f766e"/>
+            <text x="322" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">node.extract / proposer</text>
+
+            <rect x="234" y="98" width="176" height="32" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+            <text x="322" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">node.validate (verified)</text>
+
+            <rect x="234" y="140" width="176" height="32" rx="6" fill="#fef3c7" stroke="#b45309"/>
+            <text x="322" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">node.review (flags)</text>
+
+            <rect x="234" y="182" width="176" height="32" rx="6" fill="#ede9fe" stroke="#6d28d9"/>
+            <text x="322" y="202" text-anchor="middle" font-size="10" font-weight="700" fill="#4c1d95">node.repair (Att 1 / 2)</text>
+
+            <!-- Root -> Children -->
+            <line x1="184" y1="96" x2="230" y2="30" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-tr)"/>
+            <line x1="184" y1="104" x2="230" y2="72" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-tr)"/>
+            <line x1="184" y1="113" x2="230" y2="114" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-tr)"/>
+            <line x1="184" y1="122" x2="230" y2="156" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-tr)"/>
+            <line x1="184" y1="130" x2="230" y2="198" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-tr)"/>
+
+            <!-- LLM sub-spans -->
+            <rect x="444" y="56" width="208" height="32" rx="6" fill="#fff" stroke="#0f766e" stroke-dasharray="4,2"/>
+            <text x="548" y="76" text-anchor="middle" font-size="9.3" font-weight="700" fill="#0f766e">ollama.generate.extract (hash)</text>
+            <line x1="410" y1="72" x2="440" y2="72" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr-tr)"/>
+
+            <rect x="444" y="182" width="208" height="32" rx="6" fill="#fff" stroke="#6d28d9" stroke-dasharray="4,2"/>
+            <text x="548" y="202" text-anchor="middle" font-size="9.3" font-weight="700" fill="#6d28d9">ollama.generate.repair (strategy)</text>
+            <line x1="410" y1="198" x2="440" y2="198" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arr-tr)"/>
+
+            <!-- SQLite DB -> Streamlit UI -->
+            <rect x="692" y="34" width="250" height="66" rx="10" fill="#0f172a"/>
+            <text x="817" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#5eead4">outputs/traces.db (SQLite)</text>
+            <text x="817" y="76" text-anchor="middle" font-size="9.5" fill="#cbd5e1">WAL + PRAGMA foreign_keys=ON</text>
+            <text x="817" y="91" text-anchor="middle" font-size="9" fill="#94a3b8">PII-redacted errors &amp; feedback</text>
+
+            <rect x="692" y="132" width="250" height="70" rx="10" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/>
+            <text x="817" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Streamlit UI (Tab 2)</text>
+            <text x="817" y="174" text-anchor="middle" font-size="9.5" fill="#047857">Historical Selector (get_trace)</text>
+            <text x="817" y="190" text-anchor="middle" font-size="9.5" fill="#047857">Waterfall + HITL Feedback</text>
+
+            <line x1="652" y1="72" x2="688" y2="66" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arr-tr)"/>
+            <line x1="817" y1="100" x2="817" y2="128" stroke="#047857" stroke-width="2" marker-end="url(#arr-tr)"/>
+          </svg>
         </div>
 
         <div class="grid-2">
