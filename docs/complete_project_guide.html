@@ -417,6 +417,31 @@
             </tbody>
           </table>
         </div>
+
+        <h3>How This Differs From the <code>pathology_text</code> Exercise (Upfront Contrast)</h3>
+        <p style="font-size:0.89rem;color:var(--muted);">
+          Both exercises run 100% locally on the same 16 GB Apple M1 on surgical pathology text, but they test <strong>two fundamentally different engineering bets</strong> (full deep-dive &amp; plots in <a href="#slm-compare">Section 08</a>):
+        </p>
+        <div class="grid-2">
+          <div class="card" style="background:#eff6ff;border-color:#bfdbfe;">
+            <span class="pill pill-blue"><code>pathology_text</code> &mdash; Model-Centric Exercise</span>
+            <h4 style="margin:6px 0;">&ldquo;Can we train a tiny 1B&ndash;1.5B SLM to learn pathology extraction in its weights?&rdquo;</h4>
+            <ul style="font-size:0.85rem;margin-bottom:0;">
+              <li><strong>Approach:</strong> MLX LoRA Supervised Fine-Tuning (SFT), DPO, <code>vote5</code> multi-sample voting, single-field line-picker (<code>gemma_choice</code>), and deterministic TCGA regex rules (<code>rules_v2</code>).</li>
+              <li><strong>Strength:</strong> Ultra-fast in-distribution (<code>0.01s/doc</code> rules, <code>7.45s/doc</code> 1B MLX SFT) and tight RAM (<code>~1.6&ndash;1.8 GB</code>).</li>
+              <li><strong>What it revealed:</strong> Fine-tuning small SLMs on silver TCGA labels caused <strong>template lock-in</strong> (OOD HANCOCK Bal. Acc dropped to <code>0.500&ndash;0.688</code>) and DPO collapsed (<code>0.686 &rarr; 0.101</code>).</li>
+            </ul>
+          </div>
+          <div class="card" style="background:#f0fdfa;border-color:#99f6e4;">
+            <span class="pill pill-green"><code>pathology_ie</code> (This Repo) &mdash; Systems-Centric Exercise</span>
+            <h4 style="margin:6px 0;">&ldquo;Can zero-training architecture, verification, and hybrid routing beat fine-tuning?&rdquo;</h4>
+            <ul style="font-size:0.85rem;margin-bottom:0;">
+              <li><strong>Approach:</strong> <strong>Zero model training.</strong> Combines GBNF constrained JSON, lossless <code>norm_to_raw</code> offsets, deterministic Python proof-checking, <strong>de-anchored repair</strong>, a <code>&lt;10 ms</code> Stage-1 proposer (<code>v4 Hybrid</code>), local SQLite tracing, IBM safety, and a Streamlit UI.</li>
+              <li><strong>Strength:</strong> <strong><code>100%</code> valid JSON &amp; <code>100%</code> verbatim grounding</strong> across all 12 fields, zero retraining across new hospitals (<code>1.000</code> HANCOCK Bal. Acc), and beats every 1B MLX SFT model on TCGA-242 even on the <em>same</em> <code>Gemma-3-1B</code> backbone (<code>0.509</code> vs <code>0.417&ndash;0.463</code>).</li>
+              <li><strong>Tradeoff:</strong> Higher latency than <code>0.01s</code> CPU rules (<code>38&ndash;80s/doc</code>) because it runs a multi-step verified workflow.</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <!-- SECTION 00: THE WHOLE STORY -->
