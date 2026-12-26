@@ -1711,9 +1711,10 @@
               <tr><td><code>ie_v3_gemma3_1b</code></td><td>1B Zero-Shot Agentic</td><td>0.389 [0.343, 0.435]</td><td>0.192</td><td>0.252</td><td>0.967</td><td>0.200</td><td>42.88s</td></tr>
               <tr class="highlight"><td><strong><code>ie_v4_hybrid_gemma3_1b</code></strong></td><td><strong>1B Hybrid (iso-backbone)</strong></td><td><strong>0.509</strong> [0.444, 0.574]</td><td>0.397</td><td>0.460</td><td><strong>1.000</strong></td><td>0.257</td><td>52.40s</td></tr>
               <tr><td><code>ie_v3_qwen3.5_2b</code></td><td>2B Zero-Shot Agentic</td><td>0.472 [0.398, 0.556]</td><td>0.288</td><td>0.385</td><td><strong>1.000</strong></td><td>0.143</td><td>71.65s</td></tr>
-              <tr class="highlight"><td><strong><code>ie_v4_hybrid_qwen3.5_2b</code></strong></td><td><strong>2B Hybrid (#1 VF1!)</strong></td><td><strong>0.537</strong> [0.463, 0.602]</td><td>0.411</td><td><strong>0.472 (#1)</strong></td><td><strong>1.000</strong></td><td>0.200</td><td>79.84s</td></tr>
+              <tr class="highlight"><td><strong><code>ie_v4_hybrid_qwen3.5_2b</code></strong></td><td><strong>2B Hybrid (tied #1 Acc)</strong></td><td><strong>0.537</strong> [0.463, 0.602]</td><td>0.411</td><td>0.472</td><td><strong>1.000</strong></td><td>0.200</td><td>79.84s</td></tr>
               <tr><td><code>ie_v3_qwen3.5_4b</code></td><td>4B Zero-Shot Agentic</td><td>0.500 [0.380, 0.602]</td><td>0.411</td><td>0.462</td><td><strong>1.000</strong></td><td>0.314</td><td>105.18s</td></tr>
-              <tr class="highlight"><td><strong><code>ie_v4_hybrid_qwen3.5_4b</code></strong></td><td><strong>4B Hybrid (#1 Known!)</strong></td><td>0.500 [0.407, 0.593]</td><td><strong>0.425 (#1)</strong></td><td>0.456</td><td><strong>1.000</strong></td><td>0.343</td><td>166.41s (12/12 ok)</td></tr>
+              <tr><td><code>ie_v4_hybrid_qwen3.5_4b</code></td><td>4B Hybrid (general SLM)</td><td>0.500 [0.407, 0.593]</td><td>0.425</td><td>0.456</td><td><strong>1.000</strong></td><td>0.343</td><td>166.41s (12/12 ok)</td></tr>
+              <tr class="highlight" style="border-left:4px solid #059669;"><td><strong><code>ie_v4_hybrid_medgemma_4b</code></strong></td><td><strong>4B Medical Hybrid (new #1!)</strong></td><td><strong>0.537 (#1 tie)</strong> [0.463, 0.611]</td><td><strong>0.479 (#1!)</strong></td><td><strong>0.496 (#1!)</strong></td><td><strong>1.000</strong></td><td>0.343</td><td>170.96s (12/12 ok)</td></tr>
             </tbody>
           </table>
         </div>
@@ -1723,8 +1724,43 @@
             <li><strong>Iso-backbone proof on TCGA-242 (<code>Gemma-3-1B</code>, zero training):</strong> <code>ie_v4_hybrid_gemma3_1b</code> jumped <strong><code>+12.0 pp</code></strong> over <code>v3</code> (<code>0.389 &rarr; 0.509</code> acc, <code>0.460</code> VF1, <code>12/12</code> ok) — beating <em>every</em> <code>pathology_text</code> 1B MLX LoRA SFT model (<code>0.417&ndash;0.463</code> acc, <code>0.173&ndash;0.206</code> VF1) on the exact same 1B backbone!</li>
             <li><strong>2B &amp; 4B Pareto champions on TCGA-242:</strong> <code>ie_v4_hybrid_qwen3.5_2b</code> tied <code>pt_rules_v2_tool</code> for <strong><code>#1</code> Overall Acc (<code>0.537</code>)</strong> with <strong><code>#1</code> Verified F1 (<code>0.472</code>)</strong>; <code>ie_v4_hybrid_qwen3.5_4b</code> achieved <strong><code>#1</code> Known-Field Acc (<code>0.425</code>)</strong> with <code>12/12</code> parse valid.</li>
             <li><strong>Zero-knowledge-sharing HANCOCK (<code>n=16</code>: 8 stated + 8 silent):</strong> <code>v4_hybrid</code> beat <code>v3</code> on <strong>both accuracy (<code>+6.2&ndash;6.3 pp</code>) and latency (<code>&minus;10%</code> to <code>&minus;25%</code>)</strong> across <em>every</em> backbone (<code>1B</code> <code>0.938</code>, <code>2B</code> <code>0.938</code>, <code>4B</code> <strong><code>1.000</code> Balanced Acc</strong> matching fine-tuned <code>pt_gemma_choice</code> with zero training).</li>
-            <li><strong>Held-out Synthetic (<code>n=12</code>, 12 fields):</strong> <code>ie_v4_hybrid_qwen3.5_4b</code> matched hardened <code>v3</code>&rsquo;s <strong><code>93.06%</code> accuracy</strong> &amp; <strong><code>0.0%</code> unsupported claims</strong> while cutting latency <strong><code>&minus;21.0%</code></strong> (<code>48.24s &rarr; 38.13 s/doc</code>, <code>4.33</code> locked/doc, <code>6 auto_accept</code>).</li>
+            <li><strong>MedGemma 4B medical-SLM test (<code>alibayram/medgemma:4b</code>, zero training):</strong>
+              Swapping the <code>v4_hybrid</code> backbone to <strong>MedGemma 4B</strong> hit <strong>new #1 highs on every headline TCGA-242 metric</strong> &mdash; <strong><code>0.537</code> Overall Acc</strong> (tied #1, <code>+3.7 pp</code> vs <code>qwen3.5:4b</code>), <strong><code>0.479</code> Known Acc</strong> (<code>+5.4 pp</code>), and <strong><code>0.496</code> Verified F1</strong> (<code>+4.0 pp</code>), with <code>1.000</code> grounding, <code>12/12</code> parse valid, and <strong><code>100%</code> on <code>histologic_grade</code> (11/11) &amp; <code>perineural_invasion</code> (1/1)</strong> &mdash; plus <strong><code>94.44%</code> on Synthetic</strong> (<code>136/144</code>, <code>+1.38 pp</code> vs <code>qwen3.5:4b</code>, <code>53.06 s/doc</code>).
+              <em>Statistical caveat:</em> On <code>n=12</code> TCGA reports, 95% CIs still overlap (<code>[0.463, 0.611]</code> vs <code>[0.407, 0.593]</code>), so the gain is <strong>promising and consistent across both datasets</strong>, but requires larger <code>n</code> (e.g. <code>n=40+</code>) to confirm significance. <em>(HANCOCK run paused for time.)</em>
+            </li>
+            <li><strong>Held-out Synthetic (<code>n=12</code>, 12 fields):</strong> <code>ie_v4_hybrid_medgemma_4b</code> led at <strong><code>94.44%</code></strong> (<code>53.06 s/doc</code>, <code>4.33</code> locked/doc); <code>ie_v4_hybrid_qwen3.5_4b</code> matched hardened <code>v3</code>&rsquo;s <strong><code>93.06%</code> accuracy</strong> &amp; <strong><code>0.0%</code> unsupported claims</strong> while cutting latency <strong><code>&minus;21.0%</code></strong> (<code>48.24s &rarr; 38.13 s/doc</code>, <code>4.33</code> locked/doc, <code>6 auto_accept</code>).</li>
           </ul>
+        </div>
+
+        <div class="card" style="margin-top:14px;border-left:4px solid #059669;">
+          <h4 style="margin:0 0 8px;">Why Does MedGemma 4B Beat <code>qwen3.5:4b</code>? (Controlled Per-Field Evidence)</h4>
+          <p style="font-size:0.88rem;margin:0 0 10px;color:var(--muted);">
+            Both runs used the <strong>exact same <code>v4_hybrid</code> pipeline</strong> and locked the <strong>exact same <code>2.25</code> Stage-1 deterministic fields/doc</strong> on TCGA-242 &mdash; meaning <strong>100% of the accuracy lift came from the Stage-2 LLM backbone</strong>:
+          </p>
+          <ul style="margin:0 0 12px 18px;font-size:0.88rem;">
+            <li><strong>Clinical pretraining prior (noisy OCR resilience):</strong> MedGemma 4B is continually pretrained on medical/clinical text, so when OCR breaks synoptic formatting, its token probabilities still favor true pathology entities over distracting headers or specimen-dimension text.</li>
+            <li><strong>Stronger lymph-node &amp; negation disambiguation:</strong> Pathology negation (<em>&ldquo;negative for metastasis,&rdquo; &ldquo;free of tumor,&rdquo;</em> multi-station counts) is where general 4B models stumble most. MedGemma lifted <strong>Negation Acc <code>+5.3 pp</code></strong> (<code>0.526 &rarr; 0.579</code>), <strong>Numeric Known Acc <code>+7.1 pp</code></strong> (<code>0.250 &rarr; 0.321</code>), <strong>Categorical Known Acc <code>+4.5 pp</code></strong> (<code>0.533 &rarr; 0.578</code>), and <strong>Status Balanced Acc <code>+4.2 pp</code></strong> (<code>0.635 &rarr; 0.678</code>) while keeping <strong>Missing Abstention identical</strong> (<code>0.657</code>).</li>
+            <li><strong>No thinking-token overhead:</strong> With <code>supports_thinking: false</code>, MedGemma writes compact GBNF JSON directly &mdash; taking slightly more repair calls (<code>5.25</code> vs <code>4.67</code>) at virtually identical wall-clock latency (<code>170.96s</code> vs <code>166.41s</code>).</li>
+          </ul>
+          <table>
+            <thead>
+              <tr><th>TCGA-242 Field (<code>n=12</code>)</th><th><code>qwen3.5:4b</code> Overall</th><th><code>medgemma:4b</code> Overall</th><th>&Delta; Overall</th><th><code>qwen3.5:4b</code> Known</th><th><code>medgemma:4b</code> Known</th><th>Gold Known</th></tr>
+            </thead>
+            <tbody>
+              <tr class="highlight"><td><code>positive_lymph_nodes</code></td><td>0.083</td><td><strong>0.250</strong></td><td><strong>+16.7 pp</strong></td><td>0.000</td><td><strong>0.182</strong></td><td>11</td></tr>
+              <tr class="highlight"><td><code>examined_lymph_nodes</code></td><td>0.250</td><td><strong>0.333</strong></td><td><strong>+8.3 pp</strong></td><td>0.182</td><td><strong>0.273</strong></td><td>11</td></tr>
+              <tr class="highlight"><td><code>histologic_grade</code></td><td>0.917</td><td><strong>1.000</strong></td><td><strong>+8.3 pp</strong></td><td>0.909</td><td><strong>1.000</strong></td><td>11</td></tr>
+              <tr class="highlight"><td><code>tumor_type</code></td><td>0.083</td><td><strong>0.167</strong></td><td><strong>+8.3 pp</strong></td><td>0.083</td><td><strong>0.167</strong></td><td>12</td></tr>
+              <tr><td><code>margin_status</code></td><td>0.583</td><td>0.583</td><td>0.0 pp</td><td>0.583</td><td>0.583</td><td>12</td></tr>
+              <tr><td><code>lymphovascular_invasion</code></td><td>0.750</td><td>0.750</td><td>0.0 pp</td><td>0.714</td><td>0.714</td><td>7</td></tr>
+              <tr><td><code>perineural_invasion</code></td><td>1.000</td><td>1.000</td><td>0.0 pp</td><td>1.000</td><td>1.000</td><td>1</td></tr>
+              <tr><td><code>pathologic_stage</code></td><td>0.333</td><td>0.333</td><td>0.0 pp</td><td>0.000</td><td>0.000</td><td>2</td></tr>
+              <tr><td><code>tumor_size</code></td><td><strong>0.500</strong></td><td>0.417</td><td>&minus;8.3 pp</td><td><strong>0.833</strong></td><td>0.667</td><td>6</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.82rem;color:var(--muted);margin:8px 0 0;">
+            <em>Trade-off &amp; rigor note:</em> The only regression was <code>tumor_size</code> (1 report out of 6 known). Overall gains are consistent on both TCGA-242 and Synthetic, though <code>n=12</code> 95% CIs still overlap &mdash; testing <code>n=40+</code> (plus finishing the paused HANCOCK run) is recommended to confirm statistical significance.
+          </p>
         </div>
 
         <h3>True Apples-to-Apples HANCOCK Benchmark (<code>n=16</code>: 8 Stated + 8 Silent, Zero Knowledge Sharing)</h3>

@@ -58,6 +58,18 @@ models:
       approx_size_gb: 6.55
       supports_thinking: true
       notes: "Upper bound offline evaluation only."
+    alibayram/medgemma:4b:
+      tier: "mid"
+      tag: "alibayram/medgemma:4b"
+      approx_size_gb: 2.50
+      supports_thinking: false
+      notes: "Google MedGemma 4B medical-tuned Gemma-3 SLM."
+    meditron:latest:
+      tier: "mid"
+      tag: "meditron:latest"
+      approx_size_gb: 3.80
+      supports_thinking: false
+      notes: "EPFL Meditron 7B medical-pretrained Llama-2 SLM."
 
 verification:
   fuzzy_threshold: 90.0
